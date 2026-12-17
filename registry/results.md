@@ -59,3 +59,7 @@ Each page carries a frozen source extract and proof route. Publication is separa
 | [PR-PUB-006-THM-RATES](../results/PR-PUB-006-THM-RATES/README.md) | Theorem thm:rates | PUB-006 |
 | [PR-ODE-CE-001](../results/PR-ODE-CE-001/README.md) | Mixed rational–logarithmic primitive does not exclude rational first integrals | Cycle I |
 | [PR-ODE-CE-002](../results/PR-ODE-CE-002/README.md) | A linear ODE can have genus-one generic level curves | Cycle I |
+
+## Derivative expositions (not additional result IDs)
+
+- [SCI-001 v0.2](../publications/SCI-001/README.md) — exposition of PR-PUB-006-THM-CRITERION; standalone deposit pending.
