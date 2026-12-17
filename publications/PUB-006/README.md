@@ -23,3 +23,7 @@ Human investigator directed programme; contributions from ALG/PHYS ChatGPT, Gemi
 - [PR-PUB-006-THM-INVERSE: Polynomial inversion](../../results/PR-PUB-006-THM-INVERSE/README.md)
 - [PR-PUB-006-THM-STAB: Theorem thm:stab](../../results/PR-PUB-006-THM-STAB/README.md)
 - [PR-PUB-006-THM-RATES: Theorem thm:rates](../../results/PR-PUB-006-THM-RATES/README.md)
+
+## Derivative mathematical exposition
+
+- [SCI-001 v0.2](../SCI-001/README.md) — discussion note on Theorem 2.1; standalone deposit pending.
