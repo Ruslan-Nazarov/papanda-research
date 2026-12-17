@@ -1,8 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the specific paper DOI and result ID, together with the exact repository tag or commit."
 title: "Papanda Research — Mathematical Results and Reproducible Evidence"
-type: software
+type: dataset
 authors:
   - family-names: Nazarov
     given-names: Ruslan
 version: "0.1.0"
+doi: 10.5281/zenodo.25326239
+repository-code: https://github.com/Ruslan-Nazarov/papanda-research
+date-released: 2026-12-17
