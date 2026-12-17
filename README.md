@@ -38,4 +38,4 @@ This initial public snapshot was authorized by the author for release on 2026-12
 
 ## Mathematical discussion notes
 
-- [SCI-001 v0.2: Rational Riccati reductions and a prescribed logarithmic differential](publications/SCI-001/README.md) — derivative of PUB-006; standalone deposit pending.
+- [SCI-001 v0.2: Rational Riccati reductions and a prescribed logarithmic differential](publications/SCI-001/README.md) — derivative of PUB-006; public discussion draft deposited.
