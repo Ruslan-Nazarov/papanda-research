@@ -1,6 +1,8 @@
 # Papanda Research
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326239.svg)](https://doi.org/10.5281/zenodo.25326239)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25356999.svg)](https://doi.org/10.5281/zenodo.25356999)
+
+Latest archived release v0.2.0: [10.5281/zenodo.25356999](https://doi.org/10.5281/zenodo.25356999) — 9 preprints, 65 result records; exact snapshot commit [7c1636d](https://github.com/Ruslan-Nazarov/papanda-research/tree/7c1636d1190922e9eefc80389178f2531c6b71b6).
 
 Archived release v0.1.0: [10.5281/zenodo.25326239](https://doi.org/10.5281/zenodo.25326239) · All versions: [10.5281/zenodo.25326238](https://doi.org/10.5281/zenodo.25326238)
 
