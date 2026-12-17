@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-009-RIGIDITY",
+  "kind": "theorem",
+  "title": "Exact prime-power rigidity criterion",
+  "publication_id": "PUB-009",
+  "legacy_ids": [
+    "MHT-012-T01"
+  ],
+  "source_label": "thm:rigidity",
+  "source_lines": [
+    167,
+    178
+  ],
+  "statement_path": "results/PR-PUB-009-RIGIDITY/statement.tex",
+  "proof_path": "publications/PUB-009/source/paper.tex",
+  "proof_form": "full paper and specified assumptions; numerical estimates remain conditional",
+  "status": "Analytical proof; targeted finite exact tests replayed.",
+  "novelty_status": "not established",
+  "graph_links": {
+    "contradiction": "see paper and open-question register",
+    "quality": "explicit hypotheses in paper",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no general parser execution inferred"
+  },
+  "version": "0.3",
+  "page": "results/PR-PUB-009-RIGIDITY/README.md"
+}

@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: Nazarov
     given-names: Ruslan
-version: "0.1.0"
-doi: 10.5281/zenodo.25326239
+version: "0.2.0"
+doi: 10.5281/zenodo.25326238
 repository-code: https://github.com/Ruslan-Nazarov/papanda-research
-date-released: 2026-12-17
+date-released: 2026-12-18

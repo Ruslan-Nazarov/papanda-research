@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the specific public version and exact GitHub commit."
+message: "Please cite the DOI for this exact public version and the exact GitHub commit."
 title: "Linear-Norm Exchange Operators and Schur-Reduced Weighted Frames in Symmetric-Power Spectral Height Presentations"
 type: article
 authors:
@@ -9,3 +9,4 @@ version: "1.3"
 date-released: 2026-12-18
 repository-code: https://github.com/Ruslan-Nazarov/papanda-research
 url: https://github.com/Ruslan-Nazarov/papanda-research/tree/main/publications/PUB-008
+doi: 10.5281/zenodo.25349490

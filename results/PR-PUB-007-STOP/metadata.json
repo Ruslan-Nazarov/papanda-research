@@ -1,0 +1,28 @@
+{
+  "id": "PR-PUB-007-STOP",
+  "kind": "barrier",
+  "title": "Multiplicative direct-vector calibration obstruction",
+  "publication_id": "PUB-007",
+  "legacy_ids": [
+    "PA-C05",
+    "G04-T01"
+  ],
+  "source_label": "sec:trace2",
+  "source_lines": [
+    161,
+    169
+  ],
+  "statement_path": "results/PR-PUB-007-STOP/statement.tex",
+  "proof_path": "publications/PUB-007/source/paper.tex",
+  "proof_form": "full paper and specified assumptions; numerical estimates remain conditional",
+  "status": "Internal cross-audit; restricted model, no universal impossibility claim.",
+  "novelty_status": "not established",
+  "graph_links": {
+    "contradiction": "see paper and open-question register",
+    "quality": "explicit hypotheses in paper",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no general parser execution inferred"
+  },
+  "version": "1.3",
+  "page": "results/PR-PUB-007-STOP/README.md"
+}

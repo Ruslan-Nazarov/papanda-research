@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — nine-preprint public snapshot (2026-12-18)
+
+- Added PUB-007–009, their individual Zenodo DOIs, ten result records and reproducibility evidence.
+- Added result metadata cards, updated citation files, and regenerated the current public manifest. Historical manifests remain available for the corresponding prior snapshots.
+- No mathematical claims changed in this archive update; human peer review and priority remain unestablished.
+
 ## 0.1.0 — initial public snapshot (2026-12-17)
 
 - Six preprints reconstructed from the latest publication archive.

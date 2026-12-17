@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-008-PERTURB",
+  "kind": "theorem",
+  "title": "Perturbed exchange operator stability",
+  "publication_id": "PUB-008",
+  "legacy_ids": [
+    "PB-C02"
+  ],
+  "source_label": "thm:gate1_exch",
+  "source_lines": [
+    138,
+    154
+  ],
+  "statement_path": "results/PR-PUB-008-PERTURB/statement.tex",
+  "proof_path": "publications/PUB-008/source/paper.tex",
+  "proof_form": "full paper and specified assumptions; numerical estimates remain conditional",
+  "status": "Analytical proof in public paper; targeted numerical tests replayed.",
+  "novelty_status": "not established",
+  "graph_links": {
+    "contradiction": "see paper and open-question register",
+    "quality": "explicit hypotheses in paper",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no general parser execution inferred"
+  },
+  "version": "1.3",
+  "page": "results/PR-PUB-008-PERTURB/README.md"
+}

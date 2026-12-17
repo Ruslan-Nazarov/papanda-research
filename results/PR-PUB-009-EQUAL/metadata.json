@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-009-EQUAL",
+  "kind": "theorem",
+  "title": "Equal multipliers: capacity bottleneck and exact rate",
+  "publication_id": "PUB-009",
+  "legacy_ids": [
+    "MHT-012-T02"
+  ],
+  "source_label": "thm:equal",
+  "source_lines": [
+    223,
+    244
+  ],
+  "statement_path": "results/PR-PUB-009-EQUAL/statement.tex",
+  "proof_path": "publications/PUB-009/source/paper.tex",
+  "proof_form": "full paper and specified assumptions; numerical estimates remain conditional",
+  "status": "Analytical proof; targeted finite exact tests replayed.",
+  "novelty_status": "not established",
+  "graph_links": {
+    "contradiction": "see paper and open-question register",
+    "quality": "explicit hypotheses in paper",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no general parser execution inferred"
+  },
+  "version": "0.3",
+  "page": "results/PR-PUB-009-EQUAL/README.md"
+}

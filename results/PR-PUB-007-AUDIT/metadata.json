@@ -1,0 +1,28 @@
+{
+  "id": "PR-PUB-007-AUDIT",
+  "kind": "audit",
+  "title": "Dependency audit: line coverage is not graph compression",
+  "publication_id": "PUB-007",
+  "legacy_ids": [
+    "PA-C03",
+    "PUB-G01"
+  ],
+  "source_label": "sec:trace1",
+  "source_lines": [
+    135,
+    160
+  ],
+  "statement_path": "results/PR-PUB-007-AUDIT/statement.tex",
+  "proof_path": "publications/PUB-007/source/paper.tex",
+  "proof_form": "full paper and specified assumptions; numerical estimates remain conditional",
+  "status": "Exact count under a declared replacement-accounting scenario, not a proof reconstruction; replay exit 0.",
+  "novelty_status": "not established",
+  "graph_links": {
+    "contradiction": "see paper and open-question register",
+    "quality": "explicit hypotheses in paper",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no general parser execution inferred"
+  },
+  "version": "1.3",
+  "page": "results/PR-PUB-007-AUDIT/README.md"
+}
