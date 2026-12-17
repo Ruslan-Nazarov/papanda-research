@@ -62,4 +62,4 @@ Each page carries a frozen source extract and proof route. Publication is separa
 
 ## Derivative expositions (not additional result IDs)
 
-- [SCI-001 v0.2](../publications/SCI-001/README.md) — exposition of PR-PUB-006-THM-CRITERION; standalone deposit pending.
+- [SCI-001 v0.2](../publications/SCI-001/README.md) — exposition of PR-PUB-006-THM-CRITERION; public discussion draft deposited.
