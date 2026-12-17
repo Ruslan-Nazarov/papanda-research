@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype}
+\geometry{margin=27mm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Mpc}{\,\mathrm{Mpc}}
+\title{Singular-Perturbation Asymptotics and Rigorous Bounds for the Cosmological Sound Horizon}
+\author{Ruslan Nazarov}
+\date{15 December 2026 \quad\textit{Preprint v1.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a fixed-background, fixed-endpoint sound-horizon integral with a compensated stiff-fluid contribution and, more generally, a nonnegative additional density profile. For the stiff perturbation of strength $e$, we prove explicit two-sided bounds and an expansion of the horizon deficit through $e^2\log e$, with an $O(e^2)$ remainder at fixed background parameters. In particular, the leading deficit is proportional to $\sqrt e$, rather than $e$. For general profiles we derive a sharp supremum in a broad envelope class and identify pointwise extremizers subject to the logarithmic slope constraint imposed by separate energy conservation with $-1\le w\le1$. For a specified reference background, any such profile confined in the sense of exterior smallness to a window of at most three e-folds, with ratio to the reference density at most $10^{-3}$ outside and at both endpoints, yields a deficit strictly below $4.965875$ Mpc, without an interior amplitude cap. All scalar inequalities in this bound and a separate illustrative threshold calculation admit rational-arithmetic verification. These statements concern mathematical background integrals; they do not determine the drag epoch, establish observational constraints, or resolve the Hubble tension.
+\end{abstract}
+\noindent\textbf{Keywords:} sound horizon; stiff fluid; singular perturbation; asymptotic expansion; energy conservation; extremal profiles.
+
+\section{Introduction and scope}
+The acoustic scale of the baryon--photon plasma is an important ingredient in cosmological inference \cite{EH}. An additional component that increases the early expansion rate can reduce the distance over which sound propagates. The use of stiff-like early energy to change the sound horizon is already present in Khosravi's cosmological constant potential model \cite{Khosravi}. Nucleosynthesis constraints on a stiff fluid have also been studied directly \cite{Dutta}. More generally, early dark energy has been investigated as a possible modification of the pre-recombination expansion history \cite{Poulin}. We do not propose a new physical component or claim novelty for those mechanisms.
+
+The narrower question here is mathematical: what can be proved about the magnitude and asymptotic structure of the deficit, and what restrictions follow from a conservation law without choosing a specific scalar-field potential? Expanding the integrand at fixed positive scale factor gives a linear perturbation, but this expansion need not be integrable at the lower endpoint. A second difficulty is that arbitrary compactly supported density profiles are not compatible with separate conservation and bounded equation of state. We treat these two issues using a regularizing change of integration variable and sharp pointwise envelopes, respectively. The underlying methods are classical; scientific priority for the specific formulas and bounds is not asserted.
+
+Let $y$ be the scale factor normalized to unity today. Write
+\begin{equation}
+ Q(y)=a+by+dy^4,\qquad f(y)=(1+ky)^{-1/2},\qquad R(y)=y^{-2}-y^4,
+ \label{eq:model}
+\end{equation}
+where $a>0$, $b,d,k\ge0$, $C>0$, and $0<Y\le1$. Define
+\begin{equation}
+ S(e)=C\int_0^Y \frac{f(y)}{\sqrt{Q(y)+eR(y)}}\dd y,\quad
+ D(e)=\frac{S(0)-S(e)}{C},\quad \Delta(e)=CD(e),\qquad e\ge0.
+ \label{eq:def}
+\end{equation}
+The dimensionless quantity is $D$; $S$ and $\Delta$ have the units of $C$. In a spatially flat radiation--matter--vacuum background with $a+b+d=1$, the compensated stiff term gives
+\begin{equation}
+ \frac{H(y)^2}{H_{\rm ref}^2}=ay^{-4}+by^{-3}+(d-e)+ey^{-6}.
+ \label{eq:hubble}
+\end{equation}
+Here $H_{\rm ref}$ is fixed, $C=c_{\rm light}/(\sqrt3 H_{\rm ref})$, and $k$ describes the baryon loading of the acoustic speed. In the physical interpretation with nonnegative vacuum density require $e\le d$. The mathematical integral in \eqref{eq:def} is defined for every $e\ge0$ because $R\ge0$ on the integration interval. The $y^{-6}$ density law is the stiff-fluid specialization of the known mechanism in \cite{Khosravi}; we hold the reference constants and $Y$ fixed. In particular, $Y$ is an input, not the output of a recombination calculation. All asymptotics below are for fixed $a,b,d,k,Y$.
+
+For general positive backgrounds and additive contributions $Z\ge0$, we use the deficit functional
+\begin{equation}
+ \Delta[Z]= C\int_0^Y f(y)g(Q(y),Z(y))\dd y,\qquad
+ g(A,z)=A^{-1/2}-(A+z)^{-1/2}.
+ \label{eq:general}
+\end{equation}
+The reference normalization in this functional does not implicitly renormalize $H$ at $y=1$. In particular, a general additive profile $Z$ is not the same object as the compensated term $eR$ of \eqref{eq:def}. We use the elementary facts $g\ge0$, $\partial_z g>0$, and $\partial_A g\le0$ for $A>0,z\ge0$.
+
+\section{Two-sided stiff-fluid bounds}
+\begin{theorem}[C02]\label{th:bounds}
+For $e>0$ and every $0<M\le Y$,
+\begin{align}
+ L_M(e)&\le D(e)<U_Y(e),\\
+ U_Y(e)&=\frac{\sqrt e+\sqrt aY-\sqrt{aY^2+e}}{a},\\
+ L_M(e)&=\frac{f(M)}{Q(M)}\left[\sqrt{e(1-M^6)}+\sqrt{Q(M)}M
+ -\sqrt{Q(M)M^2+e(1-M^6)}\right].
+\end{align}
+At $e=0$ both bounds are zero. Furthermore $D(e)\sim \sqrt e/a$ as $e\downarrow0$, and $D$ is continuous and strictly increasing on $[0,\infty)$.
+\end{theorem}
+\begin{proof}
+Since $Q\ge a$, $f\le1$ and $R<y^{-2}$ for $y>0$, the deficit integrand is bounded above strictly by $g(a,e/y^2)$ when $e>0$. On $(0,M]$, use $Q(y)\le Q(M)$, $f(y)\ge f(M)$ and $R(y)\ge(1-M^6)y^{-2}$. Integrating the resulting bounds uses the primitive
+\[
+ \int g(A,E/y^2)\dd y=\frac{\sqrt A y-\sqrt{Ay^2+E}}{A}
+\]
+for $A>0$, $E\ge0$. For the asymptotic result take $M=e^{1/4}$ once $M\le Y$. Then $M\to0$ and $\sqrt e/M\to0$. Rationalizing the difference of the last two terms in $L_M$ shows that it is $O(e/M)=o(\sqrt e)$, while $f(M)/Q(M)\to1/a$. The upper bound has the same leading term. Continuity follows by dominated convergence using $f/\sqrt a$, and strict increase from $R>0$ almost everywhere.
+\end{proof}
+\begin{corollary}[Conditional radiation-era estimate]\label{cor:rad}
+In \eqref{eq:hubble}, the stiff-to-radiation ratio at scale factor $y$ is $r(y)=e/(ay^2)$. For $e>0$,
+\begin{equation}
+ \Delta(e)< C\sqrt e/a=\frac{Cy}{\sqrt a}\sqrt{r(y)}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{th:bounds}, $\sqrt{aY^2+e}>\sqrt aY$ for $e>0$.
+\end{proof}
+This estimate is conditional on the same stiff density law and fixed background throughout. It is not a nucleosynthesis likelihood constraint. In particular, it cannot be transferred to a component whose dilution law changes after a prescribed early epoch.
+
+\section{Expansion through the second logarithmic term}
+\begin{theorem}[A05]\label{th:exp}
+Under the hypotheses of \eqref{eq:model}--\eqref{eq:def}, as $e\downarrow0$,
+\begin{align}
+ D(e)={}&\frac{\sqrt e}{a}+\beta e\log\frac{e}{4a}+\Gamma e
+ -\frac23\phi_2e^{3/2}+\gamma e^2\log e+O(e^2),\label{eq:exp}\\
+ \beta={}&\frac{ak+3b}{8a^{5/2}},\qquad
+ \phi_2=\frac{3a^2k^2+8abk+24b^2}{8a^4},\\
+ \gamma={}&-\frac{15(ak+3b)(a^2k^2+7b^2)}{256a^{11/2}},\qquad
+ \Gamma=\frac{ak+5b}{8a^{5/2}}+\frac12\mathcal F,
+\end{align}
+where the finite part is
+\begin{equation}
+ \mathcal F=\lim_{\ell\downarrow0}\left[
+ \int_\ell^Y f R Q^{-3/2}\dd y-\frac{a^{-3/2}}{\ell}
+ -\frac{ak+3b}{2a^{5/2}}\log\ell\right].\label{eq:FP}
+\end{equation}
+The remainder is for fixed parameters, not uniform as $a$ or $Y$ approaches zero. If $b>0$ or $k>0$, truncation after the $e^{3/2}$ term has a nonzero leading $e^2\log e$ remainder.
+\end{theorem}
+\begin{proof}
+\textit{Removal of the compensation term.} Put
+\[
+ T_0=\int_0^Y f g(Q,e/y^2)\dd y,\qquad n_0=\frac12\int_0^Y fy^4Q^{-3/2}\dd y.
+\]
+With $A_y=Q+e/y^2$,
+\[
+ T_0-D=\frac12\int_0^Y f(y)\int_0^{ey^4}(A_y-t)^{-3/2}\dd t\dd y.
+\]
+The inner argument lies between $Q$ and $Q+e/y^2$. The derivative of $u^{-3/2}$ has modulus at most $(3/2)a^{-5/2}$ there. Hence
+\begin{equation}
+ 0\le en_0-(T_0-D)\le\frac{e^2Y^3}{4a^{5/2}}.
+ \label{eq:comp}
+\end{equation}
+This avoids differentiating a singular integral at $e=0$.
+
+\textit{Regular coordinate.} Let $v=y\sqrt{Q(y)}$, $V=Y\sqrt{Q(Y)}$. Its derivative is $(Q+yQ'/2)/\sqrt Q>0$, so the inverse is real analytic on a neighborhood of the closed interval. Then
+\[
+ T_0=\int_0^V\phi(v)K_e(v)\dd v,\qquad
+ \phi(v)=\frac{f(y)}{Q(y)+yQ'(y)/2},\quad K_e(v)=1-\frac{v}{\sqrt{v^2+e}}.
+\]
+The inverse series at zero is
+\[
+ y=\frac{v}{\sqrt a}-\frac{bv^2}{2a^2}+\frac{5b^2v^3}{8a^{7/2}}+O(v^4).
+\]
+Substitution gives $\phi(v)=\sum_{j=0}^3\phi_jv^j+G_4(v)$, with
+\begin{align*}
+ \phi_0&=1/a,& \phi_1&=-\frac{ak+3b}{2a^{5/2}},\\
+ \phi_2&=\frac{3a^2k^2+8abk+24b^2}{8a^4},&
+ \phi_3&=-\frac{5(ak+3b)(a^2k^2+7b^2)}{16a^{11/2}}.
+\end{align*}
+Since $\phi$ is analytic on $[0,V]$ (the denominators are strictly positive), $G_4(v)/v^4$ extends continuously to zero and has finite supremum in absolute value, say $M_4$.
+
+\textit{Exact moments.} Write $J_j=\int_0^V v^jK_e(v)\dd v$ and $W_* =\sqrt{V^2+e}$. Direct integration yields
+\begin{align*}
+ J_0&=V-W_*+\sqrt e,\\
+ J_1&=(V^2-VW_*+e\operatorname{arsinh}(V/\sqrt e))/2,\\
+ J_2&=V^3/3-W_*^3/3+eW_*-(2/3)e^{3/2},\\
+ J_3&=V^4/4-VW_*(2V^2-3e)/8-(3e^2/8)\operatorname{arsinh}(V/\sqrt e).
+\end{align*}
+The expressions vanish at $V=0$ and differentiation recovers their integrands. Expanding at fixed positive $V$,
+\begin{align*}
+ J_0&=\sqrt e-e/(2V)+O(e^2),\\
+ J_1&=(e/2)\log(2V/\sqrt e)-e/4+O(e^2),\\
+ J_2&=eV/2-(2/3)e^{3/2}+O(e^2),\\
+ J_3&=eV^2/4+(3/16)e^2\log e+O(e^2).
+\end{align*}
+\textit{Remainder control.} Taylor's theorem on $x\ge0$ for $(1+x)^{-1/2}$ implies $|K_e(v)-e/(2v^2)|\le3e^2/(8v^4)$ for $v>0$. Thus
+\[
+ \left|\int_0^V G_4K_e\dd v-\frac e2\int_0^V G_4/v^2\dd v\right|
+ \le \frac38M_4Ve^2.
+\]
+This controls the remainder analytically, including the case $\phi_3=0$.
+
+\textit{Finite parts.} Define
+\[
+ \mathcal F_v=\lim_{s\downarrow0}\left[\int_s^V \phi(v)/v^2\dd v-\phi_0/s+\phi_1\log s\right].
+\]
+It exists and equals $-\phi_0/V+\phi_1\log V+\phi_2V+\phi_3V^2/2+\int_0^V G_4/v^2\dd v$. Combining the four moments and the remainder gives
+\begin{align*}
+ T_0={}&\phi_0\sqrt e-\frac{\phi_1}{4}e\log e
+ +e\left[\frac{\mathcal F_v}{2}+\phi_1\left(\frac{\log2}{2}-\frac14\right)\right]\\
+ &-\frac23\phi_2e^{3/2}+\frac3{16}\phi_3e^2\log e+O(e^2).
+\end{align*}
+In \eqref{eq:FP}, the $y^{-2}$ part of $R$ transforms to $\phi(v)/v^2\dd v$ and the $-y^4$ part integrates to $-2n_0$ in the limit. Since $v(\ell)=\sqrt a\ell(1+b\ell/(2a)+O(\ell^2))$, we have
+\[
+ \frac{\phi_0}{v(\ell)}=\frac{a^{-3/2}}\ell-\frac{b}{2a^{5/2}}+O(\ell),\quad
+ \log v(\ell)=\log\ell+\tfrac12\log a+O(\ell).
+\]
+Consequently $\mathcal F=\mathcal F_v-b/(2a^{5/2})-(\phi_1/2)\log a-2n_0$, and \eqref{eq:comp} yields \eqref{eq:exp} with the stated coefficients. The final assertion follows from $\gamma\ne0$ when $b+k>0$.
+\end{proof}
+The coefficient of $e^2\log e$ identifies the order of the earlier remainder; it does not by itself ensure better numerical accuracy at a particular finite $e$.
+
+\section{A certified threshold example}\label{sec:threshold}
+Use the following exact reference parameters throughout the numerical examples and Section~\ref{sec:window}:
+\begin{equation}
+ \begin{gathered}
+ a=9/100000,\quad b=63/200,\quad d=68491/100000,\\
+ k=1680000/2473,\quad Y=50/53047,\quad
+ C^2=22468879468420441/3407070000\ \mathrm{Mpc}^2.
+ \end{gathered}\label{eq:params}
+\end{equation}
+The normalization corresponds to $H_{\rm ref}=67.4\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $c_{\rm light}=299792.458\,\mathrm{km\,s^{-1}}$. These are fixed illustrative inputs, not estimated parameters in this study.
+\begin{proposition}[C03]\label{prop:threshold}
+For \eqref{eq:params}, $\Delta(e)=0.1\Mpc$ has a unique solution $e_*$ on $(0,d]$, and
+\[
+ 1.243750\times10^{-17}<e_*<1.244875\times10^{-17}.
+\]
+\end{proposition}
+\begin{proof}
+For $0<e\le d$, put $Q_t=Q-ey^4$, a nondecreasing function with $Q_t\ge a$. Decompose $D=T-N$, with
+\[
+ T=\int_0^Y f g(Q_t,e/y^2)\dd y,\qquad
+ N=\int_0^Y f(Q_t^{-1/2}-Q^{-1/2})\dd y.
+\]
+Here $0\le N\le eY^5/(10a^{3/2})$ by the derivative bound for the inverse square root. On each panel $[p,q]$, monotonicity gives
+\[
+ f(q)\int_p^q g(Q_t(q),e/y^2)\dd y\le T_{[p,q]}
+ \le f(p)\int_p^q g(Q_t(p),e/y^2)\dd y.
+\]
+For a constant $A$ the panel integral is $(h_A(p)-h_A(q))/A$, where
+\[
+ h_A(y)=\frac{e}{\sqrt{Ay^2+e}+\sqrt A y}.
+\]
+We bound square roots by rational intervals: for rational $x\ge0$ and integer grid $G=10^{65}$, take $j=\lfloor\sqrt{\lfloor G^2x\rfloor}\rfloor$, using integer square root, and enclose $\sqrt x$ by $[j/G,(j+1)/G]$. The 800 panels have endpoints $Y(i/800)^2$, $i=0,\ldots,800$. Products and divisions use the appropriate monotone interval endpoints, each panel contribution is rounded outward on the same grid, and the $N$ bound is subtracted from the lower sum before multiplication by an enclosure of $C$. The supplied rational-arithmetic program proves the comparisons in Table~\ref{tab:threshold}. Existence and uniqueness follow by continuity and strict monotonicity from Theorem~\ref{th:bounds}.
+\end{proof}
+\begin{table}[ht]
+\centering
+\caption{Outward-rounded display of rational enclosures for $\Delta=CD$, in Mpc. Exact rational comparisons, not these decimal displays, are used in the certificate.}\label{tab:threshold}
+\begin{tabular}{@{}lrrl@{}}\toprule
+$e$ & Lower & Upper & Relative to 0.1 Mpc\\\midrule
+$10^{-17}$ &0.0896882&0.0897096& Below\\
+$1.243750\cdot10^{-17}$&0.0999658&0.0999909& Below\\
+$1.244875\cdot10^{-17}$&0.1000108&0.1000359& Above\\
+$10^{-16}$&0.2809194&0.2810315& Above\\\bottomrule
+\end{tabular}
+\end{table}
+A direct numerical quadrature gives $S(0)\simeq147.73904\Mpc$. A separate model-assisted audit obtained consistent enclosures by interval integration in Arb; the rational certificate above is sufficient and independent of that report. No sharp threshold digits beyond the displayed rigorous bracket are required here.
+
+\paragraph{Physical interpretation.} At the mathematical threshold, $r(y)=1$ near $1+z=2.69\times10^6$. For the illustrative early scale factor $y_B=2.35\times10^{-10}$, the same threshold gives $r(y_B)>2.5\times10^6$, incompatible with radiation dominance at that epoch. Conversely, if $r(y_B)\le1$, Corollary~\ref{cor:rad} gives $\Delta<6.4\times10^{-5}\Mpc$ for $e>0$ (and zero for $e=0$). Mapping $y_B$ to a temperature of order 1 MeV depends on the thermal history. The conclusion is a conditional mathematical bound, not a BBN abundance calculation \cite{Dutta}, and the threshold is not a viable cosmological fit.
+
+\section{Extremal bounds for additional density profiles}
+\subsection{A broad envelope class}
+\begin{theorem}[A06]\label{th:a06}
+Assume $Q\ge a>0$, $0\le f\le1$, $Z\ge0$ measurable and finite almost everywhere, and $Z(y)\le aF(B/y)^2$ for $B\le y\le Y$, with $0<B<Y$, $F\ge0$. Then
+\begin{equation}
+ \Delta[Z]\le U=\frac{C}{\sqrt a}\left[B\sqrt{1+F}+Y-\sqrt{Y^2+FB^2}\right].
+\end{equation}
+This is the supremum over the whole class, not necessarily over fixed $Q,f$ or over separately conserved densities.
+\end{theorem}
+\begin{proof}
+On $(0,B)$ the integrand in \eqref{eq:general} is at most $C/\sqrt a$. On $[B,Y]$ it is at most $Cg(a,aF(B/y)^2)$. The latter has primitive $C(y-\sqrt{y^2+FB^2})/\sqrt a$. Summing gives the formula. To prove sharpness over the class, choose $Q=a$, $f=1$, $Z=M$ on $(0,B)$ and $Z=aF(B/y)^2$ on $[B,Y]$. Then $\Delta=U-CB/\sqrt{a+M}\to U$ as $M\to\infty$. For finite $Z$ almost everywhere the supremum is not attained. At fixed $Q,f$ the corresponding supremum is instead obtained by taking the infinite pre-$B$ limit and the maximal allowed envelope after $B$ in \eqref{eq:general}.
+\end{proof}
+If $Z=y^4\rho_X/\rho_{\rm ref}$ with fixed reference density, conservation gives $\dd\log Z/\dd\log y=1-3w$. Thus $w\ge1$ after $B$ and $Z(B)\le aF$ suffice for the post-$B$ envelope. The envelope can fail when $w<1$ later; initial smallness or BBN compatibility alone does not imply it. The extremizing discontinuity used in the proof is a mathematical construction, not a conserved fluid solution.
+
+\subsection{Conservation-law slope constraints}
+Set $W=Cf/\sqrt Q$, $q=Z/Q$, and $h(q)=1-(1+q)^{-1/2}$. The deficit is $\int W h(q)\dd y$. Here $q$ is a ratio to the reference density, not the fraction $Z/(Q+Z)$. The increasing, concave function $h$ satisfies $0\le h(q)\le q/2$. For example, if $q\le F$ on $E$ and $q\le\epsilon$ outside, the deficit is at most $h(F)\int_E W+h(\epsilon)\int_{E^c} W$. Jensen's inequality also gives $\Delta/S(0)\le h(\mu)$ for finite weighted mean $\mu=\int Wq/S(0)$, so a target $\Delta_0<S(0)$ requires $\mu\ge(1-\Delta_0/S(0))^{-2}-1$. These elementary bounds motivate the following exact extremizers.
+
+Write $t=\log y$, $z(t)=\log Z(e^t)$ for positive profiles. Suppose $z$ is locally absolutely continuous and
+\begin{equation}
+ -2\le z'(t)\le4\quad\text{almost everywhere}.\label{eq:slope}
+\end{equation}
+This corresponds to $-1\le w\le1$ under the separate conservation law. Equivalently, $-2(t-s)\le z(t)-z(s)\le4(t-s)$ for $s<t$. Finite pointwise minima and maxima of functions with these common difference bounds preserve the bounds and local absolute continuity.
+\begin{theorem}[T3: minimal profile at a prescribed peak]\label{th:t3}
+If $q(y_p)\ge F>0$ and \eqref{eq:slope} holds, then
+\[
+ Z(y)\ge Z_{\min}(y)=FQ(y_p)\min\{(y/y_p)^4,(y_p/y)^2\}.
+\]
+The bound is attained by this profile in the slope class, so it gives the minimum of the increasing deficit functional subject only to the prescribed-point constraint. If $0\le\dd\log Q/\dd\log y\le4$, its ratio $q$ has a global maximum at $y_p$.
+\end{theorem}
+\begin{proof}
+Integrate the upper slope from the left to $y_p$ and the lower slope from $y_p$ to the right. The stated lower envelope has slopes 4 and $-2$, joins continuously at $y_p$, and satisfies the required value. Under the slope condition on $Q$, its ratio to $Q$ is nondecreasing on the left and nonincreasing on the right.
+\end{proof}
+\begin{theorem}[T4: maximal profile in a fixed window]\label{th:t4}
+Let $Q>0$ be locally absolutely continuous in logarithmic scale with $0\le\dd\log Q/\dd\log y\le4$. Fix $0<B_1<B_2$, $F\ge\epsilon>0$. Impose \eqref{eq:slope}, $q\le F$ inside the window, and $q\le\epsilon$ outside the open window, including its endpoints. The pointwise largest admissible $Z$ is
+\begin{equation}
+ Z_{\max}(y)=\begin{cases}
+ \min\{FQ(y),\epsilon Q(B_1)(y/B_1)^4,\epsilon Q(B_2)(B_2/y)^2\},& B_1\le y\le B_2,\\
+ \epsilon Q(y),&\text{otherwise}.
+ \end{cases}\label{eq:max}
+\end{equation}
+Without an amplitude cap, omit $FQ(y)$ from the minimum. This profile attains the maximum of $\Delta$ for the given window in this class.
+\end{theorem}
+\begin{proof}
+The three constraints give the three pointwise upper bounds by integrating the slopes forward from $B_1$ and backward from $B_2$. Each logarithmic component of the minimum satisfies the common difference bounds. Each is at least $\epsilon Q$ inside the window: this follows from the upper bound 4 on the slope of $Q$ from the left, its nonnegative slope from the right, and $F\ge\epsilon$. At each endpoint the minimum equals $\epsilon Q$ exactly. Continuous pasting to the exterior preserves \eqref{eq:slope}. The profile is therefore admissible and dominates every competitor; monotonicity of $h$ proves maximality.
+\end{proof}
+A nonzero separately conserved profile with bounded logarithmic slope cannot become exactly zero at a finite positive scale factor. This follows from the lower bounds obtained by integrating from an interior point. Thus exterior smallness, rather than literal compact support, is the appropriate condition in this class. Attainability in the slope class does not establish attainability by a smooth canonical scalar potential or by a model satisfying observational constraints.
+
+\section{A bound valid for every short window}\label{sec:window}
+\begin{theorem}[A08]\label{th:a08}
+Fix the parameters \eqref{eq:params} and $\epsilon=10^{-3}$. Suppose $Z>0$ with logarithm locally absolutely continuous in $\log y$ satisfies \eqref{eq:slope} on $[B_1,B_2]$, where $\log(B_2/B_1)\le3$. Assume $q=Z/Q\le\epsilon$ outside the open window, including both endpoints even when $B_2>Y$. Then, without any interior peak cap,
+\[
+ \Delta[Z]<\frac{39727}{8000}\Mpc=4.965875\Mpc<5\Mpc.
+\]
+The zero profile also satisfies this conclusion.
+\end{theorem}
+\begin{proof}
+If $B_1\ge Y$, the exterior estimate alone gives $\Delta\le\epsilon S(0)/2$. Otherwise $B_2\le\exp(3)Y<21Y<0.02$. For $0<y\le0.02$,
+\[
+ 0\le \frac{\dd\log Q}{\dd\log y}=\frac{by+4dy^4}{Q(y)}
+ \le1+\frac{3dy^3}{b}<1.001.
+\]
+Set $L=\log(B_2/B_1)$ and $t=\log(y/B_1)$. The forward slope constraint at $B_1$ and backward constraint at $B_2$ imply
+\[
+ q(y)\le\epsilon\min\{\exp(4t),\exp(3.001(L-t))\},\quad 0\le t\le L.
+\]
+In deriving the second term, $Q(B_2)/Q(y)\le\exp(1.001(L-t))$; the constraint at $B_2$ is needed even outside the integration domain.
+
+Let $m(y)=yW(y)$. Its logarithmic derivative is
+\[
+ 1-\tfrac12\left[ky/(1+ky)+yQ'(y)/Q(y)\right].
+\]
+Both terms in brackets are nondecreasing: for the second term, the derivative of the weighted mean of the monomial degrees $0,1,4$ is their weighted variance. The sum at $Y$ is strictly less than 2, so $m$ increases on $(0,Y]$. The rational inequalities $m(Y)<97\Mpc$ and $S(0)\le CY/\sqrt a<256\Mpc$ follow by squaring positive quantities. In particular, the exterior estimate in the first case is below $0.128\Mpc$.
+
+Using $h(q)\le q/2$, the exterior part of the deficit is bounded by $\epsilon S(0)/2$ and the interior part by
+\[
+ \frac{97\epsilon}{2}\Mpc\int_0^L\min\{e^{pt},e^{r(L-t)}\}\dd t,
+ \qquad p=4,\quad r=3001/1000.
+\]
+When $B_2>Y$, only the positive exponential envelope is extended to the full window in this estimate, not the bound on $m$ beyond $Y$. The integral is exactly $(1/p+1/r)(\exp(prL/(p+r))-1)$, by splitting at $t=rL/(p+r)$. Now $1/p+1/r<7/12$, $prL/(p+r)<5145/1000$, and $\exp(5145/1000)<172$. The exponential inequalities can be checked by summing the exponential series through order 40 and bounding the remaining positive tail by $t_{40}x/[41(1-x/42)]$, with $t_{40}=x^{40}/40!$. All other comparisons involve rational numbers, using $C^2$ where necessary. Consequently
+\[
+ \Delta<\frac{1}{2000}\left(256+97\cdot171\cdot\frac7{12}\right)\Mpc
+ =\frac{39727}{8000}\Mpc.
+\]
+\end{proof}
+The bound is conservative; it is not a determination of the optimal constant over all window positions. Its hypotheses are substantive: the window width and the right endpoint constraint cannot simply be deleted from the proof. We make no quantitative claim about a sharp optimum. A profile from a physical model must be checked against both exterior constraints, the width, the fixed background and the conservation law before applying the theorem.
+
+\section{Discussion and limitations}
+The results separate two kinds of restrictions. For a compensated stiff contribution, the endpoint singularity makes the leading response nonlinear in its coefficient and determines successive fractional-power and logarithmic corrections. For separately conserved general profiles, slope and boundary restrictions bound the attainable change, independent of a particular potential or a scan of amplitudes. These are statements about the given functional, not bounds on fitted cosmological parameters.
+
+Several additional steps would be required to transfer a mathematical deficit to observation: thermal-history and recombination calculations, a self-consistent drag redshift, background normalization, perturbations, and a statistical analysis of the data. In particular, changing $Y$ changes the integral independently of the extra density. A stiff component that is small at an early epoch may dilute more slowly after a transition to $w<1$; no universal bound from BBN compatibility alone is claimed. The fixed-background assumptions are deliberate and limit the conclusions. The manuscript does not claim a solution to the Hubble tension, new fundamental physics, or a general exclusion of early dark energy.
+
+\section*{Reproducibility and declaration}
+The accompanying source package contains the exact rational-arithmetic checker for the threshold and the short-window bound, a symbolic checker for the inverse series and kernel moments, and numerical diagnostics of the asymptotic remainder. The analytic proofs above do not depend on numerical diagnostics. Source and historical review archives are retained separately from the new manuscript; no lost original is represented as recovered. The mathematical proofs have undergone model-assisted adversarial review, not human peer review. Scientific priority has not been established. This manuscript was prepared in a human-directed research program with assistance from ChatGPT, Claude and Gemini for mathematical derivation, verification, coding and drafting. The author is responsible for the manuscript and its claims.
+
+\begin{thebibliography}{9}
+\bibitem{EH} D. J. Eisenstein and W. Hu, Baryonic features in the matter transfer function, \textit{Astrophys. J.} \textbf{496} (1998), 605--614. \href{https://doi.org/10.1086/305424}{doi:10.1086/305424}.
+\bibitem{Khosravi} N. Khosravi, Cosmological constant potential: A resolution to the Hubble tension via the cosmological sound horizon, \textit{Phys. Rev. D} \textbf{110} (2024), 063507. \href{https://doi.org/10.1103/PhysRevD.110.063507}{doi:10.1103/PhysRevD.110.063507}.
+\bibitem{Dutta} S. Dutta and R. J. Scherrer, Big bang nucleosynthesis with a stiff fluid, \textit{Phys. Rev. D} \textbf{82} (2010), 083501. \href{https://doi.org/10.1103/PhysRevD.82.083501}{doi:10.1103/PhysRevD.82.083501}.
+\bibitem{Poulin} V. Poulin, T. L. Smith, T. Karwal and M. Kamionkowski, Early dark energy can resolve the Hubble tension, \textit{Phys. Rev. Lett.} \textbf{122} (2019), 221301. \href{https://doi.org/10.1103/PhysRevLett.122.221301}{doi:10.1103/PhysRevLett.122.221301}.
+\end{thebibliography}
+\end{document}

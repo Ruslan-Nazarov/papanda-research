@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathcal P_1}
+\title{Small Closed Cyclotomic Subsystems and Low-Leakage Configurations in Odd Perfect Numbers}
+\author{Ruslan Nazarov}
+\date{Preprint --- version 1.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ be a nonempty finite set of distinct primes congruent to $1$ modulo $3$, and put $P_X=\prod_{p\in X}p^2$, $Q_X=\prod_{p\in X}(p^2+p+1)/3$. Write $P_X/Q_X=I_X/J_X$ in lowest terms. We impose the local capacity condition $v_p(Q_X)\leq 2$ for $p\in X$, which is necessary whenever the primes in $X$ occur to exponent two in an odd perfect number. We give a finite, exact computer-assisted classification: there are no such sets with $J_X=1$ and $1\leq |X|\leq7$; with $J_X\leq300$ and $1\leq|X|\leq4$ there are precisely five locally admissible sets; with $J_X\leq50$ and $1\leq|X|\leq6$ there is precisely one. The proof reduces the infinite prime search to a bounded enumeration of reduced numerators followed by forced cyclotomic closure and exact capacity tests. A factorization certificate and a standard-library verification program permit reproduction without a factorization oracle. Consequences for components of the normalized divisor-sum graph are derived. The local examples are not claimed to occur in an odd perfect number.
+\end{abstract}
+\noindent\textbf{Keywords:} odd perfect number, divisor sum, cyclotomic polynomial, factor chain, exact computation.\\
+\textbf{MSC 2020:} 11A25, 11Y40.
+
+\section{Introduction}
+The existence of an odd perfect number is an open problem. Factor-chain arguments exploit the identity $\sigma(N)=2N$ by propagating prime divisors from one divisor-sum factor to another. Directed and weighted graphs of this kind, including mutual divisibility of quadratic divisor sums, have been used in the study of large prime factors of odd perfect numbers; see Bibby, Vyncke and Zelinsky \cite{BVZ}. Our use of the normalized quadratic factor $\Phi_3(p)/3$ is in this tradition. The familiar pair $13,61$ is not a new example. The aim here is instead an exhaustive classification subject to bounds on the number of vertices and on a reduced denominator, rather than bounds on the primes themselves.
+
+The central point is that the local capacity condition converts a rational product into two disjoint supports. Once the denominator and the number of vertices have been fixed, its numerator lies in a finite interval. Factoring that numerator provides compulsory vertices, and factoring their normalized quadratic expressions provides compulsory additional vertices. The argument does not require a bound on the largest prime factor of an odd perfect number, or any hypothesis concerning the number of its higher prime powers.
+
+The results below correspond to G008-C04 and G009-C03 in the research record. They are computer-assisted theorems in a local arithmetic class. The companion paper concerning high even exponents is logically separate. Scientific priority for the complete classifications is not asserted in this draft; the literature comparison remains subject to further review.
+
+\section{Local arithmetic model and main results}
+For a prime $r$ write $v_r(n)$ for the exponent of $r$ in a positive integer $n$, and write $\Omega(n)=\sum_r v_r(n)$, with $\Omega(1)=0$. Put $\one=\{p:p\text{ prime},\ p\equiv1\pmod3\}$. For $p\in\one$ define
+\[
+ M(p)=\frac{p^2+p+1}{3},\qquad f(p)=\frac{p^2}{M(p)}.
+\]
+For a nonempty finite $X\subseteq\one$, define $P_X,Q_X$ as in the abstract, and set
+\[
+ G_X=\gcd(P_X,Q_X),\quad I_X=P_X/G_X,\quad J_X=Q_X/G_X.
+\]
+\begin{definition}
+A set $X$ is locally admissible if $v_p(Q_X)\leq2$ for all $p\in X$. It is $M$-closed if every prime divisor of $M(p)$ lies in $X$ for every $p\in X$. We call $J_X$ the leakage of $X$.
+\end{definition}
+
+\begin{theorem}[Closed subsystems]\label{th:closed}
+There is no locally admissible $M$-closed set $X$ with $1\leq|X|\leq7$. Equivalently, there is no locally admissible $X$ of these sizes with $J_X=1$.
+\end{theorem}
+\begin{theorem}[Small leakage]\label{th:small}
+Among locally admissible sets $X$ with $1\leq|X|\leq4$ and $J_X\leq300$, the triples $(X,I_X,J_X)$ are exactly those in Table~\ref{tab:solutions}. Among locally admissible sets with $1\leq|X|\leq6$ and $J_X\leq50$, the only triple is $(\{7\},49,19)$.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\caption{Complete local classification for $1\leq |X|\leq4$, $J_X\leq300$.}\label{tab:solutions}
+\begin{tabular}{lrrl}\toprule
+$X$&$I_X$&$J_X$&$Q_X$\\\midrule
+$\{7\}$&49&19&19\\
+$\{13\}$&169&61&61\\
+$\{19\}$&361&127&127\\
+$\{13,61\}$&793&97&$13\cdot61\cdot97$\\
+$\{7,19\}$&931&127&$19\cdot127$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Passage from a perfect number]\label{lem:pass}
+Suppose $N$ is odd and perfect and let
+\[O_1(N)=\{p\in\one:v_p(N)=2\}.\]
+Every nonempty subset $X\subseteq O_1(N)$ is locally admissible.
+\end{lemma}
+\begin{proof}
+By multiplicativity, $\prod_{p\in X}\sigma(p^2)$ divides $\sigma(N)=2N$. Since $\sigma(p^2)=3M(p)$ is odd, $Q_X$ divides $N$. For every $p\in X$, $v_p(Q_X)\leq v_p(N)=2$.
+\end{proof}
+Consequently Theorem~\ref{th:closed} applies without restriction on the other prime divisors of $N$. Theorem~\ref{th:small} yields necessary conditions on subsets of $O_1(N)$, not the existence of those subsets in any particular $N$.
+
+\section{Reduction to a finite numerator search}
+\begin{lemma}[Support and capacity]\label{lem:support}
+All prime divisors of $M(p)$ belong to $\one$. For locally admissible $X$, one has
+\begin{align}
+ I_X&=\prod_{p\in X}p^{2-v_p(Q_X)},\label{eq:I}\\
+ J_X&=\prod_{r\notin X}r^{v_r(Q_X)}.\label{eq:J}
+\end{align}
+In particular, $I_X$ is cube-free, $\gcd(I_X,J_X)=1$, $\supp(I_X)\subseteq X$, and $\supp(J_X)\cap X=\varnothing$. Both integers are supported on $\one$, and $J_X=1$ if and only if $X$ is $M$-closed.
+\end{lemma}
+\begin{proof}
+If $p=1+3k$, then $p^2+p+1=3(1+3k+3k^2)$, so $v_3(p^2+p+1)=1$. A prime $r$ dividing $M(p)$ is neither $3$ nor $p$, and $p^3\equiv1\pmod r$. If $p\equiv1\pmod r$ then $r\mid3$, a contradiction. Hence $p$ has order $3$ modulo $r$, and $r\equiv1\pmod3$. The capacity condition gives $v_p(G_X)=v_p(Q_X)$ at every $p\in X$; outside $X$, $v_r(G_X)=0$. This proves the formulas and their consequences.
+\end{proof}
+
+\begin{lemma}[Finite interval]\label{lem:interval}
+Fix $m\geq1$ and $J\geq1$ supported on $\one$. Let $B=\supp(J)$, and let $p_1<\cdots<p_m$ be the $m$ least primes of $\one\setminus B$. If $|X|=m$ and $J_X=J$, then
+\begin{equation}\label{eq:interval}
+ J\prod_{i=1}^m f(p_i)\leq I_X<J3^m.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The exact identity is $I_X/J_X=\prod_{p\in X} f(p)$. The function $f(t)=3/(1+t^{-1}+t^{-2})$ is strictly increasing for $t>0$, and $f(t)<3$. No prime of $B$ belongs to $X$ by Lemma~\ref{lem:support}. Taking the least available primes proves the lower bound, and the strict upper bound follows by multiplication.
+\end{proof}
+Notice that the upper bound applies to $I_X/J_X$, not $I_X$ alone. In the nonclosed case the factor $J$ in \eqref{eq:interval} must be retained.
+
+For the three ranges in Theorems~\ref{th:closed}--\ref{th:small}, the largest integer upper endpoint is
+\[
+ \max(3^7,300\cdot3^4,50\cdot3^6)=36450.
+\]
+We enumerate each $J$ supported on $\one$ in its indicated range and every integer $I$ from the exact ceiling of the left side of \eqref{eq:interval} to $J3^m-1$. A sieve of least prime factors up to 36450 suffices to discard numerators not supported on $\one$, those with any prime exponent greater than two, and those not coprime to $J$. The sieve also enumerates the admissible $J$, without a cube-free restriction on $J$.
+
+\section{Forced closure and completeness of the exclusions}
+For fixed $(m,I,J)$ surviving the sieve, put $S=\supp(I)$ and $B=\supp(J)$. In any candidate solution $S\subseteq X$ and $B\cap X=\varnothing$. Maintain a queue of forced primes, and counts $a_r$ of the known exponents contributed by processed primes. Factor $M(p)$ for each processed $p$. For every factor $r^e$, increase $a_r$ by $e$. If $r\in B$, no new vertex is needed, but $a_r\leq v_r(J)$ must hold. If $r\notin B$, add $r$ to $S$ and the queue when it is new; then $a_r\leq2-v_r(I)$ must hold. Abort if either inequality fails or if $|S|>m$.
+
+\begin{lemma}[Safe closure tests]\label{lem:closure}
+Each rejection in this procedure excludes all locally admissible completions with the specified $(m,I,J)$.
+\end{lemma}
+\begin{proof}
+Induct on the queue operations. A newly encountered factor $r\notin B$ must belong to $X$, by \eqref{eq:J}. Each count is a lower bound on $v_r(Q_X)$ because all contributions are nonnegative. The allowed total is precisely $v_r(J)$ outside $X$ when $r\in B$, and $2-v_r(I)$ inside $X$ by \eqref{eq:I}. Thus excess counts and excess cardinality are impossible. The base step is $\supp(I)\subseteq X$.
+\end{proof}
+
+If the procedure terminates without rejection and $|S|=m$, the only possible completion is $X=S$. Check the ratio exactly and the capacity by integer arithmetic. If $|S|<m$, define a lower bound
+\[
+ L(S,m,B)=\prod_{p\in S}f(p)\prod_{i=1}^{m-|S|}f(t_i),
+\]
+where $t_i$ are the least primes of $\one\setminus(S\cup B)$. Reject if $JL(S,m,B)>I$. This step covers possible vertices not reachable from $\supp(I)$; it makes no assumption of connectedness or reachability. Equality is not rejected.
+
+In the closed-case computation only, the factorization of a forced prime's $M$-value may be skipped when that prime exceeds $3\cdot10^6$. Skipping gives a subset of the implications in Lemma~\ref{lem:closure}; it cannot justify rejection on its own. The algorithm must still close every candidate by one of the necessary tests. In particular this is not an upper bound on the primes of $X$. For the one remaining closed-case candidate we additionally split on membership of $7$; the next section records its complete certificate.
+
+\section{Exact computation for closed sets}\label{sec:closed}
+For $J=1$ and $m=1,\ldots,7$, the sieve and closure tests yield Table~\ref{tab:closed}. Every number in the second column is a count of candidate numerators, not a count of prime sets.
+\begin{table}[ht]
+\centering
+\caption{Closed-case enumeration.}\label{tab:closed}
+\begin{tabular}{rrrrr}\toprule
+$m$&Candidates&Closure/capacity&Final split&Survivors\\\midrule
+1&0&0&0&0\\2&0&0&0&0\\3&0&0&0&0\\4&4&4&0&0\\5&8&8&0&0\\6&24&24&0&0\\7&70&69&1&0\\\midrule
+Total&106&105&1&0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining case is $(m,I,J)=(7,1609,1)$. The factorizations used for forced closure include
+\[
+ M(1609)=863497,\qquad M(863497)=248542644169.
+\]
+All three numbers in $S=\{1609,863497,248542644169\}$ are prime and are certified in the computation. If $7\in X$, the divisibility chain
+\[
+ 7\longrightarrow19\longrightarrow127\longrightarrow5419\longrightarrow31
+\]
+forces five additional distinct vertices (in particular $M(5419)=31\cdot313\cdot1009$). They are disjoint from $S$, so $|X|\geq8$. If $7\notin X$, the least four additional primes allowed by the lower bound are $13,19,31,37$. Direct rational multiplication gives
+\[
+ \prod_{p\in S\cup\{13,19,31,37\}} f(p)=
+ \frac{2347150712902343717549724195279667}{1303350927960450425146402292239}>1609.
+\]
+Both possibilities are excluded. This completes the finite proof of Theorem~\ref{th:closed}, using the certified enumeration in Table~\ref{tab:closed}.
+
+\section{Exact computation for small leakage}
+There are 35 integers $J$ with $1<J\leq300$ supported on $\one$. The admissible values in $1<J\leq50$ are $7,13,19,31,37,43,49$. The case $J=1$ is already covered by Theorem~\ref{th:closed}.
+
+The same tests, now without a skipped factorization, give Table~\ref{tab:leak}. The range $m=1,\ldots,4$ uses $1<J\leq300$; the range $m=5,6$ uses $1<J\leq50$. The latter is the portion not already covered by the first range. There is no unexplored remainder. All accepted sets have $|S|=m$; hence the finite search does not require branching over unknown large primes.
+\begin{table}[ht]
+\centering
+\caption{Numerator counts and accepted local configurations.}\label{tab:leak}
+\begin{tabular}{rrrr}\toprule
+$m$&Upper bound on $J$&Candidates&Accepted\\\midrule
+1&300&208&3\\2&300&836&2\\3&300&2863&0\\4&300&8868&0\\5&50&1099&0\\6&50&3285&0\\\midrule
+Total&&17159&5\\\bottomrule
+\end{tabular}
+\end{table}
+
+For the accepted cases, direct verification suffices to establish local existence. The identities $M(7)=19$, $M(13)=61$, $M(19)=127$, and $M(61)=13\cdot97$ give the $Q_X$ entries of Table~\ref{tab:solutions}. The capacity condition holds: the only internal prime factors in the two-element cases have exponent one. Reducing the five ratios gives exactly the displayed values of $I_X,J_X$. Among these, only $\{7\}$ has leakage at most $50$, completing Theorem~\ref{th:small}.
+
+\section{Consequences for the normalized divisor-sum graph}
+For disjoint locally admissible subsets $X,Y$ of $O_1(N)$, cancellation gives the exact identities
+\begin{align*}
+ C(X,Y)&=\gcd(I_X,J_Y)\gcd(I_Y,J_X),\\
+ I_{X\cup Y}&=I_XI_Y/C(X,Y),\\
+ J_{X\cup Y}&=J_XJ_Y/C(X,Y).
+\end{align*}
+Indeed the numerator supports are disjoint and each individual fraction is reduced. All cross-cancellation is therefore accounted for by $C(X,Y)$. These identities concern reduced integers and do not assert statistical or arithmetic independence of the two sets.
+
+Consider the directed graph on $O_1(N)$ with an arc $p\to r$ if $r\mid M(p)$ and $r\in O_1(N)$. Write its weakly connected components as $X_i$, and let $c_k$ denote the number of size-$k$ components. Let
+\[
+ T=\{r:r\mid N,\ r\equiv1\pmod3,\ v_r(N)\ne2\}.
+\]
+For the empty vertex set use empty products equal to one. Between distinct weak components there are no arcs, so the cross-cancellation factor is one. Lemma~\ref{lem:support} gives
+\[
+ J_{O_1}=\prod_i J_{X_i},\qquad J_{O_1}\mid\prod_{r\in T}r^{v_r(N)}.
+\]
+For the second divisibility, $Q_{O_1}\mid N$ and all external prime factors belong to $T$. No assumption that $T$ is empty is made.
+\begin{corollary}\label{cor:budget}
+If $N$ is an odd perfect number, then
+\begin{align*}
+ \sum_{r\in T}v_r(N)&\geq\Omega(J_{O_1})\geq\sum_{k=1}^7 c_k,\\
+ \prod_{r\in T}r^{v_r(N)}&\geq J_{O_1}\geq
+ 19^{c_1}97^{c_2}301^{c_3+c_4}61^{c_5+c_6}7^{c_7}.
+\end{align*}
+If $J_{O_1}$ is prime, at most one weak component can have size at most seven.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{th:closed}, each component of size at most seven has positive leakage greater than one. Theorem~\ref{th:small} gives the lower bounds $19,97,301$ for sizes $1,2,3$ or $4$, respectively. Sizes five and six require $J>50$; the least integer supported on $\one$ larger than $50$ is $61$. For size seven the least possible nonunit leakage is at least $7$. Multiplication and additivity of $\Omega$ prove both inequalities. If the entire product is prime, only one factor can exceed one.
+\end{proof}
+
+The lower bounds $19$ and $97$ are attained in the local model, not known to be attained in an odd perfect number. The corollary places a demand on the exponents of external primes; it does not bound those exponents above. In particular these results give no contradiction for unrestricted component sizes or leakage.
+
+\section{Certificate, reproducibility and scope}
+The supplement contains two parts: the search program \texttt{code/classify.py}, adapted from the internal PUB-03C implementation, and the arithmetic certificate in \path{evidence/arithmetic_certificate.json}. The program uses Python integer and rational arithmetic throughout. The certificate stores 3,327 exact factorizations used in the queue and 25 large-prime proof witnesses (including recursive proofs). These counts depend on the processing order, not on the classification. The default replay command is
+\begin{center}\texttt{python3 code/classify.py}\end{center}
+run from the supplement root with assertions enabled. It checks every requested factorization by multiplying its factors, verifies primality, enumerates the finite intervals again, and requires agreement of the full output with the certificate. A missing factorization or unproved prime causes failure, not exclusion of a candidate. Numeric ordering of factors is fixed in generation and replay. No SymPy installation is needed for replay. The optional generator uses SymPy to propose factorizations; these proposals are checked, not taken as primality certificates.
+
+Primality below $3317044064679887385961981$ is tested with the first thirteen prime bases (through $41$), using the strict bound of Sorenson and Webster \cite{SW}. Above that bound a positive primality assertion requires a recursive Pocklington certificate: a certified factor $F\mid n-1$ with $F^2>n$ and, for every prime $r\mid F$, a witness $a$ such that
+\[
+ a^{n-1}\equiv1\pmod n,\qquad \gcd(a^{(n-1)/r}-1,n)=1.
+\]
+These are the standard sufficient conditions \cite{Pocklington}. All recursively used primes must themselves be certified. The auxiliary files also preserve the earlier separate implementation and the Claude-generated review, which reported the same classifications using PARI/GP. Its reported full residual search used exact equations for missing vertices; no residual branching was required in its runs. Its count of 4936 for the second leakage range includes $J=1$ and sizes 1--4, whereas Table~\ref{tab:leak} uses a disjoint accounting. We do not count these overlapping cases twice.
+
+The present proof is a mathematical reduction with exact computer-assisted enumeration, not a Lean or Coq formalization. The classification is confined to the stated ranges and local capacity condition. Earlier research also considered more general flow constraints; those not needed here, including unverified stronger relaxation-barrier statements, are excluded from the manuscript. No conclusion about the existence of odd perfect numbers follows.
+
+\paragraph{Research provenance and AI use.} This preprint is part of Papanda Research OP03. The human investigator directed the research and its methodology; ChatGPT, Gemini and Claude were used for generating, criticizing and checking mathematical arguments and code. The earlier model-generated review reports are not human peer review. Bibliographic priority and journal-specific disclosure remain subject to further review.
+
+\begin{thebibliography}{9}
+\bibitem{BVZ} S. Bibby, P. Vyncke and J. Zelinsky, On the third largest prime divisor of an odd perfect number, \emph{Integers} \textbf{21} (2021), A115. \url{https://math.colgate.edu/~integers/v115/v115.pdf}.
+\bibitem{SW} J. Sorenson and J. Webster, Strong pseudoprimes to twelve prime bases, \emph{Mathematics of Computation} \textbf{86} (2017), 985--1003. \href{https://doi.org/10.1090/mcom/3134}{doi:10.1090/mcom/3134}.
+\bibitem{Pocklington} H. C. Pocklington, The determination of the prime or composite nature of large numbers by Fermat's theorem, \emph{Proceedings of the Cambridge Philosophical Society} \textbf{18} (1914--1916), 29--30.
+\end{thebibliography}
+\end{document}

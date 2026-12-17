@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-004-TH-CLOSED",
+  "kind": "theorem",
+  "title": "Closed subsystems",
+  "publication_id": "PUB-004",
+  "legacy_ids": [
+    "G008-C04"
+  ],
+  "source_label": "th:closed",
+  "source_lines": [
+    43,
+    45
+  ],
+  "statement_path": "results/PR-PUB-004-TH-CLOSED/statement.tex",
+  "proof_path": "publications/PUB-004/source/paper2.tex",
+  "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-004-TH-CLOSED/README.md"
+}

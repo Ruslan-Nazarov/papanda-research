@@ -1,0 +1,28 @@
+{
+  "id": "PR-PUB-002-DECISION",
+  "kind": "theorem",
+  "title": "Decision in the monic hyperelliptic class",
+  "publication_id": "PUB-002",
+  "legacy_ids": [
+    "ALG-2POLE-06",
+    "ODE-PUB06-RR"
+  ],
+  "source_label": "decision",
+  "source_lines": [
+    114,
+    116
+  ],
+  "statement_path": "results/PR-PUB-002-DECISION/statement.tex",
+  "proof_path": "results/PR-PUB-002-DECISION/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-002-DECISION/README.md"
+}

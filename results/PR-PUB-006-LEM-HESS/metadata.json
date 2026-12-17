@@ -1,0 +1,25 @@
+{
+  "id": "PR-PUB-006-LEM-HESS",
+  "kind": "lemma",
+  "title": "Uniform derivative bound",
+  "publication_id": "PUB-006",
+  "legacy_ids": [],
+  "source_label": "lem:hess",
+  "source_lines": [
+    118,
+    120
+  ],
+  "statement_path": "results/PR-PUB-006-LEM-HESS/statement.tex",
+  "proof_path": "results/PR-PUB-006-LEM-HESS/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-006-LEM-HESS/README.md"
+}

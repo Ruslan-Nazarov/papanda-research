@@ -1,0 +1,71 @@
+\begin{proof}
+\textit{Removal of the compensation term.} Put
+\[
+ T_0=\int_0^Y f g(Q,e/y^2)\dd y,\qquad n_0=\frac12\int_0^Y fy^4Q^{-3/2}\dd y.
+\]
+With $A_y=Q+e/y^2$,
+\[
+ T_0-D=\frac12\int_0^Y f(y)\int_0^{ey^4}(A_y-t)^{-3/2}\dd t\dd y.
+\]
+The inner argument lies between $Q$ and $Q+e/y^2$. The derivative of $u^{-3/2}$ has modulus at most $(3/2)a^{-5/2}$ there. Hence
+\begin{equation}
+ 0\le en_0-(T_0-D)\le\frac{e^2Y^3}{4a^{5/2}}.
+ \label{eq:comp}
+\end{equation}
+This avoids differentiating a singular integral at $e=0$.
+
+\textit{Regular coordinate.} Let $v=y\sqrt{Q(y)}$, $V=Y\sqrt{Q(Y)}$. Its derivative is $(Q+yQ'/2)/\sqrt Q>0$, so the inverse is real analytic on a neighborhood of the closed interval. Then
+\[
+ T_0=\int_0^V\phi(v)K_e(v)\dd v,\qquad
+ \phi(v)=\frac{f(y)}{Q(y)+yQ'(y)/2},\quad K_e(v)=1-\frac{v}{\sqrt{v^2+e}}.
+\]
+The inverse series at zero is
+\[
+ y=\frac{v}{\sqrt a}-\frac{bv^2}{2a^2}+\frac{5b^2v^3}{8a^{7/2}}+O(v^4).
+\]
+Substitution gives $\phi(v)=\sum_{j=0}^3\phi_jv^j+G_4(v)$, with
+\begin{align*}
+ \phi_0&=1/a,& \phi_1&=-\frac{ak+3b}{2a^{5/2}},\\
+ \phi_2&=\frac{3a^2k^2+8abk+24b^2}{8a^4},&
+ \phi_3&=-\frac{5(ak+3b)(a^2k^2+7b^2)}{16a^{11/2}}.
+\end{align*}
+Since $\phi$ is analytic on $[0,V]$ (the denominators are strictly positive), $G_4(v)/v^4$ extends continuously to zero and has finite supremum in absolute value, say $M_4$.
+
+\textit{Exact moments.} Write $J_j=\int_0^V v^jK_e(v)\dd v$ and $W_* =\sqrt{V^2+e}$. Direct integration yields
+\begin{align*}
+ J_0&=V-W_*+\sqrt e,\\
+ J_1&=(V^2-VW_*+e\operatorname{arsinh}(V/\sqrt e))/2,\\
+ J_2&=V^3/3-W_*^3/3+eW_*-(2/3)e^{3/2},\\
+ J_3&=V^4/4-VW_*(2V^2-3e)/8-(3e^2/8)\operatorname{arsinh}(V/\sqrt e).
+\end{align*}
+The expressions vanish at $V=0$ and differentiation recovers their integrands. Expanding at fixed positive $V$,
+\begin{align*}
+ J_0&=\sqrt e-e/(2V)+O(e^2),\\
+ J_1&=(e/2)\log(2V/\sqrt e)-e/4+O(e^2),\\
+ J_2&=eV/2-(2/3)e^{3/2}+O(e^2),\\
+ J_3&=eV^2/4+(3/16)e^2\log e+O(e^2).
+\end{align*}
+\textit{Remainder control.} Taylor's theorem on $x\ge0$ for $(1+x)^{-1/2}$ implies $|K_e(v)-e/(2v^2)|\le3e^2/(8v^4)$ for $v>0$. Thus
+\[
+ \left|\int_0^V G_4K_e\dd v-\frac e2\int_0^V G_4/v^2\dd v\right|
+ \le \frac38M_4Ve^2.
+\]
+This controls the remainder analytically, including the case $\phi_3=0$.
+
+\textit{Finite parts.} Define
+\[
+ \mathcal F_v=\lim_{s\downarrow0}\left[\int_s^V \phi(v)/v^2\dd v-\phi_0/s+\phi_1\log s\right].
+\]
+It exists and equals $-\phi_0/V+\phi_1\log V+\phi_2V+\phi_3V^2/2+\int_0^V G_4/v^2\dd v$. Combining the four moments and the remainder gives
+\begin{align*}
+ T_0={}&\phi_0\sqrt e-\frac{\phi_1}{4}e\log e
+ +e\left[\frac{\mathcal F_v}{2}+\phi_1\left(\frac{\log2}{2}-\frac14\right)\right]\\
+ &-\frac23\phi_2e^{3/2}+\frac3{16}\phi_3e^2\log e+O(e^2).
+\end{align*}
+In \eqref{eq:FP}, the $y^{-2}$ part of $R$ transforms to $\phi(v)/v^2\dd v$ and the $-y^4$ part integrates to $-2n_0$ in the limit. Since $v(\ell)=\sqrt a\ell(1+b\ell/(2a)+O(\ell^2))$, we have
+\[
+ \frac{\phi_0}{v(\ell)}=\frac{a^{-3/2}}\ell-\frac{b}{2a^{5/2}}+O(\ell),\quad
+ \log v(\ell)=\log\ell+\tfrac12\log a+O(\ell).
+\]
+Consequently $\mathcal F=\mathcal F_v-b/(2a^{5/2})-(\phi_1/2)\log a-2n_0$, and \eqref{eq:comp} yields \eqref{eq:exp} with the stated coefficients. The final assertion follows from $\gamma\ne0$ when $b+k>0$.
+\end{proof}

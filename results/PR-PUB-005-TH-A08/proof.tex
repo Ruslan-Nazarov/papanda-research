@@ -1,0 +1,29 @@
+\begin{proof}
+If $B_1\ge Y$, the exterior estimate alone gives $\Delta\le\epsilon S(0)/2$. Otherwise $B_2\le\exp(3)Y<21Y<0.02$. For $0<y\le0.02$,
+\[
+ 0\le \frac{\dd\log Q}{\dd\log y}=\frac{by+4dy^4}{Q(y)}
+ \le1+\frac{3dy^3}{b}<1.001.
+\]
+Set $L=\log(B_2/B_1)$ and $t=\log(y/B_1)$. The forward slope constraint at $B_1$ and backward constraint at $B_2$ imply
+\[
+ q(y)\le\epsilon\min\{\exp(4t),\exp(3.001(L-t))\},\quad 0\le t\le L.
+\]
+In deriving the second term, $Q(B_2)/Q(y)\le\exp(1.001(L-t))$; the constraint at $B_2$ is needed even outside the integration domain.
+
+Let $m(y)=yW(y)$. Its logarithmic derivative is
+\[
+ 1-\tfrac12\left[ky/(1+ky)+yQ'(y)/Q(y)\right].
+\]
+Both terms in brackets are nondecreasing: for the second term, the derivative of the weighted mean of the monomial degrees $0,1,4$ is their weighted variance. The sum at $Y$ is strictly less than 2, so $m$ increases on $(0,Y]$. The rational inequalities $m(Y)<97\Mpc$ and $S(0)\le CY/\sqrt a<256\Mpc$ follow by squaring positive quantities. In particular, the exterior estimate in the first case is below $0.128\Mpc$.
+
+Using $h(q)\le q/2$, the exterior part of the deficit is bounded by $\epsilon S(0)/2$ and the interior part by
+\[
+ \frac{97\epsilon}{2}\Mpc\int_0^L\min\{e^{pt},e^{r(L-t)}\}\dd t,
+ \qquad p=4,\quad r=3001/1000.
+\]
+When $B_2>Y$, only the positive exponential envelope is extended to the full window in this estimate, not the bound on $m$ beyond $Y$. The integral is exactly $(1/p+1/r)(\exp(prL/(p+r))-1)$, by splitting at $t=rL/(p+r)$. Now $1/p+1/r<7/12$, $prL/(p+r)<5145/1000$, and $\exp(5145/1000)<172$. The exponential inequalities can be checked by summing the exponential series through order 40 and bounding the remaining positive tail by $t_{40}x/[41(1-x/42)]$, with $t_{40}=x^{40}/40!$. All other comparisons involve rational numbers, using $C^2$ where necessary. Consequently
+\[
+ \Delta<\frac{1}{2000}\left(256+97\cdot171\cdot\frac7{12}\right)\Mpc
+ =\frac{39727}{8000}\Mpc.
+\]
+\end{proof}

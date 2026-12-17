@@ -1,0 +1,22 @@
+{
+  "id": "PR-ODE-CE-002",
+  "kind": "counterexample",
+  "title": "A linear ODE can have genus-one generic level curves",
+  "legacy_ids": [
+    "CE-002"
+  ],
+  "publication_id": null,
+  "source_label": "CE-002",
+  "statement_path": "results/PR-ODE-CE-002/README.md",
+  "proof_path": "results/PR-ODE-CE-002/README.md",
+  "status": "historical model review and identity checks; not independently refereed",
+  "novelty_status": "not assessed",
+  "version": "1.0",
+  "page": "results/PR-ODE-CE-002/README.md",
+  "graph_links": {
+    "contradiction": "refutes historical unrestricted claim",
+    "quality": "explicit hypotheses",
+    "history": "RUN-003; original response not recovered",
+    "hooks": "negative filter must not be used as an unrestricted oracle"
+  }
+}

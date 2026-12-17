@@ -1,0 +1,1464 @@
+[
+  {
+    "id": "PR-PUB-001-THM-MAIN",
+    "kind": "theorem",
+    "title": "Bounded-index reconstruction",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "ALG-E-FIXED-N-05",
+      "FIXED-N-05"
+    ],
+    "source_label": "thm:main",
+    "source_lines": [
+      52,
+      59
+    ],
+    "statement_path": "results/PR-PUB-001-THM-MAIN/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-THM-MAIN/README.md"
+  },
+  {
+    "id": "PR-PUB-001-LEM-LOCAL",
+    "kind": "lemma",
+    "title": "Local symmetries",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-01"
+    ],
+    "source_label": "lem:local",
+    "source_lines": [
+      87,
+      93
+    ],
+    "statement_path": "results/PR-PUB-001-LEM-LOCAL/statement.tex",
+    "proof_path": "results/PR-PUB-001-LEM-LOCAL/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-LEM-LOCAL/README.md"
+  },
+  {
+    "id": "PR-PUB-001-COR-INDEX",
+    "kind": "corollary",
+    "title": "Index obstruction",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-01"
+    ],
+    "source_label": "cor:index",
+    "source_lines": [
+      111,
+      113
+    ],
+    "statement_path": "results/PR-PUB-001-COR-INDEX/statement.tex",
+    "proof_path": "results/PR-PUB-001-COR-INDEX/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-COR-INDEX/README.md"
+  },
+  {
+    "id": "PR-PUB-001-LEM-DEGREE",
+    "kind": "lemma",
+    "title": "Bidegree of a true projection",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-01",
+      "PUI-05"
+    ],
+    "source_label": "lem:degree",
+    "source_lines": [
+      122,
+      124
+    ],
+    "statement_path": "results/PR-PUB-001-LEM-DEGREE/statement.tex",
+    "proof_path": "results/PR-PUB-001-LEM-DEGREE/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-LEM-DEGREE/README.md"
+  },
+  {
+    "id": "PR-PUB-001-LEM-CONTACT",
+    "kind": "lemma",
+    "title": "Contact cutoff",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-01",
+      "PUI-05"
+    ],
+    "source_label": "lem:contact",
+    "source_lines": [
+      130,
+      137
+    ],
+    "statement_path": "results/PR-PUB-001-LEM-CONTACT/statement.tex",
+    "proof_path": "results/PR-PUB-001-LEM-CONTACT/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-LEM-CONTACT/README.md"
+  },
+  {
+    "id": "PR-PUB-001-THM-LC1",
+    "kind": "theorem",
+    "title": "Local certificate",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "LC-1",
+      "P2"
+    ],
+    "source_label": "thm:LC1",
+    "source_lines": [
+      164,
+      190
+    ],
+    "statement_path": "results/PR-PUB-001-THM-LC1/statement.tex",
+    "proof_path": "results/PR-PUB-001-THM-LC1/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-THM-LC1/README.md"
+  },
+  {
+    "id": "PR-PUB-001-LEM-CLOSURE",
+    "kind": "lemma",
+    "title": "Generic closure",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "LC-2"
+    ],
+    "source_label": "lem:closure",
+    "source_lines": [
+      233,
+      235
+    ],
+    "statement_path": "results/PR-PUB-001-LEM-CLOSURE/statement.tex",
+    "proof_path": "results/PR-PUB-001-LEM-CLOSURE/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-LEM-CLOSURE/README.md"
+  },
+  {
+    "id": "PR-PUB-001-LEM-EQUALIZER",
+    "kind": "lemma",
+    "title": "Effective equalizer",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "LC-2"
+    ],
+    "source_label": "lem:equalizer",
+    "source_lines": [
+      241,
+      247
+    ],
+    "statement_path": "results/PR-PUB-001-LEM-EQUALIZER/statement.tex",
+    "proof_path": "results/PR-PUB-001-LEM-EQUALIZER/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-LEM-EQUALIZER/README.md"
+  },
+  {
+    "id": "PR-PUB-001-THM-LC2",
+    "kind": "theorem",
+    "title": "Closure of true local germs",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "LC-2"
+    ],
+    "source_label": "thm:LC2",
+    "source_lines": [
+      261,
+      263
+    ],
+    "statement_path": "results/PR-PUB-001-THM-LC2/statement.tex",
+    "proof_path": "results/PR-PUB-001-THM-LC2/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-THM-LC2/README.md"
+  },
+  {
+    "id": "PR-PUB-001-COR-RICCATI",
+    "kind": "corollary",
+    "title": "Rational reduction",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-01",
+      "R019-02"
+    ],
+    "source_label": "cor:riccati",
+    "source_lines": [
+      290,
+      292
+    ],
+    "statement_path": "results/PR-PUB-001-COR-RICCATI/statement.tex",
+    "proof_path": "results/PR-PUB-001-COR-RICCATI/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-COR-RICCATI/README.md"
+  },
+  {
+    "id": "PR-PUB-001-COR-DESCENT",
+    "kind": "corollary",
+    "title": "Descent of bounded rational reductions",
+    "publication_id": "PUB-001",
+    "legacy_ids": [
+      "R019-03"
+    ],
+    "source_label": "cor:descent",
+    "source_lines": [
+      302,
+      304
+    ],
+    "statement_path": "results/PR-PUB-001-COR-DESCENT/statement.tex",
+    "proof_path": "results/PR-PUB-001-COR-DESCENT/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-COR-DESCENT/README.md"
+  },
+  {
+    "id": "PR-PUB-001-EX-MOVING",
+    "kind": "example",
+    "title": "Moving centre and a diagonal projection",
+    "publication_id": "PUB-001",
+    "legacy_ids": [],
+    "source_label": "ex:moving",
+    "source_lines": [
+      314,
+      316
+    ],
+    "statement_path": "results/PR-PUB-001-EX-MOVING/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-EX-MOVING/README.md"
+  },
+  {
+    "id": "PR-PUB-001-EX-FALSE",
+    "kind": "example",
+    "title": "Spurious contact",
+    "publication_id": "PUB-001",
+    "legacy_ids": [],
+    "source_label": "ex:false",
+    "source_lines": [
+      318,
+      325
+    ],
+    "statement_path": "results/PR-PUB-001-EX-FALSE/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-EX-FALSE/README.md"
+  },
+  {
+    "id": "PR-PUB-001-EX-MULTI",
+    "kind": "example",
+    "title": "More than one polar place",
+    "publication_id": "PUB-001",
+    "legacy_ids": [],
+    "source_label": "ex:multi",
+    "source_lines": [
+      327,
+      333
+    ],
+    "statement_path": "results/PR-PUB-001-EX-MULTI/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-EX-MULTI/README.md"
+  },
+  {
+    "id": "PR-PUB-001-EX-CURVES",
+    "kind": "example",
+    "title": "Regular factors not parametrized by a rational generator",
+    "publication_id": "PUB-001",
+    "legacy_ids": [],
+    "source_label": "ex:curves",
+    "source_lines": [
+      335,
+      351
+    ],
+    "statement_path": "results/PR-PUB-001-EX-CURVES/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-EX-CURVES/README.md"
+  },
+  {
+    "id": "PR-PUB-001-EX-HIGH",
+    "kind": "example",
+    "title": "High pole orders and resource limits",
+    "publication_id": "PUB-001",
+    "legacy_ids": [],
+    "source_label": "ex:high",
+    "source_lines": [
+      353,
+      355
+    ],
+    "statement_path": "results/PR-PUB-001-EX-HIGH/statement.tex",
+    "proof_path": "publications/PUB-001/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-001-EX-HIGH/README.md"
+  },
+  {
+    "id": "PR-PUB-002-GEOM",
+    "kind": "theorem",
+    "title": "Geometric criterion with degree",
+    "publication_id": "PUB-002",
+    "legacy_ids": [
+      "ALG-2POLE-01"
+    ],
+    "source_label": "geom",
+    "source_lines": [
+      39,
+      46
+    ],
+    "statement_path": "results/PR-PUB-002-GEOM/statement.tex",
+    "proof_path": "results/PR-PUB-002-GEOM/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-GEOM/README.md"
+  },
+  {
+    "id": "PR-PUB-002-REGULAR",
+    "kind": "proposition",
+    "title": "Proposition regular",
+    "publication_id": "PUB-002",
+    "legacy_ids": [
+      "ALG-2POLE-02"
+    ],
+    "source_label": "regular",
+    "source_lines": [
+      61,
+      63
+    ],
+    "statement_path": "results/PR-PUB-002-REGULAR/statement.tex",
+    "proof_path": "results/PR-PUB-002-REGULAR/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-REGULAR/README.md"
+  },
+  {
+    "id": "PR-PUB-002-ARITH",
+    "kind": "theorem",
+    "title": "Arithmetic degree",
+    "publication_id": "PUB-002",
+    "legacy_ids": [
+      "ALG-2POLE-03",
+      "ALG-20261211-DESC"
+    ],
+    "source_label": "arith",
+    "source_lines": [
+      70,
+      80
+    ],
+    "statement_path": "results/PR-PUB-002-ARITH/statement.tex",
+    "proof_path": "results/PR-PUB-002-ARITH/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-ARITH/README.md"
+  },
+  {
+    "id": "PR-PUB-002-DECISION",
+    "kind": "theorem",
+    "title": "Decision in the monic hyperelliptic class",
+    "publication_id": "PUB-002",
+    "legacy_ids": [
+      "ALG-2POLE-06",
+      "ODE-PUB06-RR"
+    ],
+    "source_label": "decision",
+    "source_lines": [
+      114,
+      116
+    ],
+    "statement_path": "results/PR-PUB-002-DECISION/statement.tex",
+    "proof_path": "results/PR-PUB-002-DECISION/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-DECISION/README.md"
+  },
+  {
+    "id": "PR-PUB-002-EXAMPLE-01",
+    "kind": "example",
+    "title": "A nonsplit regular conic",
+    "publication_id": "PUB-002",
+    "legacy_ids": [],
+    "source_label": "example-01",
+    "source_lines": [
+      145,
+      147
+    ],
+    "statement_path": "results/PR-PUB-002-EXAMPLE-01/statement.tex",
+    "proof_path": "publications/PUB-002/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-EXAMPLE-01/README.md"
+  },
+  {
+    "id": "PR-PUB-002-EXAMPLE-02",
+    "kind": "example",
+    "title": "A split conic despite no real source point",
+    "publication_id": "PUB-002",
+    "legacy_ids": [],
+    "source_label": "example-02",
+    "source_lines": [
+      148,
+      150
+    ],
+    "statement_path": "results/PR-PUB-002-EXAMPLE-02/statement.tex",
+    "proof_path": "publications/PUB-002/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-EXAMPLE-02/README.md"
+  },
+  {
+    "id": "PR-PUB-002-EXAMPLE-03",
+    "kind": "example",
+    "title": "Torsion is not enough",
+    "publication_id": "PUB-002",
+    "legacy_ids": [],
+    "source_label": "example-03",
+    "source_lines": [
+      151,
+      153
+    ],
+    "statement_path": "results/PR-PUB-002-EXAMPLE-03/statement.tex",
+    "proof_path": "publications/PUB-002/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-EXAMPLE-03/README.md"
+  },
+  {
+    "id": "PR-PUB-002-EXAMPLE-04",
+    "kind": "example",
+    "title": "Nontorsion",
+    "publication_id": "PUB-002",
+    "legacy_ids": [],
+    "source_label": "example-04",
+    "source_lines": [
+      154,
+      156
+    ],
+    "statement_path": "results/PR-PUB-002-EXAMPLE-04/statement.tex",
+    "proof_path": "publications/PUB-002/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-002-EXAMPLE-04/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-NOFIVE",
+    "kind": "theorem",
+    "title": "Theorem thm:nofive",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G002-C01"
+    ],
+    "source_label": "thm:nofive",
+    "source_lines": [
+      37,
+      39
+    ],
+    "statement_path": "results/PR-PUB-003-THM-NOFIVE/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-NOFIVE/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-NOTHREE",
+    "kind": "theorem",
+    "title": "Theorem thm:nothree",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G008-C01"
+    ],
+    "source_label": "thm:nothree",
+    "source_lines": [
+      40,
+      42
+    ],
+    "statement_path": "results/PR-PUB-003-THM-NOTHREE/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-NOTHREE/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-A2",
+    "kind": "theorem",
+    "title": "Theorem thm:a2",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G003-C01"
+    ],
+    "source_label": "thm:a2",
+    "source_lines": [
+      43,
+      45
+    ],
+    "statement_path": "results/PR-PUB-003-THM-A2/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-A2/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-A4",
+    "kind": "theorem",
+    "title": "Theorem thm:a4",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G004-C01"
+    ],
+    "source_label": "thm:a4",
+    "source_lines": [
+      46,
+      48
+    ],
+    "statement_path": "results/PR-PUB-003-THM-A4/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-A4/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-A6",
+    "kind": "theorem",
+    "title": "Theorem thm:a6",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G006-C05"
+    ],
+    "source_label": "thm:a6",
+    "source_lines": [
+      49,
+      51
+    ],
+    "statement_path": "results/PR-PUB-003-THM-A6/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-A6/README.md"
+  },
+  {
+    "id": "PR-PUB-003-THM-SINGLETON",
+    "kind": "theorem",
+    "title": "Theorem thm:singleton",
+    "publication_id": "PUB-003",
+    "legacy_ids": [
+      "G014-C01"
+    ],
+    "source_label": "thm:singleton",
+    "source_lines": [
+      53,
+      55
+    ],
+    "statement_path": "results/PR-PUB-003-THM-SINGLETON/statement.tex",
+    "proof_path": "publications/PUB-003/source/main.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-THM-SINGLETON/README.md"
+  },
+  {
+    "id": "PR-PUB-003-LEM-THREE",
+    "kind": "lemma",
+    "title": "Valuation balance",
+    "publication_id": "PUB-003",
+    "legacy_ids": [],
+    "source_label": "lem:three",
+    "source_lines": [
+      72,
+      79
+    ],
+    "statement_path": "results/PR-PUB-003-LEM-THREE/statement.tex",
+    "proof_path": "results/PR-PUB-003-LEM-THREE/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-LEM-THREE/README.md"
+  },
+  {
+    "id": "PR-PUB-003-LEM-SOURCES",
+    "kind": "lemma",
+    "title": "Sources and capacity",
+    "publication_id": "PUB-003",
+    "legacy_ids": [],
+    "source_label": "lem:sources",
+    "source_lines": [
+      83,
+      85
+    ],
+    "statement_path": "results/PR-PUB-003-LEM-SOURCES/statement.tex",
+    "proof_path": "results/PR-PUB-003-LEM-SOURCES/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; integrated verification incomplete",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-003-LEM-SOURCES/README.md"
+  },
+  {
+    "id": "PR-PUB-004-TH-CLOSED",
+    "kind": "theorem",
+    "title": "Closed subsystems",
+    "publication_id": "PUB-004",
+    "legacy_ids": [
+      "G008-C04"
+    ],
+    "source_label": "th:closed",
+    "source_lines": [
+      43,
+      45
+    ],
+    "statement_path": "results/PR-PUB-004-TH-CLOSED/statement.tex",
+    "proof_path": "publications/PUB-004/source/paper2.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-TH-CLOSED/README.md"
+  },
+  {
+    "id": "PR-PUB-004-TH-SMALL",
+    "kind": "theorem",
+    "title": "Small leakage",
+    "publication_id": "PUB-004",
+    "legacy_ids": [
+      "G009-C03"
+    ],
+    "source_label": "th:small",
+    "source_lines": [
+      46,
+      48
+    ],
+    "statement_path": "results/PR-PUB-004-TH-SMALL/statement.tex",
+    "proof_path": "publications/PUB-004/source/paper2.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-TH-SMALL/README.md"
+  },
+  {
+    "id": "PR-PUB-004-LEM-PASS",
+    "kind": "lemma",
+    "title": "Passage from a perfect number",
+    "publication_id": "PUB-004",
+    "legacy_ids": [],
+    "source_label": "lem:pass",
+    "source_lines": [
+      62,
+      66
+    ],
+    "statement_path": "results/PR-PUB-004-LEM-PASS/statement.tex",
+    "proof_path": "results/PR-PUB-004-LEM-PASS/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-LEM-PASS/README.md"
+  },
+  {
+    "id": "PR-PUB-004-LEM-SUPPORT",
+    "kind": "lemma",
+    "title": "Support and capacity",
+    "publication_id": "PUB-004",
+    "legacy_ids": [],
+    "source_label": "lem:support",
+    "source_lines": [
+      73,
+      80
+    ],
+    "statement_path": "results/PR-PUB-004-LEM-SUPPORT/statement.tex",
+    "proof_path": "results/PR-PUB-004-LEM-SUPPORT/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-LEM-SUPPORT/README.md"
+  },
+  {
+    "id": "PR-PUB-004-LEM-INTERVAL",
+    "kind": "lemma",
+    "title": "Finite interval",
+    "publication_id": "PUB-004",
+    "legacy_ids": [],
+    "source_label": "lem:interval",
+    "source_lines": [
+      85,
+      90
+    ],
+    "statement_path": "results/PR-PUB-004-LEM-INTERVAL/statement.tex",
+    "proof_path": "results/PR-PUB-004-LEM-INTERVAL/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-LEM-INTERVAL/README.md"
+  },
+  {
+    "id": "PR-PUB-004-LEM-CLOSURE",
+    "kind": "lemma",
+    "title": "Safe closure tests",
+    "publication_id": "PUB-004",
+    "legacy_ids": [],
+    "source_label": "lem:closure",
+    "source_lines": [
+      105,
+      107
+    ],
+    "statement_path": "results/PR-PUB-004-LEM-CLOSURE/statement.tex",
+    "proof_path": "results/PR-PUB-004-LEM-CLOSURE/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-LEM-CLOSURE/README.md"
+  },
+  {
+    "id": "PR-PUB-004-COR-BUDGET",
+    "kind": "corollary",
+    "title": "Corollary cor:budget",
+    "publication_id": "PUB-004",
+    "legacy_ids": [
+      "G009-C02",
+      "G009-AUD-L01"
+    ],
+    "source_label": "cor:budget",
+    "source_lines": [
+      181,
+      189
+    ],
+    "statement_path": "results/PR-PUB-004-COR-BUDGET/statement.tex",
+    "proof_path": "results/PR-PUB-004-COR-BUDGET/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-004-COR-BUDGET/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-BOUNDS",
+    "kind": "theorem",
+    "title": "C02",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "C02"
+    ],
+    "source_label": "th:bounds",
+    "source_lines": [
+      54,
+      63
+    ],
+    "statement_path": "results/PR-PUB-005-TH-BOUNDS/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-BOUNDS/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-BOUNDS/README.md"
+  },
+  {
+    "id": "PR-PUB-005-COR-RAD",
+    "kind": "corollary",
+    "title": "Conditional radiation-era estimate",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "C02"
+    ],
+    "source_label": "cor:rad",
+    "source_lines": [
+      71,
+      76
+    ],
+    "statement_path": "results/PR-PUB-005-COR-RAD/statement.tex",
+    "proof_path": "results/PR-PUB-005-COR-RAD/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-COR-RAD/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-EXP",
+    "kind": "theorem",
+    "title": "A05",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "A05-BASE",
+      "A05-GAMMA"
+    ],
+    "source_label": "th:exp",
+    "source_lines": [
+      83,
+      100
+    ],
+    "statement_path": "results/PR-PUB-005-TH-EXP/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-EXP/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-EXP/README.md"
+  },
+  {
+    "id": "PR-PUB-005-PROP-THRESHOLD",
+    "kind": "proposition",
+    "title": "C03",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "C03"
+    ],
+    "source_label": "prop:threshold",
+    "source_lines": [
+      184,
+      189
+    ],
+    "statement_path": "results/PR-PUB-005-PROP-THRESHOLD/statement.tex",
+    "proof_path": "results/PR-PUB-005-PROP-THRESHOLD/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-PROP-THRESHOLD/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-A06",
+    "kind": "theorem",
+    "title": "A06",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "A06",
+      "A06-SUP"
+    ],
+    "source_label": "th:a06",
+    "source_lines": [
+      224,
+      230
+    ],
+    "statement_path": "results/PR-PUB-005-TH-A06/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-A06/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-A06/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-T3",
+    "kind": "theorem",
+    "title": "T3: minimal profile at a prescribed peak",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "T3"
+    ],
+    "source_label": "th:t3",
+    "source_lines": [
+      244,
+      250
+    ],
+    "statement_path": "results/PR-PUB-005-TH-T3/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-T3/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-T3/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-T4",
+    "kind": "theorem",
+    "title": "T4: maximal profile in a fixed window",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "T4-S1"
+    ],
+    "source_label": "th:t4",
+    "source_lines": [
+      254,
+      263
+    ],
+    "statement_path": "results/PR-PUB-005-TH-T4/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-T4/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-T4/README.md"
+  },
+  {
+    "id": "PR-PUB-005-TH-A08",
+    "kind": "theorem",
+    "title": "A08",
+    "publication_id": "PUB-005",
+    "legacy_ids": [
+      "A08"
+    ],
+    "source_label": "th:a08",
+    "source_lines": [
+      270,
+      276
+    ],
+    "statement_path": "results/PR-PUB-005-TH-A08/statement.tex",
+    "proof_path": "results/PR-PUB-005-TH-A08/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-005-TH-A08/README.md"
+  },
+  {
+    "id": "PR-PUB-006-THM-MAIN",
+    "kind": "theorem",
+    "title": "Main conclusions",
+    "publication_id": "PUB-006",
+    "legacy_ids": [
+      "REALBOX-1123",
+      "REALBOX-6000",
+      "SEQ-01",
+      "ROBUST-02"
+    ],
+    "source_label": "thm:main",
+    "source_lines": [
+      50,
+      57
+    ],
+    "statement_path": "results/PR-PUB-006-THM-MAIN/statement.tex",
+    "proof_path": "publications/PUB-006/source/paper.tex",
+    "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-THM-MAIN/README.md"
+  },
+  {
+    "id": "PR-PUB-006-THM-CRITERION",
+    "kind": "theorem",
+    "title": "Theorem thm:criterion",
+    "publication_id": "PUB-006",
+    "legacy_ids": [
+      "ALG-2POLE-01",
+      "ALG-2POLE-03"
+    ],
+    "source_label": "thm:criterion",
+    "source_lines": [
+      68,
+      74
+    ],
+    "statement_path": "results/PR-PUB-006-THM-CRITERION/statement.tex",
+    "proof_path": "results/PR-PUB-006-THM-CRITERION/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-THM-CRITERION/README.md"
+  },
+  {
+    "id": "PR-PUB-006-LEM-HESS",
+    "kind": "lemma",
+    "title": "Uniform derivative bound",
+    "publication_id": "PUB-006",
+    "legacy_ids": [],
+    "source_label": "lem:hess",
+    "source_lines": [
+      118,
+      120
+    ],
+    "statement_path": "results/PR-PUB-006-LEM-HESS/statement.tex",
+    "proof_path": "results/PR-PUB-006-LEM-HESS/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-LEM-HESS/README.md"
+  },
+  {
+    "id": "PR-PUB-006-THM-INVERSE",
+    "kind": "theorem",
+    "title": "Polynomial inversion",
+    "publication_id": "PUB-006",
+    "legacy_ids": [
+      "P01",
+      "P01-BRANCH"
+    ],
+    "source_label": "thm:inverse",
+    "source_lines": [
+      234,
+      240
+    ],
+    "statement_path": "results/PR-PUB-006-THM-INVERSE/statement.tex",
+    "proof_path": "results/PR-PUB-006-THM-INVERSE/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-THM-INVERSE/README.md"
+  },
+  {
+    "id": "PR-PUB-006-THM-STAB",
+    "kind": "theorem",
+    "title": "Theorem thm:stab",
+    "publication_id": "PUB-006",
+    "legacy_ids": [
+      "P03-REG",
+      "P03-INV",
+      "P03-UNSTABLE",
+      "P03-IDENT"
+    ],
+    "source_label": "thm:stab",
+    "source_lines": [
+      253,
+      263
+    ],
+    "statement_path": "results/PR-PUB-006-THM-STAB/statement.tex",
+    "proof_path": "results/PR-PUB-006-THM-STAB/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-THM-STAB/README.md"
+  },
+  {
+    "id": "PR-PUB-006-THM-RATES",
+    "kind": "theorem",
+    "title": "Theorem thm:rates",
+    "publication_id": "PUB-006",
+    "legacy_ids": [
+      "P04",
+      "P04-LIMIT"
+    ],
+    "source_label": "thm:rates",
+    "source_lines": [
+      285,
+      292
+    ],
+    "statement_path": "results/PR-PUB-006-THM-RATES/statement.tex",
+    "proof_path": "results/PR-PUB-006-THM-RATES/proof.tex",
+    "proof_form": "verbatim adjacent proof",
+    "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+    "novelty_status": "not established; some ingredients classical",
+    "graph_links": {
+      "contradiction": "unmapped unless documented",
+      "quality": "assumptions in paper setting",
+      "history": "paper bibliography; priority unresolved",
+      "hooks": "no software execution inferred"
+    },
+    "version": "1.0-source-v1",
+    "page": "results/PR-PUB-006-THM-RATES/README.md"
+  },
+  {
+    "id": "PR-ODE-CE-001",
+    "kind": "counterexample",
+    "title": "Mixed rational–logarithmic primitive does not exclude rational first integrals",
+    "legacy_ids": [
+      "CE-001"
+    ],
+    "publication_id": null,
+    "source_label": "CE-001",
+    "statement_path": "results/PR-ODE-CE-001/README.md",
+    "proof_path": "results/PR-ODE-CE-001/README.md",
+    "status": "historical model review and identity checks; not independently refereed",
+    "novelty_status": "not assessed",
+    "version": "1.0",
+    "page": "results/PR-ODE-CE-001/README.md",
+    "graph_links": {
+      "contradiction": "refutes historical unrestricted claim",
+      "quality": "explicit hypotheses",
+      "history": "RUN-003; original response not recovered",
+      "hooks": "negative filter must not be used as an unrestricted oracle"
+    }
+  },
+  {
+    "id": "PR-ODE-CE-002",
+    "kind": "counterexample",
+    "title": "A linear ODE can have genus-one generic level curves",
+    "legacy_ids": [
+      "CE-002"
+    ],
+    "publication_id": null,
+    "source_label": "CE-002",
+    "statement_path": "results/PR-ODE-CE-002/README.md",
+    "proof_path": "results/PR-ODE-CE-002/README.md",
+    "status": "historical model review and identity checks; not independently refereed",
+    "novelty_status": "not assessed",
+    "version": "1.0",
+    "page": "results/PR-ODE-CE-002/README.md",
+    "graph_links": {
+      "contradiction": "refutes historical unrestricted claim",
+      "quality": "explicit hypotheses",
+      "history": "RUN-003; original response not recovered",
+      "hooks": "negative filter must not be used as an unrestricted oracle"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+\begin{proof}
+The Riemann--Roch argument descends the geometric $H$ to the field over which $P,Q$ are rational, either $k$ or $L$; equality of differentials descends by faithful scalar extension. In the latter case $\sigma(H)$ has opposite divisor, so $H\sigma(H)=C$ is constant and invariant. Rescaling $H$ changes $C$ by a norm, hence its class is well-defined. Since the two residues are opposite and conjugate, write $\rho=r_0s$, $r_0\in k^*$. Put
+\[
+ U=\frac{H+C/H}{2},\quad V_0=\frac{H-C/H}{2s}.
+\]
+Both are invariant and satisfy $U^2-dV_0^2=C$ and
+\[
+ \delta U=\frac{m}{r_0}V_0,\qquad \delta V_0=\frac{m}{r_0d}U.
+\]
+The fixed field of $L(x)(H)$ under $\sigma$ is $E=k(x)(U,V_0)$, since adjoining $s$ recovers $H=U+sV_0$. Its index in $F$ is $m$ by constant extension. The conic is smooth since $dC\ne0$, and its derivation is regular: after extending to $L$ it is the regular derivation $\delta H=(m/\rho)H$ on $\Pp^1$. Regularity descends to the conic. For any regular factor extend scalars to $\overline K$: Proposition~\ref{regular} and the geometric criterion put it inside the unique maximal geometric field. Descent then puts it inside $E$. This also proves the assertion when $P,Q$ are split, or when the geometric criterion fails.
+
+The conic has a $k(x)$-point if and only if it has a $k$-point: specialize the finitely many coordinate rational functions at some $x_0\in k$ where they are defined and not all zero; $k$ is infinite. Since $d$ is nonsquare, a $k$-point cannot lie on $Z=0$, and the affine equation is exactly the norm equation. More generally, every geometric field at degree $jm$ is $\overline K(H^j)$, whose unique descent is the conic with right-hand side $C^j$. Consequently it is rational if and only if $C^j$ is a norm. Norm classes in $k^*/\Nm(L^*)$ have exponent at most two because $a^2=\Nm(a)$ for $a\in k^*$. This yields \eqref{dichotomy} and the claimed possible degrees. A rational genus-zero regular factor is a Riccati equation: absence of finite poles makes the derivative polynomial in a coordinate, and absence of a pole at infinity makes its degree at most two.
+
+For explicit coordinates, if $\ell\in L^*$ with $\ell\sigma(\ell)=C$, set
+\[
+ R_1=\frac{H-\ell}{s(H+\ell)},\qquad \delta R_1=\frac{m}{2r_0d}(1-dR_1^2).
+\]
+It is invariant under $\sigma$ and has degree $m$. Without a norm solution use
+\[
+ R_2=\frac{V_0}{U}=\frac{H^2-C}{s(H^2+C)},\qquad
+ \delta R_2=\frac{m}{r_0d}(1-dR_2^2).
+\]
+Its degree is $2m$ since the rational function in $H$ has degree two and $C\ne0$. This supplies the two upper bounds, and the norm argument supplies their minimality.
+\end{proof}

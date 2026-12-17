@@ -1,0 +1,17 @@
+\begin{proof}
+For $0<e\le d$, put $Q_t=Q-ey^4$, a nondecreasing function with $Q_t\ge a$. Decompose $D=T-N$, with
+\[
+ T=\int_0^Y f g(Q_t,e/y^2)\dd y,\qquad
+ N=\int_0^Y f(Q_t^{-1/2}-Q^{-1/2})\dd y.
+\]
+Here $0\le N\le eY^5/(10a^{3/2})$ by the derivative bound for the inverse square root. On each panel $[p,q]$, monotonicity gives
+\[
+ f(q)\int_p^q g(Q_t(q),e/y^2)\dd y\le T_{[p,q]}
+ \le f(p)\int_p^q g(Q_t(p),e/y^2)\dd y.
+\]
+For a constant $A$ the panel integral is $(h_A(p)-h_A(q))/A$, where
+\[
+ h_A(y)=\frac{e}{\sqrt{Ay^2+e}+\sqrt A y}.
+\]
+We bound square roots by rational intervals: for rational $x\ge0$ and integer grid $G=10^{65}$, take $j=\lfloor\sqrt{\lfloor G^2x\rfloor}\rfloor$, using integer square root, and enclose $\sqrt x$ by $[j/G,(j+1)/G]$. The 800 panels have endpoints $Y(i/800)^2$, $i=0,\ldots,800$. Products and divisions use the appropriate monotone interval endpoints, each panel contribution is rounded outward on the same grid, and the $N$ bound is subtracted from the lower sum before multiplication by an enclosure of $C$. The supplied rational-arithmetic program proves the comparisons in Table~\ref{tab:threshold}. Existence and uniqueness follow by continuity and strict monotonicity from Theorem~\ref{th:bounds}.
+\end{proof}

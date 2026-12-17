@@ -1,0 +1,18 @@
+\begin{theorem}[A05]\label{th:exp}
+Under the hypotheses of \eqref{eq:model}--\eqref{eq:def}, as $e\downarrow0$,
+\begin{align}
+ D(e)={}&\frac{\sqrt e}{a}+\beta e\log\frac{e}{4a}+\Gamma e
+ -\frac23\phi_2e^{3/2}+\gamma e^2\log e+O(e^2),\label{eq:exp}\\
+ \beta={}&\frac{ak+3b}{8a^{5/2}},\qquad
+ \phi_2=\frac{3a^2k^2+8abk+24b^2}{8a^4},\\
+ \gamma={}&-\frac{15(ak+3b)(a^2k^2+7b^2)}{256a^{11/2}},\qquad
+ \Gamma=\frac{ak+5b}{8a^{5/2}}+\frac12\mathcal F,
+\end{align}
+where the finite part is
+\begin{equation}
+ \mathcal F=\lim_{\ell\downarrow0}\left[
+ \int_\ell^Y f R Q^{-3/2}\dd y-\frac{a^{-3/2}}{\ell}
+ -\frac{ak+3b}{2a^{5/2}}\log\ell\right].\label{eq:FP}
+\end{equation}
+The remainder is for fixed parameters, not uniform as $a$ or $Y$ approaches zero. If $b>0$ or $k>0$, truncation after the $e^{3/2}$ term has a nonzero leading $e^2\log e$ remainder.
+\end{theorem}

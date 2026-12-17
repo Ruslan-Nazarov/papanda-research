@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\divi}{\operatorname{div}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{Arithmetic Descent and Effective Riccati Reduction\\for Two-Pole Autonomous Differential Equations}
+\author{Ruslan Nazarov}
+\date{Preprint, version 1.0 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study rational reductions to Riccati equations for a constant smooth projective curve equipped with a rational differential having exactly two simple poles. In this setting the geometric reduction degree is governed by a logarithmic differential. We describe the arithmetic obstruction over a non-algebraically-closed constant field: when the two poles are conjugate, the minimal regular differential subfield is a norm conic, and the minimal rational Riccati degree is either the geometric minimum $m$ or $2m$, according to its norm class. For even-degree hyperelliptic curves over $\Q$, we give a finite decision procedure without a supplied degree bound, using good reduction of a divisor class, a finite linear system and an exact residual differential test. Continued fractions provide an alternative implementation. Exact examples and independent Laurent-series checks illustrate all three obstructions. The geometric logarithmic criterion and the Pell--Abel and norm-theoretic ingredients are classical; the priority of their specific algorithmic synthesis is not established.
+\end{abstract}
+
+\section{Setting and relation to prior work}
+Let $k$ be a field of characteristic zero, $X/k$ a smooth geometrically integral projective curve, and $\eta$ a nonzero rational differential on $X$. Throughout, $X$ and $\eta$ are constant with respect to the independent variable $x$. Set $K=k(x)$, $F=K(X)$, and write $\delta=\partial_x+V$, where $V$ is the rational vector field dual to $\eta$, i.e. $\eta(V)=1$. A regular differential subfield is a field $K\subsetneq E\subseteq F$, stable under $\delta$, on whose smooth projective model the derivation preserves all local rings. A rational Riccati reduction of degree $n$ is $R\in F\setminus K$ with
+\[
+ [F:K(R)]=n,\qquad \delta R=aR^2+bR+c,\quad a,b,c\in K.
+\]
+A regular factor need not be a rational Riccati factor over $K$. The distinction matters over nonclosed constant fields. The geometric degree below is measured after extending constants to $\bar k$, not by altering the input differential field arbitrarily.
+
+The structural theory of regular factors belongs to the classical theory of moving singularities (Matsuda, Nishioka \cite{nishioka}); the qualitative exponential-type criterion is covered by the autonomous classification of Noordman, van der Put and Top \cite{npt} and is related to the Riccati-type classification of Kumbhakar, Roy and Srinivasan \cite{krs}. We include a direct geometric argument to track the exact degree and to allow $x$-dependent rational transformations. The polynomial Pell--Abel criterion and its period interpretation are classical \cite{vdp,scherr,bg}. The purpose of this note is to assemble a precise arithmetic degree criterion and a terminating calculation in a restricted input class. It is not a claim that general autonomous or nonautonomous equations are decidable in this sense.
+
+\section{The two-pole geometric criterion}
+Assume first that $k$ is algebraically closed and that $\eta$ has exactly two simple poles $P,Q$ with residues $\rho,-\rho$ ($\rho\ne0$).
+\begin{theorem}[Geometric criterion with degree]
+\label{geom}
+A rational Riccati reduction of degree $n\ge1$ exists if and only if there is $H\in k(X)^*$ such that
+\begin{equation}\label{logcrit}
+\divi H=n(P-Q),\qquad \eta=\frac{\rho}{n}\frac{dH}{H}.
+\end{equation}
+Every reduction of that degree is related to $H$ by a M\"obius transformation over $K$.
+\end{theorem}
+\begin{proof}
+The displayed criterion gives $\delta H=(n/\rho)H$ and $\deg H=n$. For necessity, work over $\overline K$, to which the derivation extends uniquely. Let $R:X_{\overline K}\to\Pp^1$ be a degree $n$ reduction. At a point $S$ of ramification index $e$, let $u$ be a source parameter and $v$ a target parameter, with $v=A u^e+O(u^{e+1})$, $A\ne0$. The induced target derivation is regular: in $v$, its value is a power series $G(v)$ with coefficients in $\overline K$ (indeed quadratic in a M\"obius chart).
+
+First exclude moving ramification points $S\notin X(k)$. The vector field $V$ is regular there since its poles are constant. The extended derivation preserves the local ring and acts continuously on $\overline K[[u]]$ as differentiation of coefficients plus $(\delta u)\partial_u$. If $e\ge2$, comparison of the coefficient of $u^{e-1}$ in $\delta v=G(v)$ gives $eA(\delta u)(0)=0$. Thus $S$ is horizontal. Its coordinates define a finite extension of $k(x)$, with smooth projective model $D$ and a nonconstant morphism $\psi:D\to X$. Horizontality gives $\psi^*\eta=dx$ (pullback of $dx$ along $D\to\Pp^1_x$). For example, evaluate $V(f)$ at $S$ for a nonconstant $f\in k(X)$ and use $df=V(f)\eta$. The equality is impossible: at a point over $P$ the pullback of $\eta$ has residue equal to a positive ramification index times $\rho$, whereas an exact differential has zero residues. Thus every ramification point is constant.
+
+For constant $S\notin\{P,Q\}$ put $s=\ord_S\eta\ge0$, and choose $u$ constant over $k$. The leading term of $\delta v$ is $eA u^{e-1}V(u)$ of order $e-1-s$. Terms from differentiation of coefficients have order at least $e$, and remaining $V$-terms have higher order. Hence this order is finite. Since $\delta v=G(v)$, it must be a nonnegative multiple of $e$. As $e-1-s<e$, we obtain $e=s+1$, including the case $e=1$. The sum of the orders of the zeros of $\eta$ is $2g$, where $g$ is the genus of $X$. Riemann--Hurwitz gives
+\[
+2g-2+2n=2g+(e_P-1)+(e_Q-1).
+\]
+Both $e_P,e_Q$ are at most $n$, so both are $n$. Their images under $R$ are distinct, and belong to $\Pp^1(K)$ since $P,Q$ are constant. A M\"obius transformation over $K$ sends the images to zero and infinity, respectively, giving a function with divisor $n(P-Q)$. The one-dimensional Riemann--Roch space of functions with this divisor condition descends to $k$ by scalar extension. Thus the transformed $R$ is a nonzero scalar in $K$ times $H\in k(X)^*$. The differential $dH/H$ has simple poles at $P,Q$ and outside those points has zeros of orders $e_S-1=s$. Its divisor therefore equals that of $\eta$; their ratio is constant. Comparison at $P$ gives \eqref{logcrit}.
+\end{proof}
+
+The possible positive degrees, if any, are exactly the multiples of the least degree $m$. Indeed, the integers $n$ for which \eqref{logcrit} holds (with signed divisors for negative $n$) form a subgroup of $\mathbb Z$ by multiplication and inversion of functions. If $H$ is a generator at $m$, every degree $jm$ function with \eqref{logcrit} is a constant multiple of $H^j$. In particular the associated geometric fields are unique at each degree.
+
+\begin{proposition}\label{regular}
+Over algebraically closed constants, every regular differential factor in the two-pole setting has genus zero. If any such factor exists, the largest one is $K(H)$ at the least degree $m$.
+\end{proposition}
+\begin{proof}
+For a map of degree $d$ onto a regular factor of genus $h$, the same computation at each constant zero of $\eta$ gives $e-1\ge s$ merely by regularity; this does not require a global rational target parameter. The ramification sum is at least $2g$, so $2g-2\ge d(2h-2)+2g$ by Riemann--Hurwitz, implying $h=0$. Regularity persists under separable algebraic extension of the base, by extension of the derivation over etale local base change. Over $\overline K$ the regular genus-zero target is rational. The proof of Theorem~\ref{geom} applies to a coordinate over $\overline K$: its coefficients are defined over a finite algebraic extension of $K$, and the moving-point residue argument is unchanged. After the M\"obius transformation, scalar extension in Riemann--Roch again gives a constant-field function. Thus the field over $\overline K$ is $\overline K(H^j)$. Taking invariants gives $K(H^j)$. All such fields lie in $K(H)$, itself regular.
+\end{proof}
+
+\section{Arithmetic degree and the norm conic}
+Now let $k$ be any characteristic-zero field, with $X$ and $\eta$ as above. Suppose that the geometric criterion has a positive least degree $m$. The pole divisor is defined over $k$, so either both poles are rational or they are conjugate over a quadratic extension $L=k(s)$, $s^2=d\in k^*\setminus k^{*2}$. In the conjugate case let $\sigma$ denote the nontrivial automorphism of $L/k$.
+\begin{theorem}[Arithmetic degree]\label{arith}
+The maximal regular differential factor has index $m$. If both poles are rational, its field is rational over $K$ and the least Riccati degree over $K$ is $m$. If the poles are conjugate, choose $H\in L(X)^*$ satisfying \eqref{logcrit} at $m$ and put $C=H\sigma(H)\in k^*$. The maximal regular factor is the function field of the conic
+\[
+ U^2-d V_0^2=CZ^2,
+\]
+and the least rational Riccati degree over $K$ is
+\begin{equation}\label{dichotomy}
+ m_{\rm arith}=\begin{cases}m,&C\in \Nm_{L/k}(L^*),\\2m,&C\notin \Nm_{L/k}(L^*).\end{cases}
+\end{equation}
+In the first case the possible positive degrees over $K$ are the multiples of $m$; in the second they are the multiples of $2m$. If the geometric criterion fails, no regular factor and no rational Riccati reduction exist over $K$.
+\end{theorem}
+\begin{proof}
+The Riemann--Roch argument descends the geometric $H$ to the field over which $P,Q$ are rational, either $k$ or $L$; equality of differentials descends by faithful scalar extension. In the latter case $\sigma(H)$ has opposite divisor, so $H\sigma(H)=C$ is constant and invariant. Rescaling $H$ changes $C$ by a norm, hence its class is well-defined. Since the two residues are opposite and conjugate, write $\rho=r_0s$, $r_0\in k^*$. Put
+\[
+ U=\frac{H+C/H}{2},\quad V_0=\frac{H-C/H}{2s}.
+\]
+Both are invariant and satisfy $U^2-dV_0^2=C$ and
+\[
+ \delta U=\frac{m}{r_0}V_0,\qquad \delta V_0=\frac{m}{r_0d}U.
+\]
+The fixed field of $L(x)(H)$ under $\sigma$ is $E=k(x)(U,V_0)$, since adjoining $s$ recovers $H=U+sV_0$. Its index in $F$ is $m$ by constant extension. The conic is smooth since $dC\ne0$, and its derivation is regular: after extending to $L$ it is the regular derivation $\delta H=(m/\rho)H$ on $\Pp^1$. Regularity descends to the conic. For any regular factor extend scalars to $\overline K$: Proposition~\ref{regular} and the geometric criterion put it inside the unique maximal geometric field. Descent then puts it inside $E$. This also proves the assertion when $P,Q$ are split, or when the geometric criterion fails.
+
+The conic has a $k(x)$-point if and only if it has a $k$-point: specialize the finitely many coordinate rational functions at some $x_0\in k$ where they are defined and not all zero; $k$ is infinite. Since $d$ is nonsquare, a $k$-point cannot lie on $Z=0$, and the affine equation is exactly the norm equation. More generally, every geometric field at degree $jm$ is $\overline K(H^j)$, whose unique descent is the conic with right-hand side $C^j$. Consequently it is rational if and only if $C^j$ is a norm. Norm classes in $k^*/\Nm(L^*)$ have exponent at most two because $a^2=\Nm(a)$ for $a\in k^*$. This yields \eqref{dichotomy} and the claimed possible degrees. A rational genus-zero regular factor is a Riccati equation: absence of finite poles makes the derivative polynomial in a coordinate, and absence of a pole at infinity makes its degree at most two.
+
+For explicit coordinates, if $\ell\in L^*$ with $\ell\sigma(\ell)=C$, set
+\[
+ R_1=\frac{H-\ell}{s(H+\ell)},\qquad \delta R_1=\frac{m}{2r_0d}(1-dR_1^2).
+\]
+It is invariant under $\sigma$ and has degree $m$. Without a norm solution use
+\[
+ R_2=\frac{V_0}{U}=\frac{H^2-C}{s(H^2+C)},\qquad
+ \delta R_2=\frac{m}{r_0d}(1-dR_2^2).
+\]
+Its degree is $2m$ since the rational function in $H$ has degree two and $C\ne0$. This supplies the two upper bounds, and the norm argument supplies their minimality.
+\end{proof}
+
+Over a number field, the Hasse norm theorem for a quadratic extension identifies the norm test with the local Hilbert symbols $(d,C)_v=1$ at every place. In particular over $\Q$ it suffices to test the real place and the finite primes dividing $2$ or the numerator or denominator of $dC$ or $d/C$ (equivalently, primes in the individual supports of $d$ and $C$). No such specialization argument is asserted for an $x$-dependent curve or conic.
+
+\section{A decision procedure without a supplied degree bound}
+Restrict to $k=\Q$ and
+\[
+ X:\ w^2=d\,p(y),\qquad \eta=\frac{q(y)\,dy}{w},
+\]
+where $p\in\Q[y]$ is monic square-free of degree $2g+2$, $g\ge1$, $d\in\Q^*$ and $q\in\Q[y]$ has degree $g$. These are exactly the two simple poles at infinity; there are no finite poles, as is seen using a square-root parameter at each simple root of $p$. On $W^2=p(y)$ let $W=w/s$ with $s^2=d$ and $D=[\infty_- -\infty_+]$ in the Jacobian. Both infinity points on the monic model are rational. The following algorithm does not require the user to give an upper bound on the reduction degree.
+\begin{theorem}[Decision in the monic hyperelliptic class]\label{decision}
+For every input as specified, a finite exact procedure either returns the least rational Riccati degree over $\Q(x)$, with a Pell--Abel and norm certificate, or proves that no rational Riccati reduction exists at any finite degree. This claim concerns exact algorithms with no artificial resource caps.
+\end{theorem}
+\begin{proof}
+Choose an odd prime $p_0$ at which all coefficients of $p(y)$ are integral and the reduction remains square-free. The set of excluded primes is finite. The smooth monic model has good reduction at $p_0$; its Jacobian does also. The order $m_0$ of the reduction of $D$ can be computed in the finite Jacobian group. By the good-reduction injectivity theorem for rational torsion at odd primes \cite{katz}, if $D$ is torsion over $\Q$, its order equals $m_0$. Thus there is only one candidate order. One can use additional good primes: unequal orders already prove nontorsion. The Hasse--Weil bound $m_0\le(\sqrt{p_0}+1)^{2g}$ makes even a finite enumeration sufficient.
+
+Test whether $m_0D=0$ by Riemann--Roch. Here is an explicit linear implementation valid over $\Q$ and over odd good finite fields. Write $h=g+1$, $u=1/y$, and let
+\[
+ S(u)^2=u^{2h}p(1/u),\quad S(0)=1,
+ \qquad W=\pm u^{-h}S(u).
+\]
+For an integer $n\ge1$, a function with divisor $n(\infty_--\infty_+)$ must be $A(y)+B(y)W$, with $\deg A\le n$, $\deg B\le n-h$ (use $B=0$ if $n<h$). Indeed it is regular on the affine curve, whose coordinate ring is integrally closed; the maximum of these weighted degrees is the pole order at at least one infinity. Define $\widetilde A(u)=u^n A(1/u)$ and $\widetilde B(u)=u^{n-h}B(1/u)$. The condition at $\infty_-$ is precisely
+\begin{equation}\label{rr}
+ \widetilde A-\widetilde B S\equiv0\pmod {u^{2n}}.
+\end{equation}
+A nonzero solution of this homogeneous linear system gives a nonzero function with zero order at least $n$ at one infinity and only a possible pole of order at most $n$ at the other. The degree-zero property of principal divisors forces equality, so the divisor is exact. Conversely every such function gives a solution. To compute the matrix, the first $2n$ coefficients of $S$ are obtained recursively by division by $2$. For $n<h$ no positive solution exists; otherwise eliminate $\widetilde A$ using degrees $0,\dots,n$, and require the coefficients of $\widetilde B S$ in degrees $n+1,\dots,2n-1$ to vanish. The system has $n-h+1$ unknown coefficients of $\widetilde B$.
+
+If \eqref{rr} has no nonzero solution at $n=m_0$ over $\Q$, then $D$ is not torsion. Otherwise its order is exactly $m=m_0$. The solution gives $H=A+BW$ and its norm $C=A^2-pB^2\in\Q^*$; the norm is constant by conjugate divisors. Choose $A,B$ normalized by the leading coefficient of $A$ if desired. Since $C\ne0$, $\gcd(A,B)=1$; differentiating the norm identity gives $B\mid A'$. In characteristic zero,
+\[
+ \frac{dH}{H}=\frac{A'(y)}{B(y)}\frac{dy}{W}.
+\]
+This follows by multiplying by $A-BW$ and differentiating $W^2=p(y)$. The normalized differential with the same residues at infinity is $\theta=(q/\operatorname{lc} q)dy/W$. Compute the polynomial
+\[
+ r(y)=\frac{q(y)}{\operatorname{lc}q}-\frac{A'(y)}{mB(y)}.
+\]
+It has degree at most $g-1$ and represents a holomorphic remainder. If it is nonzero then no multiple of the primitive unit removes this remainder: every unit with divisor supported at the two infinities in the given orientation is a constant times a power of $H$. Thus Theorem~\ref{geom} gives no reduction at any degree. If it is zero, the geometric least degree is $m$; Theorem~\ref{arith} gives the arithmetic degree and explicit coordinates. Over $\Q$ the required norm test is finite. A rational norm solution, when guaranteed by the local test, can also be obtained by exhaustive enumeration of pairs of rational numbers. All steps terminate in the exact mathematical procedure.
+\end{proof}
+
+\paragraph{Implementation variants.} The original computational supplement uses the classical continued fraction of $\sqrt p$ over $\mathbb F_{p_0}((1/y))$ and $\Q((1/y))$ to find the first constant-norm unit. This is the Pell--Abel correspondence, not a new torsion algorithm. Equation \eqref{rr} gives an independent finite-order check and another way to implement the rational test. It also suffices in the finite field: enumerate $n$ up to the Hasse--Weil bound, and choose the first with a solution. The actual supplied continued-fraction implementation has a step cap and uses assertions; it is not a resource-unbounded total program. Timeouts, invalid inputs and failed algebraic operations are not proofs of absence. No complexity advantage is asserted.
+
+\section{Exact examples and reproduction}
+\begin{example}[A nonsplit regular conic]
+For $w^2=2(y^6+3)$, $\eta=y^2dy/w$, take $H=y^3+W$, $W=w/\sqrt2$. Then $C=-3$ and $dH/H=3y^2dy/W$. The order is $3$: a positive degree less than $g+1=3$ cannot have a divisor supported at only the two infinities by the weighted-degree argument above. The norm obstruction is nontrivial since $2$ is a nonsquare unit at $3$ and $-3$ has odd $3$-adic valuation. Thus $m_{\rm reg}=m_{\rm geom}=3$ and $m_{\rm arith}=6$. In the scaled coordinate $R=w/y^3$, one obtains $\delta R=3(2-R^2)$ by direct differentiation. This example separates a regular factor from a rational Riccati factor of the same degree.
+\end{example}
+\begin{example}[A split conic despite no real source point]
+For $w^2=-(y^8+6y^4+4)$, $\eta=y^3dy/w$, take $H=y^4+3+W$ with $W=w/i$. The norm is $5=2^2+1^2$; the primitive degree is $4$ by the same lower bound. The source has no real points, including infinity, but the factor conic splits over $\Q$ since $5=\Nm_{\Q(i)/\Q}(2+i)$. Its arithmetic degree is $4$. Thus the existence of a rational source point is sufficient, not necessary, for splitting the factor.
+\end{example}
+\begin{example}[Torsion is not enough]
+On $w^2=y^6+1$ the form $y^2dy/w$ admits degree $3$, via $H=y^3+w$. Replacing it by $(y^2+1)dy/w$ adds the nonzero holomorphic differential $dy/w$, without changing the polar divisor. The normalized remainder is $1$, so no rational Riccati reduction exists at any degree.
+\end{example}
+\begin{example}[Nontorsion]
+On $W^2=y^6+y+1$, the orders of $D$ modulo the good primes $5$ and $7$ are $31$ and $67$, respectively. These are certified by \eqref{rr} and rejection at every maximal proper divisor of the stated order. Therefore $D$ is nontorsion over $\Q$, excluding every finite degree in the stated two-pole class.
+\end{example}
+
+\paragraph{Computational supplement.} The archived continued-fraction program was rerun unchanged: all eleven designed cases passed. A separate implementation of \eqref{rr}, not calling the continued-fraction program, checked thirty exact orders over finite fields for ten distinct polynomials, and seven orders over $\Q$. For each reported order $n$, it tests existence at $n$ and nonexistence at $n/\ell$ for every prime divisor $\ell$ of $n$. This establishes minimality because the possible divisor multiples form a subgroup of $\mathbb Z$. The independent check also supports three nontorsion certificates from unequal good-prime orders. These are exact targeted tests, not an independent blind benchmark and not a substitute for the theorems. The code, logs, and preserved original reports are provided in the research supplement.
+
+\section{Scope, provenance, and remaining review}
+This note is separate from the companion manuscript on regular differential subfields of bounded index. The unrestricted degree conclusion here is a consequence of the constant two-pole hyperelliptic input contract, not an unrestricted decision procedure for general differential fields. The basic geometric criterion, reduction on Jacobian torsion, norm-conic arithmetic and Pell--Abel units are known ingredients. A prior audit also identified our earlier degree-ten quartic as precisely a specialization of van der Poorten and Tran \cite{vdp}; no novelty is claimed for that example or the classical Pell classification. The candidate contribution is the exact Riccati degree and arithmetic descent together with a decision and certificate chain for this ODE class. The present literature comparison is nonexhaustive. The manuscript has not undergone independent human or formal review. This preprint reports a human-directed research programme. ChatGPT, Gemini and Claude assisted mathematical derivation, coding, drafting and critical review. The human investigator directed the research and its methodology. Model-assisted review is not independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{nishioka} K. Nishioka, A theorem of Painlev\'e on parametric singularities of algebraic differential equations of the first order, \emph{Osaka J. Math.} 18 (1981), 249--255.
+\bibitem{npt} M. P. Noordman, M. van der Put and J. Top, Autonomous first order differential equations, \emph{Trans. Amer. Math. Soc.} 375 (2022), 1653--1670, \href{https://arxiv.org/abs/1904.08152}{arXiv:1904.08152}.
+\bibitem{krs} P. Kumbhakar, U. Roy and V. R. Srinivasan, A classification of first order differential equations, \emph{J. Algebra} 644 (2024), 580--608, \href{https://arxiv.org/abs/2302.07083}{arXiv:2302.07083}.
+\bibitem{katz} N. M. Katz, Galois properties of torsion points on abelian varieties, \emph{Invent. Math.} 62 (1981), 481--502, Appendix.
+\bibitem{vdp} A. J. van der Poorten and X. C. Tran, Periodic continued fractions in elliptic function fields, in \emph{Algorithmic Number Theory (ANTS V)}, LNCS 2369 (2002), 390--404.
+\bibitem{scherr} Z. Scherr and K. Thompson, Quartic integral polynomial Pell equations, \emph{J. Number Theory} 259 (2024), 38--56, \href{https://doi.org/10.1016/j.jnt.2023.12.009}{doi:10.1016/j.jnt.2023.12.009}.
+\bibitem{bg} A. Bogatyr\"ev and Q. Gendron, The space of solvable Pell--Abel equations, \emph{Compos. Math.} 161 (2025), 1483--1511, \href{https://doi.org/10.1112/S0010437X25007158}{doi:10.1112/S0010437X25007158}.
+\end{thebibliography}
+\end{document}

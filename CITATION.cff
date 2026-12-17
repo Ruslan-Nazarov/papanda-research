@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the specific paper DOI and result ID, together with the exact repository tag or commit."
+title: "Papanda Research — Mathematical Results and Reproducible Evidence"
+type: software
+authors:
+  - family-names: Nazarov
+    given-names: Ruslan
+version: "0.1.0"

@@ -1,0 +1,25 @@
+{
+  "id": "PR-PUB-003-LEM-SOURCES",
+  "kind": "lemma",
+  "title": "Sources and capacity",
+  "publication_id": "PUB-003",
+  "legacy_ids": [],
+  "source_label": "lem:sources",
+  "source_lines": [
+    83,
+    85
+  ],
+  "statement_path": "results/PR-PUB-003-LEM-SOURCES/statement.tex",
+  "proof_path": "results/PR-PUB-003-LEM-SOURCES/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; integrated verification incomplete",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-003-LEM-SOURCES/README.md"
+}

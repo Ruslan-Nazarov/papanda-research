@@ -1,0 +1,24 @@
+\begin{proof}
+Choose an odd prime $p_0$ at which all coefficients of $p(y)$ are integral and the reduction remains square-free. The set of excluded primes is finite. The smooth monic model has good reduction at $p_0$; its Jacobian does also. The order $m_0$ of the reduction of $D$ can be computed in the finite Jacobian group. By the good-reduction injectivity theorem for rational torsion at odd primes \cite{katz}, if $D$ is torsion over $\Q$, its order equals $m_0$. Thus there is only one candidate order. One can use additional good primes: unequal orders already prove nontorsion. The Hasse--Weil bound $m_0\le(\sqrt{p_0}+1)^{2g}$ makes even a finite enumeration sufficient.
+
+Test whether $m_0D=0$ by Riemann--Roch. Here is an explicit linear implementation valid over $\Q$ and over odd good finite fields. Write $h=g+1$, $u=1/y$, and let
+\[
+ S(u)^2=u^{2h}p(1/u),\quad S(0)=1,
+ \qquad W=\pm u^{-h}S(u).
+\]
+For an integer $n\ge1$, a function with divisor $n(\infty_--\infty_+)$ must be $A(y)+B(y)W$, with $\deg A\le n$, $\deg B\le n-h$ (use $B=0$ if $n<h$). Indeed it is regular on the affine curve, whose coordinate ring is integrally closed; the maximum of these weighted degrees is the pole order at at least one infinity. Define $\widetilde A(u)=u^n A(1/u)$ and $\widetilde B(u)=u^{n-h}B(1/u)$. The condition at $\infty_-$ is precisely
+\begin{equation}\label{rr}
+ \widetilde A-\widetilde B S\equiv0\pmod {u^{2n}}.
+\end{equation}
+A nonzero solution of this homogeneous linear system gives a nonzero function with zero order at least $n$ at one infinity and only a possible pole of order at most $n$ at the other. The degree-zero property of principal divisors forces equality, so the divisor is exact. Conversely every such function gives a solution. To compute the matrix, the first $2n$ coefficients of $S$ are obtained recursively by division by $2$. For $n<h$ no positive solution exists; otherwise eliminate $\widetilde A$ using degrees $0,\dots,n$, and require the coefficients of $\widetilde B S$ in degrees $n+1,\dots,2n-1$ to vanish. The system has $n-h+1$ unknown coefficients of $\widetilde B$.
+
+If \eqref{rr} has no nonzero solution at $n=m_0$ over $\Q$, then $D$ is not torsion. Otherwise its order is exactly $m=m_0$. The solution gives $H=A+BW$ and its norm $C=A^2-pB^2\in\Q^*$; the norm is constant by conjugate divisors. Choose $A,B$ normalized by the leading coefficient of $A$ if desired. Since $C\ne0$, $\gcd(A,B)=1$; differentiating the norm identity gives $B\mid A'$. In characteristic zero,
+\[
+ \frac{dH}{H}=\frac{A'(y)}{B(y)}\frac{dy}{W}.
+\]
+This follows by multiplying by $A-BW$ and differentiating $W^2=p(y)$. The normalized differential with the same residues at infinity is $\theta=(q/\operatorname{lc} q)dy/W$. Compute the polynomial
+\[
+ r(y)=\frac{q(y)}{\operatorname{lc}q}-\frac{A'(y)}{mB(y)}.
+\]
+It has degree at most $g-1$ and represents a holomorphic remainder. If it is nonzero then no multiple of the primitive unit removes this remainder: every unit with divisor supported at the two infinities in the given orientation is a constant times a power of $H$. Thus Theorem~\ref{geom} gives no reduction at any degree. If it is zero, the geometric least degree is $m$; Theorem~\ref{arith} gives the arithmetic degree and explicit coordinates. Over $\Q$ the required norm test is finite. A rational norm solution, when guaranteed by the local test, can also be obtained by exhaustive enumeration of pairs of rational numbers. All steps terminate in the exact mathematical procedure.
+\end{proof}

@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-001-THM-LC2",
+  "kind": "theorem",
+  "title": "Closure of true local germs",
+  "publication_id": "PUB-001",
+  "legacy_ids": [
+    "LC-2"
+  ],
+  "source_label": "thm:LC2",
+  "source_lines": [
+    261,
+    263
+  ],
+  "statement_path": "results/PR-PUB-001-THM-LC2/statement.tex",
+  "proof_path": "results/PR-PUB-001-THM-LC2/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-001-THM-LC2/README.md"
+}

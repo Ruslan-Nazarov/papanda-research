@@ -1,0 +1,10 @@
+\begin{proof}
+With $u=\cos\theta$, the contour satisfies
+\[
+ |v|^2=13/16-3u/4,\quad
+ |p_0|^2=\frac{(169-144u^2)(1008u^2-1776u+937)}{65536}.
+\]
+The absolute value of the second derivative of the integrand, without $\dd v$, is bounded by $\frac34 |v|\max(1,|v|^2)^2/(|p_0|-E)^{5/2}$, with $E=0.008$ or $0.007$ respectively. On each of 16 equal subintervals of $[0,\pi]$ bound $\cos\theta$ by its endpoint intervals (obtained by half-angle radicals and Chebyshev recursion). For $u\in[l,h]$, bound the first polynomial factor below using $\max(l^2,h^2)$, the second using the vertex $37/42$ clipped to $[l,h]$, and $|v|$ above using $l$. Outward rational square-root rounding and upward hundredth rounding give a certified upper average for the quotient. The full factor, including contour length, is at most $9\pi/(4\sqrt3)<33/8$. For $E=0.008$ the resulting bound is $75339/6400<14$; for $0.007$ it is $18711/1600<14$. The explicit rational procedures are \texttt{check\_periods.py} and \texttt{verify\_bounds.py} in the supplement.
+
+On $\mathcal R$ each entry of $DF-J$ is bounded by $D=14(0.00115306+0.00375026)$. Equations \eqref{eq:J}--\eqref{eq:B} give $D<\min(B_0,B_2)/3$ and $6D/\min(B_0,B_2)<0.281$. These prove the signs and the asserted norm. They also imply injectivity of $F$ on this convex rectangle by integrating $J^{-1}DF$ along a segment.
+\end{proof}

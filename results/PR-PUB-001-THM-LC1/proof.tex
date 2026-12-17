@@ -1,0 +1,38 @@
+\begin{proof}
+We give the valuation argument, including the completion step, because simply using a matching finite jet would be insufficient.
+
+\emph{Selection of a root of $m$.} In the algebraic closure of the complete field, $m(\alpha)=\prod(\alpha-Y_i)$. At least one root $Y^*$ satisfies $\ord(Y^*-\alpha)\ge s_1$. Condition C2 implies $\ord Y^*=\ord\alpha$. The root remains transcendental over $L$.
+
+\emph{Selection of a root of $\nu$.} For $i\ge1$ the difference $Y^{*i}-\alpha^i$ factors as $(Y^*-\alpha)$ times a sum of terms of order $(i-1)\ord\alpha$. The order of the sum is at least that value. The coefficient bound in C3 consequently gives $\ord\nu(Y^*,\beta)\ge B_*$. Factoring the monic polynomial $\nu(Y^*,Z_2)$ gives a root $Z_2^*$ with $\ord(Z_2^*-\beta)\ge s_2$. Irreducibility of the two factors gives an embedding $\lambda:F_L[Y,Z_2]/I\to\Omega$ extending the source embedding, where $\Omega$ is an algebraic closure of $L((t))$. The target point lies on $\phi=0$. Maximality is essential at this step; a union of two correspondences is not a field.
+
+\emph{Return to the chart.} At a finite centre $X^*=Y^*-a$, $Z^*=Z_2^*$, and the differences to the true chart coordinates have orders at least $s_X,s_Z$. At infinity, using $\ord\alpha=-k$, we have
+\[
+ \ord\left(\frac1{Y^*}-\frac1\alpha\right)\ge s_1+2k.
+\]
+For $q>0$, expand $X^{*q}Z_2^*-(1/\alpha)^q\beta$ as $X^{*q}(Z_2^*-\beta)+(X^{*q}-(1/\alpha)^q)\beta$. This gives the stated $s_Z$. For $q=0$ only the first difference occurs.
+
+\emph{Recover the parameter.} Since $X(t')=\gamma t'^k$, choose a $k$th root $w$ of $X^*/\gamma$. The inequality $s_X>k$ implies $\ord w=1$. The product factorization of $w^k-t'^k$ shows that all factors $w-\omega t'$ ($\omega^k=1$) have order at least $1$, and at most one has order greater than $1$ (differences of two distinct roots have order $1$). Rotating $w$ by an appropriate root of unity, we obtain
+\[
+ \ord(w-t')\ge s_X-k+1=s_W>1,
+ \qquad w/t\equiv\zeta\pmod{\mathfrak m}.
+\]
+All computations take place in a finite algebraic extension at this step.
+
+\emph{Separate geometric branches.} The roots of the monic integral chart polynomial $G(X^*,Z)$ are obtained by specializing the Puiseux branches at $X^*$ (all have nonnegative valuation). Their pairwise differences have order at most $kD_G/2$: the discriminant is the product of the squares of these differences, and $\ord X^*=k$. Both $Z^*$ and $Z_P(w)$ are roots. Since $Z_P$ has integral powers of $t$, the latter differs from $Z_P(t')$ by an element of order at least $s_W$. Therefore
+\[
+ \ord(Z^*-Z_P(w))\ge\min(s_Z,s_W)>kD_G/2.
+\]
+The two roots coincide. This selects the same geometric branch, with the same residue coefficients, not merely the same closed point. Consequently $Y^*=y_P(w),\ Z_2^*=z_P(w)$.
+
+\emph{Pass to complete fields.} Put $\widehat M=L((t))(Y^*,Z_2^*,w)$. This is a finite extension of a complete discretely valued field, hence complete. It carries the unique extension of $\delta$. The derivation on $L((t))$ is continuous: order can decrease by at most $e_P$ (the parameter derivative decreases order by one in addition to the order of $\delta t$). On a finite extension the derivation is continuous as well: choose a vector-space basis over $L((t))$, use continuity of coordinate maps in equivalent finite-dimensional norms, and differentiate the finite linear combination of basis elements. No preliminary assumption about termwise differentiation in the extension is needed.
+
+The substitution $\widehat S:L((t))\to\widehat M$, $f(t)\mapsto f(w)$ is continuous and fixes $L$, since $\ord w=1$. The choice of the same geometric branch implies that its restriction to $\iota(F_L)$ is the target embedding given by $\lambda$. By C1 and uniqueness of extension of derivations to algebraic fields, the latter is differential. The subfield $\iota(F_L)$ is dense in $L((t))$: a primitive uniformizer of $P$ in $F$ has expansion $c t+O(t^2)$ with $c\ne0$, and its compositional inverse expresses $t$ as the limit of elements of $\iota(F_L)$; this field contains $L$. It follows by continuity that $\delta\widehat S=\widehat S\delta$ on the full completion.
+
+\emph{Uniqueness of the germ.} Let $D=H(w)-H(t)$, where $H$ is as in Lemma~\ref{lem:local}. Then $\delta D=0$ and $\ord D>0$ if $D\ne0$. Write $\widehat M=L'((v))$ with a primitive uniformizer $v$ and finite separable residue field $L'/L$. The coefficient field is again preserved by $\delta$; by the continuity just proved, differentiation of expansions is termwise. If $\ord_v t=r$, then $t=c'v^r+\cdots$, $c'\ne0$, and $\ord_v\delta t=r(1-e_P)$. If $\ord_v\delta v\ge1$, this would be at least $r$, impossible. Otherwise the leading term gives
+\[
+ \ord_v\delta v=1-re_P.
+\]
+If $D=d_jv^j+\cdots$ with $j>0$, $\delta D$ has leading nonzero term of order $j-re_P$. This contradicts $\delta D=0$. Thus $H(w)=H(t)$ and $V(w)^e=V(t)^e$. The quotient $V(w)/V(t)$ is an $e$th root of unity; its residue is $\zeta$, so it equals $\zeta$ (roots of unity have distinct residues in characteristic zero). Consequently $w=S_\zeta(t)$, $Y^*=\alpha$, $Z_2^*=\beta$. Both generators vanish exactly; maximality gives equality of $I$ with the proper kernel.
+
+\emph{Finite distinction.} For a true ideal, C1 holds and both generator evaluations vanish identically. As input precision grows, their certified lower orders grow without bound: polynomial operations and division by fixed nonzero Laurent series lose at most fixed orders for these fixed expressions. Thus $s_1,s_2,s_X,s_Z,s_W$ eventually exceed every fixed threshold in C2--C4. A finite lower bound for $\ord\beta$ suffices even if $\beta$ vanishes identically. For a false ideal, if both generators vanished, maximality would imply equality with the kernel; at least one therefore has a nonzero coefficient of finite order. It is found by increasing precision, starting at a computable lower order bound and including the coefficient at that bound. Failure of C1 also excludes a true kernel, since a true evaluation commutes with $\delta$. Exact polynomial membership checks decide C1 on generators after clearing invertible denominators. This establishes a terminating true/false procedure for each valid candidate.
+\end{proof}

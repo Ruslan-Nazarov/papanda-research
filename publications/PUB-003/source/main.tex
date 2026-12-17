@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the Number of Prime Divisors with High Even Exponents in Odd Perfect Numbers},pdfauthor={Ruslan Nazarov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sig}{\sigma}
+\newcommand{\ab}{\mathcal A}
+\title{On the Number of Prime Divisors with High Even Exponents in Odd Perfect Numbers}
+\author{Ruslan Nazarov}
+\date{December 2026\\\small Preliminary preprint, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N=q^\alpha\prod_{p\ne q}p^{a_p}$ be an odd perfect number in Eulerian form, and let $h(N)$ count the distinct primes other than $q$ whose exponents are at least four. We present computer-assisted arguments for $h(N)\ge 6$ when $3\nmid N$, and $h(N)\ge 7$ when $\gcd(N,15)=1$. We also give bounds $h(N)\ge 3$ for $v_3(N)\in\{2,4,6\}$ and a finite collection of structural exclusions for the primes congruent to one modulo three with exponent different from two. The method combines cyclotomic divisibility, valuation constraints, finite closure witnesses, and explicit upper bounds for convergent products over smooth values of $x^2+x+1$. The infinite ranges are reduced by monotone estimates, not by assuming a bound on the size of $N$. The computational supplement records certificates, corrections and alternative implementations. This preliminary preprint is based on cross-model review; human refereeing, final supplement integration and exhaustive priority verification remain outstanding.
+\end{abstract}
+\noindent\textbf{Keywords.} Odd perfect numbers; abundancy; prime exponents; cyclotomic polynomials; computer-assisted proof.\\
+\textbf{MSC 2020.} 11A25, 11Y99 (provisional).
+
+\section{Introduction and statements of the results}
+An odd perfect number is an odd positive integer satisfying $\sig(N)=2N$, where $\sig$ denotes the sum of positive divisors. Its existence remains open. Euler's necessary form is
+\[
+ N=q^\alpha\prod_{p\mid N,\ p\ne q}p^{a_p},\qquad
+ q\equiv\alpha\equiv1\pmod4,\quad a_p\in2\mathbb Z_{>0}.
+\]
+Here $q$ is the special (Euler) prime. The usual quantities $\omega(N)$ and $\Omega(N)$ count prime divisors without and with multiplicity, respectively. We consider a different statistic,
+\[h(N)=\#\{p\mid N:p\ne q,\ a_p\ge4\}.\]
+Bounds on $\Omega$ in terms of $\omega$, such as those in \cite{OR,CH}, need not by themselves give a bound on $h$: the excess exponents can be concentrated in a small number of terms. The question of few high even exponents is directly addressed by Ochem and Zelinsky \cite{OZ}, whose July 2026 preprint proves that, if there is exactly one such exponent, then $3^{23000000000}\mid N$. Smooth-value enumeration, factor chains and estimates of convergent products have precedents in that work and in the wider literature. Our emphasis is on the following specific restrictions, not on a claim to have invented these general techniques.
+
+\begin{theorem}\label{thm:nofive}
+If $N$ is odd perfect and $\gcd(N,15)=1$, then $h(N)\ge7$.
+\end{theorem}
+\begin{theorem}\label{thm:nothree}
+If $N$ is odd perfect and $3\nmid N$, then $h(N)\ge6$.
+\end{theorem}
+\begin{theorem}\label{thm:a2}
+If $v_3(N)=2$, then $h(N)\ge3$.
+\end{theorem}
+\begin{theorem}\label{thm:a4}
+If $v_3(N)=4$, then $h(N)\ge3$.
+\end{theorem}
+\begin{theorem}\label{thm:a6}
+If $v_3(N)=6$, then $h(N)\ge3$.
+\end{theorem}
+For the next statement set $E=\{p\mid N:v_p(N)\ne2\}$ and $T=\{p\in E:p\equiv1\pmod3\}$.
+\begin{theorem}\label{thm:singleton}
+If $v_3(N)\in\{2,6,8,12,18,20,26\}$, then $T\ne\{q\}$.
+\end{theorem}
+The prime $3$ counts towards $h(N)$ in Theorems \ref{thm:a4} and \ref{thm:a6}, but not in Theorem \ref{thm:a2}. The last theorem has no restriction on $h(N)$ or on the size of $\alpha$. None of these statements settles the existence question. The numbered results correspond to the six reviewed claims in the project record; Table~\ref{tab:source} identifies their computational support. The proof of Theorem~\ref{thm:nothree} below is the corrected version, not the original G008 report alone.
+
+\section{Notation and elementary restrictions}
+Write $a_q=\alpha$, $A=v_3(N)$, $s=|E|=h+1$, and
+\begin{align*}
+ O&=\{p\mid N:a_p=2\}, & O_i&=\{p\in O:p\equiv i\pmod3\},\\
+ D&=\{p\in E:p\equiv2\pmod3\}, & U&=T\cup O_1,\\
+ t&=|T|, & m_i&=|O_i|.
+\end{align*}
+Thus $3$ is not included in $T,D,O_1,O_2$. Define $F(x)=x^2+x+1$, $M(x)=F(x)/3$ for $x\equiv1\pmod3$, and $\ab(n)=\sig(n)/n$. A positive integer is $K$-smooth when all its prime divisors belong to the finite set $K$ (including the integer 1). Let $\Phi_d$ denote the $d$th cyclotomic polynomial. We use
+\begin{equation}\label{eq:cyclo}
+ \sig(p^a)=\prod_{1<d\mid a+1}\Phi_d(p),\qquad
+ \ab(p^a)=1+p^{-1}+\cdots+p^{-a}<\frac p{p-1}.
+\end{equation}
+Each odd divisor of $\sig(p^a)$ divides $N$. An odd prime $\ell\ne3$ dividing $F(p)$ has $\ord_\ell(p)=3$, and hence $\ell\equiv1\pmod3$. Also $v_3(F(p))=1$ for $p\equiv1\pmod3$ and is zero for $p\equiv2\pmod3$. In particular $F(p)$ for $p\in O_2$ and $M(p)$ for $p\in O_1$ are $U$-smooth. The polynomial $F(p)$ lies strictly between $p^2$ and $(p+1)^2$, so is not a square. Since $q+1\mid\sig(q^\alpha)$ and $v_2(q+1)=1$, $(q+1)/2$ divides $N$.
+
+\begin{lemma}[Valuation balance]\label{lem:three}
+For $A\ge0$,
+\[
+ A=m_1+\sum_{r\in T}v_3(a_r+1)
+ +\mathbf1_{q\equiv2\ (3)}\bigl(v_3(q+1)+v_3(\alpha+1)\bigr).
+\]
+In particular $m_1\le A$, and $m_1\le A-1$ if $q\equiv2\pmod3$.
+\end{lemma}
+\begin{proof}
+Apply $v_3$ to $\sig(N)=2N$, using multiplicativity and the lifting-the-exponent formula for $r\equiv1\pmod3$. For the special prime in the other class apply that formula to $q^{2k}-1$ with $k=(\alpha+1)/2$; non-special primes in this class have odd $a_r+1$ and contribute zero. The factor at $3$ contributes zero. This proves the identity.
+\end{proof}
+\begin{lemma}[Sources and capacity]\label{lem:sources}
+If an odd prime $\ell\mid\sig(r^{a_r})$, with $\ell\ne r$, then either $r\equiv1\pmod\ell$ and $\ell\mid a_r+1$, or $d=\ord_\ell(r)>1$ divides $a_r+1$ and $\Phi_d(r)\mid\sig(r^{a_r})$. Thus $d$ is odd for $r\ne q$, and $v_2(d)\le1$ for $r=q$. No element of $O$ supplies a prime $\ell\equiv2\pmod3$.
+\end{lemma}
+\begin{proof}
+The first assertion follows by reducing the geometric sum modulo $\ell$, with the separate case $r\equiv1\pmod\ell$. The restrictions follow from Euler's exponent parity and from the order-three property of $F$. In particular, if $\ell-1$ is a power of two, a non-special source must be $1\pmod\ell$. For any source, mandatory cyclotomic divisors from \eqref{eq:cyclo} must also divide $N$ after removing their power of two.
+\end{proof}
+When $q\equiv1\pmod3$, another necessary constraint is
+\begin{equation}\label{eq:capacity}
+ A\le\sum_{u\in U}c_U(u),\qquad c_U(u)=\max\{k\ge0:\Phi_{3^j}(u)/3\text{ is }U\text{-smooth for }1\le j\le k\}.
+\end{equation}
+Indeed, each $3^j\mid a_u+1$ forces the corresponding cyclotomic factor. It has valuation one at 3 and all other prime factors are $1\pmod3$, by the order property. Every $u\in O_1$ contributes at least one such level. The inequality follows from Lemma~\ref{lem:three}. An upper bound on these capacities suffices for a rejection test.
+
+\section{Bounds for smooth values and exhaustive search}\label{sec:bound}
+The estimates used in the computational arguments are given here to make clear why a finite computation covers unbounded prime variables. For a finite set $K$ of known primes, put
+\[P(K)=\prod_{r\in K}(1-r^{-1/2})^{-1},\qquad Z(K)=\prod_{r\in K}(1-r^{-1})^{-1}.\]
+The sum of $f^{-1/2}$ over nonsquare $K$-smooth $f$ is exactly $P(K)-Z(K)$: expand each geometric series and remove the terms with all exponents even. For $L>0$ enumerate all nonsquare $K$-smooth $f\le L$ and set $W_L(K)=\sum f^{-1/2}$. Enumeration terminates by multiplying a partial product by successive powers of each prime, only while the result is at most $L$. The candidate set $B_L(K)$ consists of the admissible primes $p$ recovered from $4f-3=(2p+1)^2$; one also tests the congruence and any justified exclusions for the branch. Set $C_L(K)=\prod_{p\in B_L(K)}\ab(p^2)$.
+
+Suppose there are exactly $n$ further $1\pmod3$ primes, all at least $R$ and outside $K$, in the smoothness support. Let $K'$ be the first $n$ such eligible primes at least $R$. The monomial expansion gives a monotone upper estimate for the contribution of nonsquare smooth integers involving at least one new prime,
+\begin{equation}\label{eq:unknown}
+ P(K)(P(K')-1)-Z(K)(Z(K')-1).
+\end{equation}
+The subtraction is legitimate before bounding: the expression is a sum of positive monomials restricted by exponent parity, independent of the numerical bases. Replacing each unknown prime by its least permitted ordered value increases every term. For $p>0$,
+\begin{equation}\label{eq:sqrt}
+ \log\ab(p^2)\le\frac{p+1}{p^2}<\frac{(1+1/p)^2}{\sqrt{F(p)}}.
+\end{equation}
+The sharper factor $g(p)=(1+1/p)\sqrt{1+1/p+1/p^2}$ is also decreasing. For $p\ge11$ it is less than $23/20$; for $p\ge5$ it is less than $27/20$. When $F(p)>10^8$ the factor $1001/1000$ suffices. These rational bounds follow by squaring the positive expressions, not by using truncated asymptotic series. If $c_L,c_0$ are such valid factors for the known tail and unknown part, respectively, define
+\begin{equation}\label{eq:tail}
+ H=c_L(P(K)-Z(K)-W_L(K))
+ +c_0\{P(K)(P(K')-1)-Z(K)(Z(K')-1)\}.
+\end{equation}
+The product over ordinary primes in $O_2$ is at most $C_L(K)e^H$. Overcounting primes or smooth integers only increases this bound. For $0\le H<3$ the exact rational majorant
+\[X(H)=1+H+\frac{H^2}{2(1-H/3)}\]
+follows from $k!\ge2\cdot3^{k-2}$ for $k\ge2$. If the bound on $H$ is outside this range, no rejection using this expression is allowed. In the refined tail computations we also use $1+H+H^2/2+H^3/(6(1-H/4))$ when applicable, by the same factorial estimate.
+
+For an exceptional prime in class $2\pmod3$, the factor $d/(d-1)$ is an upper bound; if $d$ is already counted in $C_L(K)$, its extra factor is at most $d^3/(d^3-1)$. Take the product of the largest permitted $k$ correction factors for a budget of at most $k$ such primes, counting each prime only once. The remaining class-one factors are bounded by $Z(K)Z(K')$. Known mandatory factors (e.g. at 3 or 5) may be kept exact. These rules define a rational upper estimate $V(K,R)$ for $\ab(N)$. Only strict $V<2$ is a rejection. Lower estimates from mandatory prime powers similarly reject only if greater than 2. When square roots are bounded rationally, a positive term is rounded upwards and a subtracted term downwards; all comparisons used for rejection must be certified. The decimal numbers printed in this paper are descriptive, not the inequalities used by the programs.
+
+\paragraph{Search-tree contract.} A node consists of an ordered prefix $K$, the number of remaining primes, and their least possible next value $R$. Apply the monotone upper estimate to the whole suffix. If it is below 2, close the suffix. Otherwise, try the next admissible prime, then continue with the next larger choice. For a fixed full prefix apply exact divisibility, role and source filters. A partial-prefix smoothness test can exclude a candidate only when no allocation of the remaining prime slots can restore smoothness; unknown slots are counted optimistically. Every leaf or suffix must be closed by a necessary condition, or passed to an explicitly specified next computation. The certificate checker reconstructs the same coverage from the initial node and checks that the records are exhausted, without missing or additional branches. Sieve exhaustion is a failure, not evidence of impossibility. No arbitrary maximum for an unknown prime is assumed.
+
+\section{The bound when neither 3 nor 5 divides $N$}
+\begin{proof}[Proof of Theorem~\ref{thm:nofive}]
+Assume $s\le7$ and $\gcd(N,15)=1$. Lemma~\ref{lem:three} gives $O_1=\varnothing$ and $q\in T$, with $q\equiv1\pmod{12}$. Hence $1\le t\le7$, $|D|\le7-t$, and all $p\in O$ are $2\pmod3$, at least 11. Their nonsquare values $F(p)$ are $T$-smooth. Apply the search contract of Section~\ref{sec:bound} for each $t$ with $L=10^8$ and correction budget $k=7-t$. In addition to the abundancy test use the following exact leaf filter. At least one $q\in T$, $q\equiv1\pmod{12}$, must have all prime divisors of $(q+1)/2$ compatible with the support: neither 3 nor 5 may occur; all class-one factors lie in $T$; and class-two factors whose $F$ is not $T$-smooth must occupy the same budget of $k$ exceptional slots used in the upper bound. Failure for all candidates rejects the leaf. It is not necessary that this filter be sufficient for an OPN.
+
+The integer-scale certificate verifier \texttt{verify\_s7\_no5.cpp} reconstructs all seven trees. Its record counts, separating suffix bounds (C), full-leaf bounds (L) and special-prime filters (Q), are
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$t$&C&L&Q&Total\\\midrule
+1&1&0&2&3\\2&6&1&5&12\\3&44&19&24&87\\4&401&200&99&700\\5&3602&1661&388&5651\\6&30227&11771&1222&43220\\7&202632&65078&2466&270176\\\midrule
+Total& & & &319849\\\bottomrule
+\end{tabular}
+\end{center}
+No leaf remains. The largest displayed certified bound is $1.999999849665586$. The supplement also contains an independent implementation using different thresholds and outward floating-point rounding (its role is corroborative; the integer-scale certificate is the primary evidence). Thus every possible $t$ is excluded, proving the theorem subject to the stated computational certificate checks.
+\end{proof}
+
+\input{no_three.tex}
+\input{three_cases.tex}
+\input{reproduction.tex}
+\begin{thebibliography}{9}
+\bibitem{OZ} P. Ochem and J. Zelinsky, \emph{On odd perfect numbers with exactly one even exponent greater than 2}, preprint, 22 July 2026, \href{https://arxiv.org/abs/2607.19746}{arXiv:2607.19746}.
+\bibitem{OR} P. Ochem and M. Rao, \emph{On the number of prime factors of an odd perfect number}, Math. Comp. \textbf{83} (2014), 2435--2439, \href{https://doi.org/10.1090/S0025-5718-2013-02776-7}{doi:10.1090/S0025-5718-2013-02776-7}.
+\bibitem{CH} G. Clayton and C. S. Hansen, \emph{On inequalities involving counts of the prime factors of an odd perfect number}, Integers \textbf{23} (2023), A79, \href{https://arxiv.org/abs/2303.11974}{arXiv:2303.11974}.
+\bibitem{IS} D. E. Iannucci and R. M. Sorli, \emph{On the total number of prime factors of an odd perfect number}, Math. Comp. \textbf{72} (2003), 2077--2084, \href{https://doi.org/10.1090/S0025-5718-03-01522-9}{doi:10.1090/S0025-5718-03-01522-9}.
+\bibitem{SW} J. P. Sorenson and J. Webster, \emph{Strong pseudoprimes to twelve bases}, Math. Comp. \textbf{86} (2017), 985--1003.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+\begin{proof}
+Write $b=1/(\delta t)=\sum_{j\ge e-1}b_jt^j$, $b_{e-1}\ne0$. The equation $H_t=-b H_x$, with $h_0=x$, gives the triangular recursion
+\begin{equation}\label{eq:H}
+ i h_i=-\sum_{j+\ell=i-1}b_j\delta h_\ell\qquad(i\ge1).
+\end{equation}
+Only earlier coefficients occur, so $h_1=\cdots=h_{e-1}=0$, $h_e=-b_{e-1}/e$. Extract the unit root of $(H-x)/(h_e t^e)$ with constant coefficient $1$ to obtain $V$. Inversion of a series with linear coefficient $1$ is effective. The identity $H(S_\zeta(t))=H(t)$ gives, on differentiating,
+\[
+ H_t(S_\zeta)\bigl(\delta S_\zeta-(\delta t)(S_\zeta)\bigr)=0,
+\]
+where $H_t(S_\zeta)\ne0$. Hence substitution commutes with $\delta$. Its group law follows by conjugacy to multiplication by $\zeta$.
+
+Let $J$ be regular, and let $Q$ be the restriction of a geometric place $P$ to $J$. After extension of coefficients choose a local uniformizer $w$ of $Q$, so $w(t)=c t^r+O(t^{r+1})$ with $r=e(P/Q)$ and $c\ne0$. The target derivation has $\delta w=A(w)$ for a power series $A$ with coefficients fixed by $S_\zeta$; here $A$ is regular because $J$ is regular. If $D=S_\zeta(w)-w\ne0$, its order $j$ is positive, and
+\[
+ \delta D=A(S_\zeta(w))-A(w),\qquad \ord_t\delta D\ge j.
+\]
+On the other hand the leading term of $\delta D$ has order $j-e$, with nonzero coefficient in characteristic zero; the coefficient derivative has order at least $j$. This contradiction forces $D=0$. Since the coefficient field and $w$ generate the completed target and substitution is continuous, it fixes $J$. The argument fixes the geometric residue embedding, not only the closed $K$-place.
+\end{proof}

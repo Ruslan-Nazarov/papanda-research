@@ -1,0 +1,68 @@
+\section{The bound in the absence of the prime 3}\label{sec:no3}
+Assume $3\nmid N$ and $s\le6$. By Theorem~\ref{thm:nofive}, $5\mid N$. We have $O_1=\varnothing$, $q\equiv1\pmod{12}$ and $U=T$. The search of Section~\ref{sec:bound}, with $|D|\le6-t$ and 5 permitted, gives $t\ge4$; if $t=4$ the only surviving set is $\{7,13,19,31\}$. This is the intermediate certificate M20-C02 (supplementary archive \texttt{OP03\_MANUAL\_020\_delta.zip}). It uses $27/20$ for the unknown tail, enumerates permitted exceptional primes at the refined leaves and applies Lemma~\ref{lem:sources}. Its exceptional leaf $T=\{7,13,31,307\},D=\{11,23\}$ closes by the mandatory eleventh cyclotomic factor. The supplement supplies the detailed finite calculation.
+
+\subsection{Four-prime support and the role of 5}
+For $K=\{7,13,19,31\}$ the only Euler-prime candidate is 13. Enumerating the $\binom{28}{4}=20475$ exponent vectors of total degree at most 24 yields the ordinary primes $5,11,191,653$. The logarithm of the remaining product is bounded by
+\[
+ B=2\sum_{k\ge25}\binom{k+3}{3}(2/5)^k<1.5\cdot10^{-6},
+\]
+using $\sqrt7>5/2$ and \eqref{eq:sqrt}; $e^B\le(1-B)^{-1}$. Apply the exceptional-prime corrections of Section~\ref{sec:bound}. With zero or one member of $D$ the product bound closes the case except for $D=\{17\}$, which has no source (orders of $7,13,19,31$ modulo 17 are $16,4,8,16$). For two members the monotone correction bounds leave the finite pairs $(5,17),(11,17),(29,41),(29,47)$ and $(23,d)$ with $d\in\{29,41,47,53,59,71,83,89\}$, together with the family $\{17,d\}$. The finite source test excludes $(5,17),(11,17),(23,41),(23,89),(29,41)$. For the other pairs 5 is ordinary, and its only possible sources are 31 and (in the pair with 71) 71. But
+\[\Phi_5(31)=5\cdot11\cdot17351,\quad F(17351)=13\cdot1063\cdot21787,\]
+forces an impossible ordinary prime, and $\Phi_5(71)=5\cdot11\cdot211\cdot2221$ contains the incompatible class-one prime 211.
+
+In the family $\{17,d\}$ the source of 17 must be $d\equiv1\pmod{17}$. The prime 31 cannot supply 5, as this forces $d=17351\not\equiv1\pmod{17}$. Thus $d\equiv1\pmod{85}$ and $d\equiv5\pmod6$, giving $d\ge1361$. The upper bound for $\alpha=1$ is below 2, and $\alpha=5$ forces 3, so $\alpha\ge9$. The upper bound without 11 is below 2; the lower bound with 191 exceeds 2. With 11 present and 191 absent the fixed product bound is below 1.999464. Using the exact bound and the factor $d/(d-1)$ leaves $1361,1871,2381$. Since $17^4\mid N$, LTE requires $17^4\mid a_d+1$. The corresponding $\Phi_{17}(d)$ contains the incompatible factors 239, 24379, 3148741, respectively (239 forces $F(239)=19\cdot3019$). This is the finite check G007-C01 in \texttt{verify\_t4\_7\_13\_19\_31.py}.
+
+We now have $t=5$ or 6. If 5 is exceptional then $t=5,D=\{5\}$. The certificate G007-C02, with this fixed correction and the source test for 5, has 44482 records and 13 residual leaves. Ten close on increasing $L$ to $10^{10}$ with the source filter. For the last three, $T=\{7,13,19,31,r\}$ with $r=67,79,307$, only 31 can supply 5. This again forces the impossible ordinary prime 17351. Hence $5\in O$, $31\in T$, and either $t=5,|D|\le1$ or $t=6,D=\varnothing$. In particular $s=5$ is included.
+
+The corrected prefix checker \texttt{prefix\_checked.cpp} reduces the remaining infinite search to three finite five-sets, 35 finite six-sets and four one-parameter families:
+\begin{align*}
+&T=\{7,13,19,31,r\},\quad |D|\le1;\\
+&T=\{7,13,19,31,b,r\},\quad b\in\{67,79,307\},\ D=\varnothing.
+\end{align*}
+The three five-sets are $\{7,13,31,67,307\},\{7,13,31,79,307\},\{7,19,31,37,79\}$. All finite sets are listed in the JSON certificate. The prefix bound includes $31/25=\ab(5^2)$ exactly, so 5 is not counted again in the unknown tail. The extra correction in the five-set case is at least one and also covers $D=\varnothing$. For the three five-sets the bound times $23/22$ is below 2; the possible smaller exceptional primes 11 and 17 close by the source or product test. All 35 six-sets fail the simultaneous source-of-5 and Euler-prime filter (Part 1 of the closure verifier).
+
+\subsection{The two-root reduction}
+\begin{lemma}\label{lem:roots}
+Let $K$ be fixed and $r\equiv1\pmod3$ be the only new class-one prime. Suppose the fixed-prime contribution, including the $K$-smooth ordinary product, has bound $V_K<2$. For new ordinary primes $F(p)=r^e m$, with $m$ $K$-smooth and $e\ge1$, at most two such primes are below $r$. The logarithm of their product over $p>r\ge R$ is bounded by
+\[
+H_R=(1+1/R)^2\left(\frac{P(K)}{R-\sqrt R}+\frac{\mathcal T_K(R)}{\sqrt R}\right),
+\quad \mathcal T_K(R)=\sum_{m>R\atop m\ K\text{-smooth}}m^{-1/2}.
+\]
+If integers $B,R$ with $R>B$ satisfy $V_K R/(R-1)\,\ab(B^2)^2 e^{H_R}<2$, then every admissible $r>R$ is the $K$-free part of some $F(p)$ with $p<B$.
+\end{lemma}
+\begin{proof}
+The two roots of $F(x)$ modulo $r$ sum to $r-1$. If $p>r$, then $F(p)>r^2$, hence $e\ge2$ or $e=1,m>r$. Summing $F(p)^{-1/2}$ in the first case gives $P(K)/(r-\sqrt r)$, and in the second case $\mathcal T_K(r)/\sqrt r$. Apply \eqref{eq:sqrt} and monotonicity in $r\ge R$. If every small root is at least $B$, their contribution is at most $\ab(B^2)^2$, and the factor at $r$ is at most $r/(r-1)$, giving a contradiction. Thus $p<B$; $F(p)<r^2$ implies $e=1$. Both sums converge, and the bound tends to zero with increasing $R$. The strict deficit and the single unknown prime are essential. For numerical upper estimates use an upper square root in $R-\sqrt R$ and a lower square root in the denominator of the second term.
+\end{proof}
+The verifier sometimes uses at most one small root, when their sum $r-1$ prevents both from being below $B$. It enumerates the small-root window by taking the $K$-free part of each eligible $F(p)$, and checks the full finite range below $R$ separately. This is not a bounded search for $N$.
+\subsection{Five-element family}
+Write $K_4=\{7,13,19,31\}$ and $T=K_4\cup\{r\}$. Let $d$ be the exceptional class-two prime if it exists. For $d=11$ or $d\ge41$ the correction is at most $41/40$ (11 has correction $1331/1330$ when counted in the ordinary product). This bound includes absence of $d$. Lemma~\ref{lem:roots} closes all $r$ except $67,79,307$; the cutoff bound is below 1.950. For $d=23,29$, neither can supply 5 (orders 4,2, respectively); the source filter and two-root bounds below 1.989 and 1.971 close these cases.
+
+For the three special values of $r$, only 31 in $T$ can supply 5. If it does, 17351 divides $N$; it cannot be ordinary because its $F$ is not $T$-smooth. This excludes $D=\varnothing$. Otherwise $d=17351$. If $d$ supplies 5, the prime $1648012040336791\mid\Phi_5(17351)$ is $1\pmod3$ outside $T$. If it does not, 31 supplies both powers of 5. LTE gives $25\mid a_{31}+1$, and $4951\mid\Phi_{25}(31)$ is another incompatible prime. Hence $d$ alone must supply 5 and $d\equiv11\pmod{15}$. Test the mandatory $\Phi_5(d)/5$ for $d\le50000$; no compatible case remains. Above 50000 use the correction $50000/49999$. For $r=307$, the upper bounds without 11 or without 17 are below 2; with both present the lower bound for $13^4\mid N$ exceeds 2, forcing $q=13,\alpha=1$. The lower bound with 191 also exceeds 2. For $r=79$ first exclude absence of 11,23,191 by upper bounds; if 653 is absent use the bound omitting 653, otherwise the lower bound forces $q=13,\alpha=1$. Thus the correction ratio $168/169=(14/13)/(13/12)$ and the exclusions are applied only in justified subbranches (explicit products and checks in PUB03A). The case 67 needs no such refinement.
+
+For $d=17$, if 11 is not ordinary the fixed bound is below 1.830 and the two-root estimate closes the case. If both 11 and 191 are ordinary, then
+\[\ab(5^2 7^4 13^4 19^4 31^4 17^4 11^2 191^2)>2.\]
+Hence $q=13,\alpha=1$. Apply the ratio $168/169$ with $L=10^{13}$, giving a fixed bound below 1.998290. The window $B=4000$ and range $R=500000$ close all cases (60 and 20729 candidates in the verifier, respectively). If 11 is ordinary but 191 is absent, use $L=10^{14},B=12000,R=5000000$, with infinite tail bound below 1.999904. The finite checks with source conditions for 5 and 17 leave $65449,68749,131749$. In the first and third cases $r$ must be the Euler prime, and its required $\Phi_{34}(r)$ has forbidden factors 11918335997 and 1658963 respectively. The refined product bound closes 68749. This proves the five-element family is impossible (Parts 2a--d and PUB03A/B).
+
+\subsection{Six-element families}
+Now $T=K_4\cup\{b,r\}$, $D=\varnothing$. For $b=307$, the upper bounds without 11 or 17 are below 2. With both present the lower bound for $13^4\mid N$ exceeds 2; hence $q=13,\alpha=1$. The lower bound still exceeds 2 if 191 is present, so omit it. The two-root tail is below 1.999609 and the finite checks close the case. For $b=67$ the fixed bound is below 1.990318, and $B=1000,R=100000$ suffices, including refined finite bounds for 1249 and 349 at $L=10^{11}$ and $10^{12}$ respectively.
+
+For $b=79$ the upper bound is below 2 when either 11 or 23 is absent. With both present and 191 absent the two-root check leaves only 349. The primes 7,19,79 cannot supply 23 (order 22 and non-special); $\Phi_{11}(13),\Phi_{11}(31),\Phi_{11}(349)$ contain the incompatible factors 419,397,67 respectively. In particular $150332843\mid\Phi_{11}(31)$ is $2\pmod3$, not $1\pmod3$; the witness 397 does not depend on that erroneous residue in the historical report.
+
+If 11,23,191,653 are all ordinary, then
+\[\ab(5^2 7^4 13^4 19^4 31^4 79^4 11^2 23^2 191^2 653^2)>2.\]
+This forces $q=13,\alpha=1$. With ratio $168/169$ and without excluding 653 the fixed bound at $L=10^{12}$ is below 1.992445; $B=1000,R=150000$ gives the infinite bound below 1.997584, and the finite checks close the branch. This also closes $q=13,\alpha=1$ when 653 is absent.
+
+\paragraph{Final range: $13^4\mid N$, 11, 23, 191 ordinary, 653 absent.}
+Let $K_5=K_4\cup\{79\}$. The lower product
+\[L_0=\ab(5^2 7^4 13^4 19^4 31^4 79^4 11^2 23^2 191^2)\]
+is approximately 1.9997367931. An additional prime $z$ has abundancy at least $1+1/z$; the exact bound excludes all $z\le7597$ (the floor of $1/(2/L_0-1)$). This applies to $r$ and every new ordinary prime.
+
+We must show that $r$ supplies all of 5,23,191. For 5, the only source in $K_5$ is 31, and $\Phi_5(31)$ forces the ordinary 17351, whose $F$ has two distinct class-one factors outside $K_5$. For 23, the even orders at 7,19,79 are impossible. The order-11 block at 13 forces 859 and 419; 859 must be $r$, but $F(419)$ requires 13537 outside $K_5\cup\{859\}$. The block at 31 contains 617 with $F(617)=97\cdot3931$, again two targets outside $K_5$. For 191, the orders at 7,19,31 are even (10,190,38). At 13 and 79 the order is 95; the mandatory $\Phi_5(13)=30941$ and $\Phi_5(79)=39449441$ would be ordinary class-two primes. Their $F$ values require respectively the primes $157,433,14083$ and $271,349,6163,140521$, outside $K_5$. Thus no prime of $K_5$ can supply any of the three requested primes. This justifies the simultaneous source filter on $r$.
+
+With $L=10^{16}$ the fixed bound is below 1.999896; $B=60000,R=15000000$ give the infinite tail bound below 1.999987. The sharper no-small-root estimate applies for $r\ge3000000$. The corrected finite scan starts immediately above 7597, not at 13600. It has 136189 initial and 517 residual candidates; three newly included residuals $8191,11071,12721$ are closed by exact cyclotomic incompatibility. A separate check of 87 candidates in $(7597,13600]$ confirms the repaired coverage. The other 514 are tested by mandatory $\Phi_5$ or $\Phi_{10}$ factors; the last five close as follows:
+\begin{center}\begin{tabular}{rl}\toprule
+$r$&rejection\\\midrule
+122449&$228091411\mid\Phi_5(r)$\\
+365749&$3578997522895717268501\mid\Phi_{10}(r)$\\
+219649, 451249, 1876249&deep tail with no admissible root below $r$\\\bottomrule\end{tabular}\end{center}
+For the final row the deep-tail check also excludes all new ordinary values with $K_5$-smooth cofactor at most $5\cdot10^8$, then bounds the remainder. The computation comprises the corrected prefix and range certificates, the closure verifier under the certified primality contract, and the additional checks in PUB03A/B/D. It reports no remaining case. This completes the computer-assisted argument for Theorem~\ref{thm:nothree}, subject to the stated computational support and final human assessment of the integrated proof.

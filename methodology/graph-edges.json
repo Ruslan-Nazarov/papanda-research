@@ -1,0 +1,50 @@
+[
+  {
+    "graph": "contradiction",
+    "from": "unrestricted mixed primitive exclusion",
+    "to": "PR-ODE-CE-001",
+    "relation": "refuted by",
+    "evidence": "Cycle I register CE-001",
+    "mode": "DOCUMENTED_VERBAL"
+  },
+  {
+    "graph": "quality",
+    "from": "linear ODE first integral",
+    "to": "PR-ODE-CE-002",
+    "relation": "generic level may have positive genus",
+    "evidence": "Cycle I register CE-002",
+    "mode": "DOCUMENTED_VERBAL"
+  },
+  {
+    "graph": "contradiction",
+    "from": "finite-contact selection",
+    "to": "PR-PUB-001-THM-LC1",
+    "relation": "spurious contact motivates certification",
+    "evidence": "PUB-001 sections 3–4",
+    "mode": "DOCUMENTED_VERBAL"
+  },
+  {
+    "graph": "quality",
+    "from": "PR-PUB-002-GEOM",
+    "to": "PR-PUB-002-ARITH",
+    "relation": "geometric degree plus norm condition gives arithmetic degree",
+    "evidence": "PUB-002 Theorems 1 and 3",
+    "mode": "DOCUMENTED_VERBAL"
+  },
+  {
+    "graph": "history",
+    "from": "Pell–Abel / Jacobian torsion and norm-conic literature",
+    "to": "PR-PUB-002-DECISION",
+    "relation": "classical ingredients; synthesis novelty unestablished",
+    "evidence": "PUB-002 bibliography",
+    "mode": "DOCUMENTED_VERBAL"
+  },
+  {
+    "graph": "hooks",
+    "from": "Pell–Abel divisor order",
+    "to": "PR-PUB-002-DECISION",
+    "relation": "targeted RR certificate check, not general hook search",
+    "evidence": "reproduction/PUB-002/check_orders_rr.py and replay.log",
+    "mode": "EXECUTED_LOCAL"
+  }
+]

@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=28mm]{geometry}
+\usepackage{microtype,booktabs,array,tabularx}
+\usepackage[hidelinks,pdfauthor={Ruslan Nazarov},pdftitle={Effective Reconstruction of Regular Differential Subfields of Bounded Index}]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pone}{\mathbb P^1}
+\newcommand{\Kb}{\overline K}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\NO}{\text{\normalfont\scshape NoBound}}
+\newcommand{\YES}{\text{\normalfont\scshape Yes}}
+\newcommand{\UNK}{\text{\normalfont\scshape Unknown}}
+\title{Effective Reconstruction of Regular Differential Subfields of Bounded Index}
+\author{Ruslan Nazarov}
+\date{Preprint --- version 1.0 --- 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K=\Q(x)$ with $\delta x=1$, and let $F/K$ be a geometrically integral function field of one variable equipped with a derivation extending $\delta$. Given a positive integer $N$, we describe a terminating exact procedure which either reconstructs the largest nontrivial regular differential subfield $E$ with $[F:E]\le N$, or proves that no regular differential subfield of index at most $N$ exists. A regular subfield is one on whose smooth projective curve the derivation preserves all local rings. The structural theory of such subfields is classical; the problem addressed here is effective bounded-index reconstruction. At a polar place we compute a formal cyclic symmetry. For $n=[F:K(y)]$ and projection ramification index $k$, a jet of order $2k[n(N-1)]^2+1$ suffices for selection of a necessary algebraic projection relation. A separate local certificate, using differential maximal ideals, valuation estimates and separation of normalized branches, distinguishes true correspondences from spurious finite contact. Composition and union of certified correspondences recover the subfield through its generic fibres. For $F=K(y)$ the construction yields the minimal rational reduction to a Riccati equation, with descent from $\Kb$ to $K$. The theorem concerns exact effective algebraic operations without resource caps; the accompanying bounded implementation may return an inconclusive answer. Examples include rational, elliptic and nonsplit genus-zero factors.
+\end{abstract}
+\noindent\textbf{Keywords:} algebraic differential equations; regular derivations; rational Riccati reduction; Puiseux series; differential subfields; algebraic correspondences.
+
+\section{Introduction and statement of the problem}
+The theory of first-order algebraic differential equations without moving parametric singularities has a long history. The differential-algebraic formulation of regularity and the closest regular factor are associated with Matsuda and Nishioka \cite{matsuda,nishioka}. In particular, the description by local cyclic automorphisms and the maximality of their invariant subfield are not claims of novelty of this work. Kimura's conditions for reduction of first-order equations to Riccati form \cite{kimura} concern the related genus-zero problem. The present question is algorithmic: can the regular factor be recovered, with certified negative answers, if only the bound on its index is specified?
+
+The bound is on the index of a subfield, not on the total degree of a planar rational first integral or on the complexity of a general solution. Algorithms for first integrals of planar fields \cite{bostan,cheze} and rational transformations to polynomial equations \cite{huang,huang2} provide relevant comparisons, but use other input or output conditions. We do not infer complexity bounds or a priority claim from these differences. Rational parametrization and rational general solutions \cite{chenma}, and decomposition of a given rational function by subfields \cite{allem}, address related tasks. The treatment below concerns reconstruction of a subfield which is not supplied in the input, and allows the target curve to have positive genus.
+
+\begin{definition}[Regular factors and index]
+Let $F$ be a geometrically integral function field of transcendence degree one over $K=\Q(x)$. Write $F=K(y,z)$, where $y$ is transcendental and $z$ satisfies a monic irreducible polynomial $\phi(y,z)\in K[y,z]$ of degree $n$ in $z$. Fix $g\in F$, $\delta y=g$, and
+\[
+ \delta z=-\frac{\phi_x+\phi_y g}{\phi_z},\qquad \delta|_K=d/dx.
+\]
+A regular factor is a differential subfield $K\subsetneq J\subseteq F$ whose derivation is regular at every place of its smooth projective model: $\delta(\mathcal O_Q)\subseteq\mathcal O_Q$. Its index is $[F:J]$.
+\end{definition}
+Any one-variable function field in characteristic zero admits such a monic integral presentation, after multiplying a primitive algebraic generator by a common denominator. Geometric integrality is a hypothesis throughout. The field $K$ itself is not counted as a regular factor. All nontrivial subfields have finite index. We use geometric points when reasoning about places; computations use finite separable residue and coefficient extensions. We distinguish an index bound from a bound on the degree of the chosen plane model.
+
+\begin{theorem}[Bounded-index reconstruction]\label{thm:main}
+For each positive integer $N$, under the preceding hypotheses, there is a finite procedure, using exact differentiation, factorization in finite separable extensions of $K$ and $K(y)$, rational Puiseux expansions and exact polynomial elimination, with the following outcomes:
+\begin{enumerate}[label=(\roman*)]
+\item $\YES(d)$: generators of a regular factor $E$ such that $[F:E]=d\le N$ and every regular factor $J$ is contained in $E$;
+\item $\NO(N)$: there is no regular factor $J$ with $[F:J]\le N$.
+\end{enumerate}
+The procedure has no artificial resource cutoff. The projection-selection stage may use the finite contact bound $2k[n(N-1)]^2+1$ at a place of projection index $k$; later certificate stages need only finite, data-dependent precision. No bound on total running time or on an index in the unrestricted existence problem is asserted.
+\end{theorem}
+\begin{remark}
+A finite resource-limited program implementing these steps is allowed a third outcome, $\UNK$. This outcome has no mathematical negative meaning. Iteration over $N$ semidecides existence, but does not yield a decision of unrestricted absence. A regular factor on an arbitrary curve need not have a rational generator, and a rational reduction to Riccati form need not be available even when a regular factor exists. Our genus-zero corollary applies specifically to $F=K(y)$.
+\end{remark}
+
+\section{Local data and cyclic symmetries}\label{sec:local}
+\subsection{Normalized places and effective detection of poles}
+Work at a place $P$ of the smooth projective model of $F$ over $K$. Let $\kappa$ be its residue field. In characteristic zero it is a finite separable extension of $K$ and has a canonical coefficient-field embedding into the completion (by Hensel lifting algebraic elements). The completion is $\kappa((t))$ for a primitive uniformizer $t$. The derivation extends uniquely to finite algebraic coefficient fields and continuously to the completion, in the form
+\[
+ \delta h=\sum_i (\delta a_i)t^i+(\delta t)\sum_i i a_i t^{i-1},\qquad h=\sum_i a_i t^i.
+\]
+Indeed $\delta a=-\mu^\delta(a)/\mu'(a)$ for a minimal polynomial $\mu$ of $a$ over $K$; this preserves the coefficient field. For a uniformizer $t_0$ belonging to $F$, the series formula with $\delta t_0\in F$ defines a derivation on $\kappa((t_0))$ which restricts to the given derivation on $F$ by uniqueness of extension from $K(t_0)$ to its finite separable extension $F$. It is continuous since the order drops by at most a fixed integer. Any other primitive uniformizer $t$ is related to $t_0$ by an invertible series over $\kappa$, so the chain rule and continuity give the displayed formula in the new coordinate as well.
+
+Call $P$ polar if $\ord_t\delta t=-s<0$; put $e_P=s+1$. A change of uniformizer $u=a_1t+a_2t^2+\cdots$, $a_1\ne0$, changes the leading coefficient but not the negative order, since $\delta u=\sum_i\delta(a_i)t^i+u_t\delta t$. At a nonpolar place the same formula preserves nonnegativity. Thus regularity is intrinsic. It can be tested after passing to geometric places.
+
+For completeness, a finite set of possible poles can be found on the given integral model. Write $g=A/B$ in $F$, with polynomial representatives. Finite centres are among the roots of $\disc_z\phi$ and $\Res_z(\phi,B)$ (nonzero for a valid denominator), together with the centre at infinity. Outside these centres $y-a$ is a uniformizer and $g-\delta a$ is regular. At infinity take $X=1/y$, and $Z=X^q z$ with an integer $q\ge0$ chosen so that the monic equation for $Z$ is integral in $X$. At a finite centre $a$ take $X=y-a$, $Z=z$. In either chart denote the monic local polynomial by $G(X,Z)$, and set $D_G=\ord_X\disc_Z G$. The chart is separable.
+
+The rational Newton--Puiseux algorithm (Duval \cite{duval}) gives the places over a centre, with primitive parameters, finite residue fields and expansions
+\[
+ X=\gamma t^k,\qquad Z=Z_P(t)\in\kappa[[t]],\qquad \gamma\in\kappa^*.
+\]
+Here $k$ is the ramification index of the projection $y$. We use the classical effective form of this result, including the completeness of the leaves; equivalently the sum of ramification indices times residue degrees over the centre field is $n$. At a finite centre $\delta X=g-\delta a$, and at infinity $\delta X=-X^2g$. Thus
+\begin{equation}\label{eq:dt}
+ \delta t=\frac{\delta X-(\delta\gamma/\gamma)X}{k\gamma t^{k-1}}.
+\end{equation}
+The numerator is a Laurent series with a computable lower order bound. Nonzero denominators have finite order, found by successively computing exact coefficients. To decide whether $\delta t$ is regular it suffices to determine whether the numerator has any nonzero coefficient of exponent less than $k-1$. This avoids waiting to determine the order of an identically zero numerator. If a pole occurs, $e_P$ is determined exactly. Thus the list of polar places, including their finite residue data, is computable in finitely many operations. The finite set of candidate centres may include nonpolar places, which are discarded by this test.
+
+\subsection{Formal first integrals and symmetries}
+\begin{lemma}[Local symmetries]\label{lem:local}
+At a polar place, let $e=e_P\ge2$. There exists a uniquely normalized formal first integral $H(t)=x+h_e t^e+\cdots\in\kappa[[t]]$, $h_e\ne0$, and a unique series $V=t+O(t^2)$ with $H=x+h_e V^e$. For any $e$th root of unity $\zeta$, the substitution
+\[
+ S_\zeta(t)=V^{-1}(\zeta V(t))
+\]
+(over the requisite finite coefficient extension) is a continuous differential automorphism of the local field. If $\zeta$ is primitive it has order $e$. Every such substitution fixes every regular factor of $F$.
+\end{lemma}
+\begin{proof}
+Write $b=1/(\delta t)=\sum_{j\ge e-1}b_jt^j$, $b_{e-1}\ne0$. The equation $H_t=-b H_x$, with $h_0=x$, gives the triangular recursion
+\begin{equation}\label{eq:H}
+ i h_i=-\sum_{j+\ell=i-1}b_j\delta h_\ell\qquad(i\ge1).
+\end{equation}
+Only earlier coefficients occur, so $h_1=\cdots=h_{e-1}=0$, $h_e=-b_{e-1}/e$. Extract the unit root of $(H-x)/(h_e t^e)$ with constant coefficient $1$ to obtain $V$. Inversion of a series with linear coefficient $1$ is effective. The identity $H(S_\zeta(t))=H(t)$ gives, on differentiating,
+\[
+ H_t(S_\zeta)\bigl(\delta S_\zeta-(\delta t)(S_\zeta)\bigr)=0,
+\]
+where $H_t(S_\zeta)\ne0$. Hence substitution commutes with $\delta$. Its group law follows by conjugacy to multiplication by $\zeta$.
+
+Let $J$ be regular, and let $Q$ be the restriction of a geometric place $P$ to $J$. After extension of coefficients choose a local uniformizer $w$ of $Q$, so $w(t)=c t^r+O(t^{r+1})$ with $r=e(P/Q)$ and $c\ne0$. The target derivation has $\delta w=A(w)$ for a power series $A$ with coefficients fixed by $S_\zeta$; here $A$ is regular because $J$ is regular. If $D=S_\zeta(w)-w\ne0$, its order $j$ is positive, and
+\[
+ \delta D=A(S_\zeta(w))-A(w),\qquad \ord_t\delta D\ge j.
+\]
+On the other hand the leading term of $\delta D$ has order $j-e$, with nonzero coefficient in characteristic zero; the coefficient derivative has order at least $j$. This contradiction forces $D=0$. Since the coefficient field and $w$ generate the completed target and substitution is continuous, it fixes $J$. The argument fixes the geometric residue embedding, not only the closed $K$-place.
+\end{proof}
+\begin{corollary}[Index obstruction]\label{cor:index}
+At a polar place with index $e_P$, any regular factor satisfies $e_P\mid e(P/Q)$, in particular $[F:J]\ge e_P$. In fact $e(P/Q)=e_P$ at each geometric polar place.
+\end{corollary}
+\begin{proof}
+Invariance of the leading term of $w=c t^r+\cdots$ gives $\zeta^r=1$. Moreover $\ord_P\delta w=r-e_P$ and this order is $r\ord_Q\delta w$, a nonnegative multiple of $r$. Thus $r-e_P$ is a nonnegative multiple of $r$ and strictly less than $r$, so $r=e_P$. Degree bounds follow from the fundamental inequality of places, or from the degree of the induced morphism of smooth projective curves.
+\end{proof}
+The local group description is part of the classical local theory \cite{rosenlicht,nishioka}. Its computational use below requires only a primitive root in each component of the finite algebra $\kappa\otimes_K K(\zeta_e)$; these components account for every embedding of $\kappa$ and every primitive root after passing to $\Kb$. The coefficient derivation commutes with all such embeddings. It is not enough to keep a single arbitrarily chosen embedding of each residue field.
+
+\section{Finite selection of a projection relation}\label{sec:projection}
+The principal obstruction is that the formal series $S_\zeta$ need not be algebraic. A long matching jet does not establish algebraicity. The following bound is a necessary condition under the hypothesis of a regular factor of bounded index.
+
+\begin{lemma}[Bidegree of a true projection]\label{lem:degree}
+Suppose a regular factor $J$ of index at most $N$ exists, $N\ge2$. Put $D=n(N-1)$. For any polar place and cyclotomic component, the pair $(y(t),y(S_\zeta(t)))$ has a primitive irreducible relation $Q_0(y,Y)\in K[y,Y]$ with bidegree at most $(D,D)$, including the possibility $Q_0=Y-y$. The same statement holds in the local projection coordinates $X=y-a$ or $X=1/y$ over a field containing the centre.
+\end{lemma}
+\begin{proof}
+Let $P_J(Y)$ be the monic minimal polynomial of $y$ over $J$. Its degree is at most $[F:J]$. The substitution fixes $J$ by Lemma~\ref{lem:local}; hence $P_J(Y)$ vanishes at $Y=y(S_\zeta(t))$ with coefficients embedded by the source evaluation. If $Y\ne y$, this pair annihilates $P_J(Y)/(Y-y)\in F[Y]$. Its norm from $F$ to $K(y)$ is a nonzero polynomial in $Y$ of degree at most $n(N-1)$, annihilated by the pair (one factor is the source embedding). Clearing coefficients in $K(y)$ gives a relation, and the primitive minimal relation has $Y$-degree at most $D$.
+
+Apply the same construction to $S_\zeta^{-1}$. Substitution by $S_\zeta^{-1}$ is invertible and fixes $K$; it interchanges the ideal of relations of the original pair with the transposed ideal of the inverse pair. Hence the degree in the other variable is at most $D$. If the two coordinates coincide, the primitive relation is $Y-y$. The passage to a projection chart is a fractional linear change in both coordinates. Clearing the denominators and taking the primitive relation preserves the bidegree bound. One may work directly over $K$ in global coordinates, or over the finite field of the centre in local coordinates, taking the corresponding factors over that field. The same bounds hold by applying the argument to the base-extended fields, or by transforming the global relation and choosing the factor which vanishes on the pair. Geometric integrality ensures that the base extension remains a field.
+\end{proof}
+\begin{lemma}[Contact cutoff]\label{lem:contact}
+In a projection chart write $X(t)=\gamma t^k$ and $X'=X(S_\zeta(t))$. Set
+\begin{equation}\label{eq:M}
+ M=2kD^2+1,\qquad D=n(N-1).
+\end{equation}
+Form the linear space of polynomials $B(X,U)$ of bidegree at most $(D,D)$ satisfying the finite equations
+\[ B(X(t),X')\equiv0\pmod {t^M}. \] Under the existence hypothesis of Lemma~\ref{lem:degree}, this space is nonzero. Every nonzero element is divisible by the true primitive irreducible relation in the chosen coefficient field. That relation is the unique irreducible factor (up to a scalar) with contact at least $M$.
+\end{lemma}
+\begin{proof}
+A true relation belongs to the space. If a nonzero $B$ is not divisible by $Q_0$, the resultant $R(X)=\Res_U(Q_0,B)$ is nonzero by coprimality over the rational function field. Its degree is at most
+\[
+ \deg_U Q_0\deg_X B+\deg_U B\deg_X Q_0\le2D^2.
+\]
+A polynomial B\'ezout identity expresses $R$ as a polynomial combination of $Q_0$ and $B$. Substitution of $(X(t),X')$ yields $\ord_t R(X(t))\ge M$; the coefficients of the identity have nonnegative order in this chart. Yet a nonzero polynomial of degree at most $2D^2$ has $\ord_t R(\gamma t^k)\le 2kD^2$. This is a contradiction. For uniqueness, apply the same resultant argument to any two distinct primitive irreducible factors of contact at least $M$. A factor in only one variable cannot have such contact, since both coordinates have order $k$ and its degree is at most $D$.\end{proof}
+
+Thus an empty kernel or failure to find an individual irreducible factor of contact $M$ certifies $\NO(N)$. The order of a product is the sum of the orders of its factors; a high-contact product alone is insufficient. Even an individual factor selected by this test can be spurious when there is no regular factor of the desired index. The selection is not an assertion of exact vanishing. The diagonal projection is included in the linear search without a separate test of equality of infinite series.
+
+In the proof below we select factors in the local projection chart over a finite coefficient field and transform them back to global coordinates. All resulting true relations and their finite conjugates are descended to $K$. This is the finite-coefficient-field formulation of the algorithm; the accompanying implementation works with global projection polynomials and uses the $K$-kernel version of the joint factorization.
+
+\section{Finite recognition of a local correspondence}\label{sec:cert}
+\subsection{Candidate maximal ideals}
+Let $L/K$ be a finite field containing the centre, residue coefficients and the selected root of unity, and write $F_L=L(y,z)$. This is a field by geometric integrality. Transform the selected local factor to a global primitive polynomial $Q(y,Y)$, clearing denominators at infinity. A factor of high contact has both degrees positive. In the field $F_L$, factor $Q(y,Y)$ and for every monic irreducible factor $m(Y)$ factor $\phi(Y,Z_2)$ over $F_L[Y]/(m)$. The target $Y$ is transcendental over $L$: if it were algebraic, irreducibility of $Q$ and its positive degree in $y$ would be contradicted. Thus $\phi(Y,Z_2)$ is separable and its denominators are nonzero. This yields a finite list of ideals
+\begin{equation}\label{eq:I}
+ I=(m(Y),\nu(Y,Z_2))\subset F_L[Y,Z_2],
+\end{equation}
+where $\nu$ represents a monic irreducible factor over $F_L[Y]/(m)$. Each is maximal, lies on the target curve, and has dominant target projection; the diagonal $(Y-y,Z_2-z)$ is excluded. Merely excluding $Y-y$ would incorrectly discard valid correspondences which fix the first coordinate but move the second.
+
+Consider the source embedding $\iota:F_L\longrightarrow L((t))$ and target evaluation $\psi(f)=\iota(f)(S_\zeta(t))$. If $J$ exists, the selected projection relation is exact; evaluation of $Y,Z_2$ at $\psi(y),\psi(z)$ then has a maximal kernel in the list, since its image is finite algebraic over $\iota(F_L)$ and a domain. Distinct ideals in the list are comaximal, so at most one can lie in the kernel, whether or not $Q$ is exact. One must consider both equations simultaneously: evaluating a second-stage polynomial after a false first-stage choice need not define a homomorphism on $F_L[Y]/(m)$. The joint construction avoids this issue.
+
+The same construction can use the $K$-minimal global projection relation and factorization over $F$ itself. In that variant the kernel is taken over $F$, and its extension to geometric points is handled by finite conjugation. We use $F_L$ here to keep the formal local coefficient fields explicit; restriction of a true maximal ideal to $F[Y,Z_2]$ yields its exact kernel there. The restriction is maximal, since the quotient is a finite-dimensional domain over $F$. This also specifies an effective descent operation (elimination or restriction of scalars).
+
+\subsection{The local certificate}
+The next theorem is the key finite recognition step. It is stated with monic $m$ and monic $\nu$ in $Z_2$, represented over $F_L[Y]$ with the remaining coefficients reduced modulo $m$. The source derivation is extended uniquely to $L$. In the target variables use the same derivation law as on $y,z$. In particular the denominator of the target rational derivative is invertible in the finite field defined by $I$.
+
+\begin{theorem}[Local certificate]\label{thm:LC1}
+Let $I$ be a proper maximal ideal of the form \eqref{eq:I} on the target curve with dominant projection. Put $t'=S_\zeta(t)$, $\alpha=y_P(t')$, $\beta=z_P(t')$, and use the chart data of Section~\ref{sec:local}. Normalize the valuation by $\ord t=1$ and extend it to algebraic elements. The following finite conditions imply $I=\ker(\operatorname{ev}_{t'})$, the true joint local kernel.
+\begin{enumerate}[label=\textup{C\arabic*.}]
+\item The ideal $I$ is differential, i.e. the two coordinate evaluations define a differential field extension with the induced target derivation.
+\item Compute a certified lower bound $p_m\le\ord m(\alpha)$. With $r_m=\deg m$, let $s_1=p_m/r_m$ and require $s_1>\ord\alpha$.
+\item For a representation $\nu=b^{-1}\sum_{i,j}c_{ij}Y^iZ_2^j$, with $b,c_{ij}\in F_L$ and leading coefficient in $Z_2$ equal to $1$, compute $p_\nu\le\ord\nu(\alpha,\beta)$. Put $r_\nu=\deg_{Z_2}\nu$ and
+\begin{align*}
+ B_*&=\min\left(p_\nu,\ \min_{\substack{i\ge1,j\ge0\\c_{ij}\ne0}}
+ [\ord c_{ij}+j\ord\beta+s_1+(i-1)\ord\alpha-\ord b]\right),\\
+ s_2&=B_*/r_\nu.
+\end{align*}
+Use $+\infty$ for the minimum over an empty set. Finite lower bounds for $\ord\beta$ may be used; terms with $j=0$ contribute zero regardless of $\beta$, and terms with $j>0$ vanish when $\beta=0$.
+\item At a finite centre put $s_X=s_1$, $s_Z=s_2$. At infinity with $X=1/y$, $Z=X^q z$, put
+\[
+ s_X=s_1+2k,\qquad
+ s_Z=\begin{cases}
+ s_2,&q=0,\\
+ \min(kq+s_2,\ s_X+(q-1)k+\ord\beta),&q>0.
+ \end{cases}
+\]
+Set $s_W=s_X-k+1$. Require
+\begin{equation}\label{eq:C4}
+ s_X>k,\qquad \min(s_Z,s_W)>kD_G/2.
+\end{equation}
+\end{enumerate}
+For an exact true candidate all the conditions are eventually certified at finite precision. A false candidate is eventually excluded by a nonzero coefficient in one of its two generators, or by failure of differential stability.
+\end{theorem}
+\begin{proof}
+We give the valuation argument, including the completion step, because simply using a matching finite jet would be insufficient.
+
+\emph{Selection of a root of $m$.} In the algebraic closure of the complete field, $m(\alpha)=\prod(\alpha-Y_i)$. At least one root $Y^*$ satisfies $\ord(Y^*-\alpha)\ge s_1$. Condition C2 implies $\ord Y^*=\ord\alpha$. The root remains transcendental over $L$.
+
+\emph{Selection of a root of $\nu$.} For $i\ge1$ the difference $Y^{*i}-\alpha^i$ factors as $(Y^*-\alpha)$ times a sum of terms of order $(i-1)\ord\alpha$. The order of the sum is at least that value. The coefficient bound in C3 consequently gives $\ord\nu(Y^*,\beta)\ge B_*$. Factoring the monic polynomial $\nu(Y^*,Z_2)$ gives a root $Z_2^*$ with $\ord(Z_2^*-\beta)\ge s_2$. Irreducibility of the two factors gives an embedding $\lambda:F_L[Y,Z_2]/I\to\Omega$ extending the source embedding, where $\Omega$ is an algebraic closure of $L((t))$. The target point lies on $\phi=0$. Maximality is essential at this step; a union of two correspondences is not a field.
+
+\emph{Return to the chart.} At a finite centre $X^*=Y^*-a$, $Z^*=Z_2^*$, and the differences to the true chart coordinates have orders at least $s_X,s_Z$. At infinity, using $\ord\alpha=-k$, we have
+\[
+ \ord\left(\frac1{Y^*}-\frac1\alpha\right)\ge s_1+2k.
+\]
+For $q>0$, expand $X^{*q}Z_2^*-(1/\alpha)^q\beta$ as $X^{*q}(Z_2^*-\beta)+(X^{*q}-(1/\alpha)^q)\beta$. This gives the stated $s_Z$. For $q=0$ only the first difference occurs.
+
+\emph{Recover the parameter.} Since $X(t')=\gamma t'^k$, choose a $k$th root $w$ of $X^*/\gamma$. The inequality $s_X>k$ implies $\ord w=1$. The product factorization of $w^k-t'^k$ shows that all factors $w-\omega t'$ ($\omega^k=1$) have order at least $1$, and at most one has order greater than $1$ (differences of two distinct roots have order $1$). Rotating $w$ by an appropriate root of unity, we obtain
+\[
+ \ord(w-t')\ge s_X-k+1=s_W>1,
+ \qquad w/t\equiv\zeta\pmod{\mathfrak m}.
+\]
+All computations take place in a finite algebraic extension at this step.
+
+\emph{Separate geometric branches.} The roots of the monic integral chart polynomial $G(X^*,Z)$ are obtained by specializing the Puiseux branches at $X^*$ (all have nonnegative valuation). Their pairwise differences have order at most $kD_G/2$: the discriminant is the product of the squares of these differences, and $\ord X^*=k$. Both $Z^*$ and $Z_P(w)$ are roots. Since $Z_P$ has integral powers of $t$, the latter differs from $Z_P(t')$ by an element of order at least $s_W$. Therefore
+\[
+ \ord(Z^*-Z_P(w))\ge\min(s_Z,s_W)>kD_G/2.
+\]
+The two roots coincide. This selects the same geometric branch, with the same residue coefficients, not merely the same closed point. Consequently $Y^*=y_P(w),\ Z_2^*=z_P(w)$.
+
+\emph{Pass to complete fields.} Put $\widehat M=L((t))(Y^*,Z_2^*,w)$. This is a finite extension of a complete discretely valued field, hence complete. It carries the unique extension of $\delta$. The derivation on $L((t))$ is continuous: order can decrease by at most $e_P$ (the parameter derivative decreases order by one in addition to the order of $\delta t$). On a finite extension the derivation is continuous as well: choose a vector-space basis over $L((t))$, use continuity of coordinate maps in equivalent finite-dimensional norms, and differentiate the finite linear combination of basis elements. No preliminary assumption about termwise differentiation in the extension is needed.
+
+The substitution $\widehat S:L((t))\to\widehat M$, $f(t)\mapsto f(w)$ is continuous and fixes $L$, since $\ord w=1$. The choice of the same geometric branch implies that its restriction to $\iota(F_L)$ is the target embedding given by $\lambda$. By C1 and uniqueness of extension of derivations to algebraic fields, the latter is differential. The subfield $\iota(F_L)$ is dense in $L((t))$: a primitive uniformizer of $P$ in $F$ has expansion $c t+O(t^2)$ with $c\ne0$, and its compositional inverse expresses $t$ as the limit of elements of $\iota(F_L)$; this field contains $L$. It follows by continuity that $\delta\widehat S=\widehat S\delta$ on the full completion.
+
+\emph{Uniqueness of the germ.} Let $D=H(w)-H(t)$, where $H$ is as in Lemma~\ref{lem:local}. Then $\delta D=0$ and $\ord D>0$ if $D\ne0$. Write $\widehat M=L'((v))$ with a primitive uniformizer $v$ and finite separable residue field $L'/L$. The coefficient field is again preserved by $\delta$; by the continuity just proved, differentiation of expansions is termwise. If $\ord_v t=r$, then $t=c'v^r+\cdots$, $c'\ne0$, and $\ord_v\delta t=r(1-e_P)$. If $\ord_v\delta v\ge1$, this would be at least $r$, impossible. Otherwise the leading term gives
+\[
+ \ord_v\delta v=1-re_P.
+\]
+If $D=d_jv^j+\cdots$ with $j>0$, $\delta D$ has leading nonzero term of order $j-re_P$. This contradicts $\delta D=0$. Thus $H(w)=H(t)$ and $V(w)^e=V(t)^e$. The quotient $V(w)/V(t)$ is an $e$th root of unity; its residue is $\zeta$, so it equals $\zeta$ (roots of unity have distinct residues in characteristic zero). Consequently $w=S_\zeta(t)$, $Y^*=\alpha$, $Z_2^*=\beta$. Both generators vanish exactly; maximality gives equality of $I$ with the proper kernel.
+
+\emph{Finite distinction.} For a true ideal, C1 holds and both generator evaluations vanish identically. As input precision grows, their certified lower orders grow without bound: polynomial operations and division by fixed nonzero Laurent series lose at most fixed orders for these fixed expressions. Thus $s_1,s_2,s_X,s_Z,s_W$ eventually exceed every fixed threshold in C2--C4. A finite lower bound for $\ord\beta$ suffices even if $\beta$ vanishes identically. For a false ideal, if both generators vanished, maximality would imply equality with the kernel; at least one therefore has a nonzero coefficient of finite order. It is found by increasing precision, starting at a computable lower order bound and including the coefficient at that bound. Failure of C1 also excludes a true kernel, since a true evaluation commutes with $\delta$. Exact polynomial membership checks decide C1 on generators after clearing invertible denominators. This establishes a terminating true/false procedure for each valid candidate.
+\end{proof}
+
+\section{Global closure and reconstruction}\label{sec:closure}
+We describe generic relations over $K$, not correspondences at exceptional fibres. A certified local kernel, restricted to $F[Y,Z_2]$ if necessary, determines a finite separable dominant relation on the generic point of the source curve. The finite conjugates must be included when the equations are defined over a coefficient extension. In the $K$-kernel description they are already incorporated by restriction. In detail, a true kernel over $L$ is the kernel of evaluation in $L((t))$; its algebraic coefficient conjugates give the corresponding geometric germs. All geometric components of this kernel arise under coefficient embeddings: algebraic constants of its function field embed into the coefficient field of the Laurent series (an element algebraic over the base is determined by its separable residue). Over the algebraic closure of these constants the component is geometrically integral. Alternatively one can extend each true kernel to a finite field defining its geometric components and include all their conjugates explicitly. In either case the relation defined over $K$ is computable by finite algebraic operations.
+
+\begin{lemma}[Generic closure]\label{lem:closure}
+Let a finite family of finite reduced dominant generic correspondences be given, together with the diagonal. Repeated union and composition, with rejection if the generic row size exceeds $N$, either reach that rejection or stabilize at a finite equivalence relation of row size $d\le N$. These steps are exact effective polynomial operations.
+\end{lemma}
+\begin{proof}
+Over the source field $F$, each relation is a finite reduced algebra, hence a product of finite separable fields. Dominance means every target coordinate $Y$ is transcendental over $K$, so rational functions in $Y$ with nonzero denominators at the generic point are well-defined. Composition is the fibre product over the intermediate curve, followed by projection to the first and last coordinates. The relevant generic tensor products are finite \`etale algebras over finite separable fields (characteristic zero), thus reduced. Projection by elimination and union by intersection of radical ideals preserve radicality. Denominator clearing in the intermediate coordinate is valid after localization; alternatively saturation explicitly imposes nonvanishing. The diagonal, composition and union preserve dominance.
+
+In a monic plane presentation one can work over $K(y)$ with the source equation $\phi(y,z)$ also imposed. The dimension of the resulting finite algebra over $K(y)$ divided by $n$ is the generic row size; transitivity on conjugates of $z$ makes the count uniform. Equivalently count the points over an algebraic closure of $F$. At every strict union step the size increases, because the previous relation is included and reduced. Repeated full sweeps with each generator (or repeated composition of the current relation with itself) terminate at stability or a size greater than $N$. Stability gives reflexivity and transitivity. All points of a generic row are generic points of the same geometrically integral curve; for any two such points there is a $K$-automorphism of an ambient algebraically closed field carrying one to the other. The rows therefore have equal finite cardinality. Transitivity gives $S_b\subseteq S_a$ when $b\in S_a$; equality follows, and reflexivity gives $a\in S_b$. This proves symmetry. One may also explicitly include transposes before composition; this gives the same closure of the true generators.\end{proof}
+
+\begin{lemma}[Effective equalizer]\label{lem:equalizer}
+For a finite equivalence relation defined over $K$ with generic row $S_a$ of size $d$, let
+\[
+ H=\{h\in F:h(b)=h(a)\text{ for all }b\in S_a\}.
+\]
+Then $H$ is generated over $K$ by explicitly computable orbit-polynomial and interpolation coefficients, and $[F:H]=d$.
+\end{lemma}
+\begin{proof}
+Choose $W=y+\ell z$, $\ell\in\mathbb Z$, distinguishing all the points of the generic row. At most $d(d-1)/2$ integers can be forbidden: each pair with different $z$ coordinates forbids at most one value, and a pair with equal $z$ has different $y$. Separation is tested by the degree of the eliminant of $W$ in the finite reduced row algebra. Define
+\[
+ P_a(U)=\prod_{b\in S_a}(U-W(b)),\qquad
+ L_a(U)\text{ of degree }<d,\quad L_a(W(b))=z(b).
+\]
+The polynomial and interpolant have coefficients in $F$ by Galois invariance and are computable by elimination or linear algebra over $F$. Equal rows for related points imply invariance of the coefficients. Let $H_0$ be the field generated by them over $K$. Then $H_0\subseteq H$; because the row includes $a$, $z=L_a(W)$ and $y=W-\ell z$, so $F=H_0(W)$ with $P_a(W)=0$. Hence $[F:H_0]\le d$. There are $d$ distinct embeddings of $F$ fixing $H$, obtained by evaluation at the row points. Thus
+\[
+ d\le [F:H]\le [F:H_0]\le d,
+\]
+and equality gives $H=H_0$. In particular the generators cannot all be algebraic over $K$, since $F/K$ has transcendence degree one and the extension just obtained is finite.
+\end{proof}
+
+\begin{theorem}[Closure of true local germs]\label{thm:LC2}
+Use as generators only exact kernels of local symmetries, including the diagonal. At every step, the row size is at most $[F:J]$ for every regular factor $J$; this holds even for a partial list of polar places. If the list covers every polar place and every cyclotomic component and the closure stabilizes with finite size $d$, its equalizer $H$ is the largest regular factor, and $[F:H]=d$.
+\end{theorem}
+\begin{proof}
+For every $j\in J$, Lemma~\ref{lem:local} gives equality of $j$ on the two evaluations for every true germ; after passing to its generic algebraic kernel the equality is exact. It remains true under all coefficient conjugations, unions and compositions. The generic $J$-fibre has precisely $[F:J]$ distinct points because $F/J$ is finite separable. This proves the bound independently of completeness of the local list.
+
+True local kernels are differential ideals (their evaluation maps are differential). Localized fibre products, sums, intersections and elimination of differential ideals remain differential; denominators are invertible on generic dominant relations. Therefore the closure is differential. In particular for $h\in H$, applying the derivation to the equality $h(b)=h(a)$ gives $\delta h\in H$. By Lemma~\ref{lem:equalizer}, $[F:H]=d$.
+
+To prove regularity, let $Q$ be a geometric place of $H$, choose a place $P$ of $F$ above it, and let $w$ be a uniformizer at $Q$. If $P$ is nonpolar, $\delta w$ belongs to $\mathcal O_P\cap H=\mathcal O_Q$ (over the geometric coefficient field). Otherwise complete coverage gives invariance under a primitive $S_\zeta$ at this geometric place. In the local expansion $w=c t^r+\cdots$, invariance gives $e_P\mid r$. Consequently $\ord_P\delta w=r-e_P\ge0$. Again $\delta w$ is regular at $Q$. The coefficient field of the target completion is preserved under differentiation, so regularity on a uniformizer implies regularity of its local ring. Regularity descends to $K$ by the geometric test. Finally all regular factors are invariant under the closure and contained in $H$, which proves maximality.\end{proof}
+
+\section{The algorithm and its termination}\label{sec:alg}
+We now prove Theorem~\ref{thm:main}. The following steps are in dependency order. All choices of factors, bases and separating linear forms may be made by a fixed enumeration. The procedure does not take a proposed reduction as input.
+\begin{enumerate}[leftmargin=*,label=\textbf{Step \arabic*.}]
+\item Normalize the monic integral curve and enumerate the polar places as in Section~\ref{sec:local}. If there are none, return $\YES(1)$ with generators $y,z$. If some $e_P>N$, return $\NO(N)$ by Corollary~\ref{cor:index}. In particular any polar place rules out $N=1$.
+\item For $N\ge2$, for each polar place and each component of its finite cyclotomic algebra, compute the local symmetry jets and the linear kernel of Lemma~\ref{lem:contact}, using $D=n(N-1)$ and $M=2kD^2+1$. If it is empty, or a chosen nonzero element has no irreducible factor of contact at least $M$, return $\NO(N)$. Select the unique such factor. Do not assume it is exact.
+\item Construct the finite list of maximal ideals as in Section~\ref{sec:cert}. For each candidate perform the exact local test of Theorem~\ref{thm:LC1}, increasing precision until exclusion or certification. If no candidate is certified at a required component, return $\NO(N)$. If a regular factor of index at most $N$ existed its true kernel would be in the list and could not be excluded. Retain only certified kernels; descend them and include their conjugates as described in Section~\ref{sec:closure}.
+\item Form the union and closure, including the diagonal. If the generic row size exceeds $N$ at any stage, return $\NO(N)$ by Theorem~\ref{thm:LC2}. Otherwise stabilize. Once all required components are covered, compute invariant generators by Lemma~\ref{lem:equalizer}; return $\YES(d)$ for the exact row size $d$. Theorem~\ref{thm:LC2} proves the regularity and maximality of this factor. No rational generator is required.
+\end{enumerate}
+Every negative branch has a stated necessary condition, and a positive branch uses full coverage by exact germs. Each candidate list is finite, and Theorem~\ref{thm:LC1} gives finite recognition or exclusion independently of the existence hypothesis. The degree-increasing loop has at most $N$ strict increases before rejection or stabilization. Choosing a separating linear form takes finitely many trials. Rational Puiseux expansion, factorization over rational function fields and their finite separable extensions, linear algebra, and Gr\"obner elimination are effective in characteristic zero over $\Q(x)$; we use these classical algorithms as exact subroutines \cite{duval,trager}. In particular, a norm-based factorization may have exceptional shifts, but there are only finitely many bad shifts in a separable extension, and their enumeration must not be given an arbitrary cap in the mathematical procedure. Exact coefficient arithmetic and effective differentiation are necessary here; no assertion is made about computation with unrepresented arbitrary complex coefficients.
+
+This proves the theorem. For clarity the contact cutoff is not an a priori bound on the precision of the entire calculation: root separation and denominator orders of later candidate certificates depend on the input. It is not a complexity bound. The proof also does not assert an a priori bound on the smallest index of a regular factor when one exists.
+
+\section{Rational source and Riccati reductions}\label{sec:riccati}
+For $F=K(y)$, L\"uroth's theorem gives $J=K(R)$ with a nonconstant rational $R\in K(y)$, $[F:J]=\deg_y R$. Regularity of $\delta R$ on the projective line is equivalent to
+\begin{equation}\label{eq:riccati}
+ \delta R=aR^2+bR+c,\qquad a,b,c\in K.
+\end{equation}
+Indeed a finite pole of $\delta R$ at $R=p$ is not cancelled by the coefficient derivative $\delta p$. If there are none, $\delta R$ is a polynomial; at infinity $\delta(1/R)=-(1/R)^2\delta R$ is regular precisely when that polynomial has degree at most two. This includes the zero target (rational first integrals).
+
+\begin{corollary}[Rational reduction]\label{cor:riccati}
+Given $f\in K(y)$ and $N\ge1$, there is a finite procedure to find a rational $R$ satisfying \eqref{eq:riccati} with degree at most $N$, or prove none exists within that degree. If found, the canonical maximal regular factor has a generator $R_0$ of minimal possible degree, unique up to $\operatorname{PGL}_2(K)$; every other rational reduction factors through $R_0$.
+\end{corollary}
+\begin{proof}
+Apply the main theorem to the rational source. A simpler projection step is possible here: the nonzero polynomial
+\[
+ \frac{U(Y)V(y)-U(y)V(Y)}{Y-y},\qquad R=U/V,\quad (U,V)=1,
+\]
+has bidegree at most $(N-1,N-1)$. It vanishes on every nontrivial local symmetry. In a local M\"obius chart $k=1$; hence Lemma~\ref{lem:contact} uses the cutoff $M=2(N-1)^2+1$. The polynomial for a generic closed row is the monic normalized fibre polynomial. For a L\"uroth generator $R_0=A/B$ of $H$ it is the monic polynomial proportional to $A(Y)-R_0 B(Y)$, not its quotient by $Y-y$ (the row includes the diagonal). Its coefficients are fractional linear functions of $R_0$ over $K$; at least one is nonconstant and any such coefficient generates $H$. Thus an effective generator is available. It is certified by checking \eqref{eq:riccati} as an exact rational-function identity, for example by linear algebra in the three coefficients $a,b,c$. All other regular factors are contained in $H$; field degrees multiply, and any two generators of the same rational function field differ by a fractional linear transformation. In particular every nonconstant rational first integral belongs to $H$, because its target derivative is zero; conversely a rational first integral of the reduced equation pulls back to one of the source equation.\end{proof}
+
+The rational case can also be implemented without the full local certificate: use the necessary contact cutoff at all poles, the selected factors and their transposes, close by resultants, and then test the final exact Riccati identity. If a true reduction of the bounded degree exists, every selected factor is true and the construction above succeeds, so any failed final identity proves bounded absence. Conversely a passed exact identity establishes existence, in which case the selected factors were true and the generator is minimal. If the provisional closure exceeds $N$ or fails an exact reconstruction test, rejection is justified only by this conditional argument, not by the truth of spurious finite-contact factors. For generic $Y$ the resultants describe composition: vertical factors are units over $K(Y)$, horizontal factors cannot occur for the dominant irreducible inputs, and squarefree normalization removes multiplicities. This gives a particularly simple implementation for $\Pone$.
+
+\begin{corollary}[Descent of bounded rational reductions]\label{cor:descent}
+A reduction of degree at most $N$ over $\Kb(y)$ implies a reduction of degree at most $N$ over $K(y)$. The degree bound is not multiplied by the degree of a coefficient extension.
+\end{corollary}
+\begin{proof}
+The order of argument matters. Suppose a reduction $R$ is given abstractly over $\Kb(y)$. Choose a finite normal separable $L/K$ containing its coefficients and the coefficients of the target equation. The derivation extends uniquely and commutes with the Galois group, so all conjugates $\sigma(R)$ are reductions of the same degree. At every geometric polar place all true local symmetries fix these reductions by Lemma~\ref{lem:local}. Each nontrivial true germ is algebraic: the divided cross difference for $R$ provides a nonzero relation over $L$. This assertion does not rely on the contact-search algorithm over $K$.
+
+Take the abstract union of these true kernels for every geometric pole and primitive root, and include all coefficient conjugates. It is defined over $K$ by descent; each geometric component preserves every conjugate of $R$. In particular each composition stays in a generic fibre of $R$ over $\Kb$, which has at most $\deg R\le N$ points. The closure therefore stabilizes with row size $d\le N$, without any assumption about a contact cutoff over $K$. Apply Theorem~\ref{thm:LC2} to this abstract closed relation: its equalizer $H\subseteq K(y)$ is regular with index $d$. By L\"uroth, $H=K(R_0)$, and regularity gives \eqref{eq:riccati} over $K$. Only \emph{after} this descent is established is Corollary~\ref{cor:riccati}'s finite contact search over $K$ invoked, with its original degree bound. This avoids using a bounded-index conclusion to justify the algorithm that is meant to establish it.
+\end{proof}
+
+\section{Exact examples and computational checks}\label{sec:examples}
+The following examples illustrate distinct proof obligations. All algebraic identities below concern the given differential fields, not numerical approximation of solutions. They are selected test cases, not a blind or representative benchmark.
+
+\begin{example}[Moving centre and a diagonal projection]\label{ex:moving}
+For $\delta y=1+1/(2(y-x))$, the map $R=(y-x)^2$ gives $\delta R=1$. The polar index at $y=x$ is two, so the factor is minimal. In the different presentation $\phi=z^2-y$, $\delta y=1$, the local uniformizer at the finite ramified point is $t=z$, with $\delta t=1/(2t)$ and $S_{-1}(t)=-t$. Here the projection is diagonal ($Y=y$) but the true ideal has $Z_2=-z$. The regular factor is $K(y)$ of index two in $K(z)$; a rule discarding every diagonal projection would lose it.
+\end{example}
+
+\begin{example}[Spurious contact]\label{ex:false}
+Let $F=K(y)$ and $f=y^2+1/y$. At $y=0$ the polar index is two, and infinity is regular, since $\delta(1/y)=-1-(1/y)^3$. The normalized integral has expansion
+\[
+ H=x-\tfrac12 y^2+\tfrac15 y^5+O(y^8),\qquad
+ S_{-1}(y)=-y+O(y^4).
+\]
+For $N=2$ we have $D=1$, $M=3$. The projection kernel consists of scalar multiples of $Y+y$ (the coefficients of $1,y,Y,yY$ in the substituted jet give the equations $a=0,b=c,d=0$). This is an apparent local correspondence. It fails differential stability: with $Y=-y$, $\delta Y+\delta y=2y^2\ne0$ if the same derivative law is imposed on both coordinates. Equivalently the only candidate quotient is generated by $y^2$, but $\delta(y^2)=2+2y^3\notin K(y^2)$. Therefore there is no regular factor of index at most two. This example verifies the necessity of a test beyond finite contact, not an unrestricted impossibility theorem.
+\end{example}
+
+\begin{example}[More than one polar place]\label{ex:multi}
+For $f=1/[4y(y^2-1)]$, put $R=y^4-2y^2$. Then $\delta R=1$. The three simple poles are $0,1,-1$; infinity is regular. A local integral is $H=x-R+R(p)$ at the pole $p$. The true local branch at $0$ has $Y=-y$, and the branches at $1,-1$ satisfy $Y^2+y^2-2=0$. Indeed the divided fibre equation follows by factoring
+\[
+ R(Y)-R(y)=(Y^2-y^2)(Y^2+y^2-2).
+\]
+At $p=0$ the second factor does not vanish. At $p=\pm1$ the nontrivial local symmetry lies in the second factor, which is irreducible over $K(y)$ as a polynomial in $Y$ because $2-y^2$ is not a square. Its two generic roots are distinct and are not $\pm y$. The diagonal together with these two relations already contains all four distinct generic roots. Thus the row has size four and a bound $N=3$ is impossible. The algorithm with $N=4$ reconstructs the factor (up to a fractional linear transformation). A check on only one pole would not prove this result.
+\end{example}
+
+\begin{example}[Regular factors not parametrized by a rational generator]\label{ex:curves}
+Take first the smooth function field given by $z^2=-y^4-1$, $\delta y=z/(2y)$. Set $u=y^2$ and $v=z$. The subfield satisfies
+\[
+ v^2+u^2+1=0,\qquad \delta u=v,\qquad\delta v=-u.
+\]
+The displayed derivation is regular on the affine conic. At infinity use $a=1/u$, $b=v/u$; then $\delta a=-ab$, $\delta b=-1-b^2=a^2$. These equations prove regularity there too. The index is two: the involution $y\mapsto-y,z\mapsto z$ fixes $u,v$, and $y$ is quadratic over the subfield. The source is polar at $y=0$ (where $z^2=-1$); hence index one is impossible. The recovered conic is nonsplit over $\Q(x)$: a rational point would specialize at a rational $x$ away from denominators to a projective rational solution of $v^2+u^2+w^2=0$, which is impossible. Thus the maximal regular factor need not be a rational field over $K$.
+
+For $z^2=y^6+1$ with the same $\delta y=z/(2y)$, again set $u=y^2$, $v=z$. This time
+\[
+ v^2=u^3+1,\qquad \delta u=v,\qquad \delta v=\tfrac32u^2.
+\]
+The target is a smooth elliptic curve; the polynomial derivation is regular in its finite charts. At its point at infinity $u/v$ is a uniformizer and
+\[
+ \delta(u/v)=\frac{v^2-\frac32u^3}{v^2}
+\]
+is regular there. The index is two by the same involution and the source has a pole at $y=0$. This is a regular elliptic factor, not a rational Riccati factor. Both examples exhibit geometric integrality (the defining quadratic discriminants have simple geometric zeros).
+\end{example}
+
+\begin{example}[High pole orders and resource limits]\label{ex:high}
+On $z^2=y$ with $\delta y=y^{-m}$, use $t=z$. Then $\delta t=1/(2t^{2m+1})$ and the polar index is $2m+2$. For $m=11,12,13,30$ the values are $24,26,28,62$, respectively. Thus the answer at $N=2$ is rigorously negative. Failure to expand a high-order denominator is not an alternative proof of absence; it is a technical failure. The current implementation increases precision to resolve the denominator, subject to a resource cap.
+\end{example}
+
+\subsection{Reproducible experimental record}
+A research implementation in Python/SymPy accompanies the working manuscript. It uses the integral-model input in Definition~1.1 with $K=\Q(x)$. It represents exact finite coefficient extensions, jets, polynomial ideals and their generic closures; the main entry point is \texttt{solve\_closure.solve}. Its time-limited wrapper is \texttt{solve\_budgeted.solve}. The generic output includes invariant generators; the optional search for a rational generator is restricted to a list of generators and is not complete on arbitrary curves. A missing such generator is not a proof of nonexistence of a Riccati reduction.
+
+The implementation checks the monic field contract and includes a conservative geometric-integrality test. For quadratics, nonsquareness of the discriminant over $\Kb(y)$ is tested by its odd geometric valuations. Higher-degree models may be accepted by a geometric Eisenstein condition; otherwise one may test the existence of monic factors over $\Kb[y]$ by finite coefficient equations and the Nullstellensatz. In the actual code the latter computation is restricted in size. An unresolved geometry test returns $\UNK$, not a mathematical answer. The geometric-integrality hypothesis of the theorem has not been removed.
+
+The evidence archive contains the corrected implementation, immutable original research packages and all logs of the independent model review. That review found a concrete counterexample to weakening maximality in the public certificate interface, not to Theorem~\ref{thm:LC1}: a union of the true graph with another differential graph could pass the local estimates if the maximality check were bypassed. The corrected code independently checks maximality and differential stability on every public certificate call. It no longer trusts a caller-supplied success flag or differential-stability cache. It also increases precision on unresolved denominators and converts technical failures in the public solver to $\UNK$. These changes do not modify the mathematical hypotheses of the theorem.
+
+Table~\ref{tab:replay} reports a new replay of the complete supplied correction-package test script. The separate genus-zero jet/resultant program is a restricted independent route supporting rational simple poles; its unsupported cases are explicitly inconclusive. The counts are assertions or cases as specified, not disjoint populations. The standard exact algebraic subroutines of SymPy are trusted; this is not a formal verification of those subroutines.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Replay of supplied corrected-code tests, all with exit status zero.}\label{tab:replay}
+\begin{tabularx}{\linewidth}{@{}X l@{}}
+\toprule
+Test set & Result\\
+\midrule
+Targeted correction regressions & 29/29\\
+Same regressions with Python optimization enabled & 29/29\\
+Integration assertions & 21/21\\
+Boundary and geometric-residue assertions & 17/17\\
+Selected historical local-certificate assertions & 8/8\\
+Two cyclotomic components & PASS (four local statuses; two solver verdicts)\\
+Restricted genus-zero route & 10/10 (5 positive, 4 bounded negative, 1 inconclusive)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The earlier independent model review additionally reported a full 39-assertion historical local-certificate replay and a campaign of 65 solver calls with known expected results. Those are historical reviewer results, not part of the current replay on the corrected implementation. The full 39-test campaign and the entire 65-call reviewer campaign have not been rerun against the corrected code. In particular, a moving algebraic centre which had timed out in an earlier short run was solved by the reviewer with index three after about 118 seconds on the pre-correction implementation. No claim about this runtime on the corrected version is made here. We make no throughput or relative performance claim.
+
+\section{Discussion and limitations}
+The construction is a bounded-index decision procedure under exact effective algebraic operations, rather than a universal symbolic solver. Local order data alone give an obstruction but do not give a quotient: the difficulty is the transition from a finite approximation of a cyclic germ to an exact algebraic correspondence. The projection cutoff, joint maximal-ideal enumeration, local exact certificate and generic closure address that transition. The proof distinguishes necessary conditions under a hypothetical bounded factor from unconditional recognition of a true kernel. This distinction is essential for terminating negative branches. It also distinguishes the classical structure of the regular subfield from the proposed effective reconstruction.
+
+Several questions remain outside the result: an a priori bound for the unrestricted index; the decidability of unrestricted absence in this setting; quantitative bounds on later jet precision and complexity; effective rational-generator tests for more general targets; a complete implementation for arbitrary geometric input within practical resources; and a full comparison with related bounded reduction algorithms. The results do not solve the general problem of rational first integrals or the general problem of integrating first-order ODEs. The classical and recent literature comparisons are not exhaustive, and priority for the bounded reconstruction procedure is not established.
+
+\paragraph{Evidence and authorship.} This preprint reports a human-directed research programme. ChatGPT, Gemini and Claude were used in mathematical derivation, coding, drafting and critical review, with attribution of individual stages in the accompanying source map. The human investigator directed the research and its methodology. The proofs have received internal and cross-model review; the final corrections and this manuscript require further review. No human mathematical referee or machine-checked formal proof is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{matsuda} M. Matsuda, \emph{First Order Algebraic Differential Equations: A Differential Algebraic Approach}, Lecture Notes in Mathematics 804, Springer, 1980.
+\bibitem{nishioka} K. Nishioka, A theorem of Painlev\'e on parametric singularities of algebraic differential equations of the first order, \emph{Osaka J. Math.} 18 (1981), 249--255. \href{https://doi.org/10.18910/7505}{doi:10.18910/7505}.
+\bibitem{kimura} T. Kimura, On conditions for an ordinary differential equation of the first order to be reducible to a Riccati equation by a rational transformation, \emph{Funkcial. Ekvac.} 9 (1966), 251--259. \href{https://doi.org/10.24546/0100498743}{doi:10.24546/0100498743}.
+\bibitem{rosenlicht} M. Rosenlicht, Canonical forms for local derivations, \emph{Pacific J. Math.} 42 (1972), 721--732.
+\bibitem{duval} D. Duval, Rational Puiseux expansions, \emph{Compositio Math.} 70 (1989), 119--154.
+\bibitem{trager} B. M. Trager, Algebraic factoring and rational function integration, in \emph{Proceedings of SYMSAC}, 1976.
+\bibitem{bostan} A. Bostan, G. Ch\`eze, T. Cluzeau, J.-A. Weil, Efficient algorithms for computing rational first integrals and Darboux polynomials of planar polynomial vector fields, \emph{Math. Comp.} 85 (2016), 1393--1425. \href{https://arxiv.org/abs/1310.2778}{arXiv:1310.2778}.
+\bibitem{cheze} G. Ch\`eze, T. Combot, Symbolic computations of first integrals for polynomial vector fields, \href{https://arxiv.org/abs/1710.08225}{arXiv:1710.08225}.
+\bibitem{huang} S. Huang, Algorithm for finding reduction transformation that transforms a rational ODE to solvable structure, \emph{Maple Transactions} 5(2) (2025). \href{https://doi.org/10.5206/mt.v5i2.22175}{doi:10.5206/mt.v5i2.22175}.
+\bibitem{huang2} S. Huang, Generalized ODE reduction algorithm with bounded degree transformation, \href{https://arxiv.org/abs/2508.09754}{arXiv:2508.09754} (2025). Preprint version used for comparison.
+\bibitem{chenma} G. Chen, Y. Ma, Algorithmic reduction and rational general solutions of first order algebraic differential equations, \href{https://arxiv.org/abs/math/0505299}{arXiv:math/0505299} (2005).
+\bibitem{allem} L. E. Allem, J. Capaverde, M. van Hoeij, J. Szutkoski, Functional decomposition using principal subfields, in \emph{Proceedings of ISSAC}, 2017. \href{https://doi.org/10.1145/3087604.3087608}{doi:10.1145/3087604.3087608}.
+\end{thebibliography}
+\end{document}

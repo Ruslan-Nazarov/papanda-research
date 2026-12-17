@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-005-TH-A08",
+  "kind": "theorem",
+  "title": "A08",
+  "publication_id": "PUB-005",
+  "legacy_ids": [
+    "A08"
+  ],
+  "source_label": "th:a08",
+  "source_lines": [
+    270,
+    276
+  ],
+  "statement_path": "results/PR-PUB-005-TH-A08/statement.tex",
+  "proof_path": "results/PR-PUB-005-TH-A08/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-005-TH-A08/README.md"
+}

@@ -1,0 +1,7 @@
+\begin{example}[More than one polar place]\label{ex:multi}
+For $f=1/[4y(y^2-1)]$, put $R=y^4-2y^2$. Then $\delta R=1$. The three simple poles are $0,1,-1$; infinity is regular. A local integral is $H=x-R+R(p)$ at the pole $p$. The true local branch at $0$ has $Y=-y$, and the branches at $1,-1$ satisfy $Y^2+y^2-2=0$. Indeed the divided fibre equation follows by factoring
+\[
+ R(Y)-R(y)=(Y^2-y^2)(Y^2+y^2-2).
+\]
+At $p=0$ the second factor does not vanish. At $p=\pm1$ the nontrivial local symmetry lies in the second factor, which is irreducible over $K(y)$ as a polynomial in $Y$ because $2-y^2$ is not a square. Its two generic roots are distinct and are not $\pm y$. The diagonal together with these two relations already contains all four distinct generic roots. Thus the row has size four and a bound $N=3$ is impossible. The algorithm with $N=4$ reconstructs the factor (up to a fractional linear transformation). A check on only one pole would not prove this result.
+\end{example}

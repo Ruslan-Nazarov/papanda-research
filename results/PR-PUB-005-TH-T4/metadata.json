@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-005-TH-T4",
+  "kind": "theorem",
+  "title": "T4: maximal profile in a fixed window",
+  "publication_id": "PUB-005",
+  "legacy_ids": [
+    "T4-S1"
+  ],
+  "source_label": "th:t4",
+  "source_lines": [
+    254,
+    263
+  ],
+  "statement_path": "results/PR-PUB-005-TH-T4/statement.tex",
+  "proof_path": "results/PR-PUB-005-TH-T4/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; historical model/proof review or targeted replay; human review not established",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-005-TH-T4/README.md"
+}

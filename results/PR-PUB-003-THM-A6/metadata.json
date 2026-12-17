@@ -1,0 +1,27 @@
+{
+  "id": "PR-PUB-003-THM-A6",
+  "kind": "theorem",
+  "title": "Theorem thm:a6",
+  "publication_id": "PUB-003",
+  "legacy_ids": [
+    "G006-C05"
+  ],
+  "source_label": "thm:a6",
+  "source_lines": [
+    49,
+    51
+  ],
+  "statement_path": "results/PR-PUB-003-THM-A6/statement.tex",
+  "proof_path": "publications/PUB-003/source/main.tex",
+  "proof_form": "complete paper proof route; may span sections, dependencies and supplements; do not infer self-contained proof",
+  "status": "reported preprint; integrated verification incomplete",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-003-THM-A6/README.md"
+}

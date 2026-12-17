@@ -1,0 +1,25 @@
+{
+  "id": "PR-PUB-003-LEM-THREE",
+  "kind": "lemma",
+  "title": "Valuation balance",
+  "publication_id": "PUB-003",
+  "legacy_ids": [],
+  "source_label": "lem:three",
+  "source_lines": [
+    72,
+    79
+  ],
+  "statement_path": "results/PR-PUB-003-LEM-THREE/statement.tex",
+  "proof_path": "results/PR-PUB-003-LEM-THREE/proof.tex",
+  "proof_form": "verbatim adjacent proof",
+  "status": "reported preprint; integrated verification incomplete",
+  "novelty_status": "not established; some ingredients classical",
+  "graph_links": {
+    "contradiction": "unmapped unless documented",
+    "quality": "assumptions in paper setting",
+    "history": "paper bibliography; priority unresolved",
+    "hooks": "no software execution inferred"
+  },
+  "version": "1.0-source-v1",
+  "page": "results/PR-PUB-003-LEM-THREE/README.md"
+}

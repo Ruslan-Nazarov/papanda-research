@@ -1,0 +1,38 @@
+PASS RR mod 5: y**6 + 1; exact order 3
+PASS RR mod 7: y**6 + 1; exact order 3
+PASS RR mod 11: y**6 + 1; exact order 3
+PASS RR over Q: y**6 + 1; exact order 3
+PASS RR mod 5: y**8 + 1; exact order 4
+PASS RR mod 7: y**8 + 1; exact order 4
+PASS RR mod 11: y**8 + 1; exact order 4
+PASS RR over Q: y**8 + 1; exact order 4
+PASS RR mod 5: y**6 + 3; exact order 3
+PASS RR mod 7: y**6 + 3; exact order 3
+PASS RR mod 11: y**6 + 3; exact order 3
+PASS RR over Q: y**6 + 3; exact order 3
+PASS RR mod 7: y**8 + 6*y**4 + 4; exact order 4
+PASS RR mod 11: y**8 + 6*y**4 + 4; exact order 4
+PASS RR mod 13: y**8 + 6*y**4 + 4; exact order 4
+PASS RR over Q: y**8 + 6*y**4 + 4; exact order 4
+PASS RR mod 5: 2*y**2 + (y**3 + y)**2 + 2; exact order 4
+PASS RR mod 11: 2*y**2 + (y**3 + y)**2 + 2; exact order 4
+PASS RR mod 13: 2*y**2 + (y**3 + y)**2 + 2; exact order 4
+PASS RR over Q: 2*y**2 + (y**3 + y)**2 + 2; exact order 4
+PASS RR mod 5: 2*y**3 + (y**4 + y)**2 + 2; exact order 5
+PASS RR mod 7: 2*y**3 + (y**4 + y)**2 + 2; exact order 5
+PASS RR mod 11: 2*y**3 + (y**4 + y)**2 + 2; exact order 5
+PASS RR over Q: 2*y**3 + (y**4 + y)**2 + 2; exact order 5
+PASS RR mod 5: y**6 - 2*y**4 - 7*y**2 - 8; exact order 5
+PASS RR mod 7: y**6 - 2*y**4 - 7*y**2 - 8; exact order 5
+PASS RR mod 11: y**6 - 2*y**4 - 7*y**2 - 8; exact order 5
+PASS RR over Q: y**6 - 2*y**4 - 7*y**2 - 8; exact order 5
+PASS RR mod 5: y**6 + y + 1; exact order 31
+PASS RR mod 7: y**6 + y + 1; exact order 67
+PASS RR mod 11: y**6 + y + 1; exact order 117
+PASS RR mod 5: y**6 + 2*y**2 + y + 1; exact order 11
+PASS RR mod 7: y**6 + 2*y**2 + y + 1; exact order 9
+PASS RR mod 11: y**6 + 2*y**2 + y + 1; exact order 85
+PASS RR mod 5: y**8 + y + 1; exact order 142
+PASS RR mod 7: y**8 + y + 1; exact order 86
+PASS RR mod 11: y**8 + y + 1; exact order 301
+PASS 30 finite-field exact orders, 7 rational exact orders; 3 distinct-order nontorsion certificates

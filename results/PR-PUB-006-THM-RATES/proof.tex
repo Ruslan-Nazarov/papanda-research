@@ -1,0 +1,19 @@
+\begin{proof}
+The right derivative of $T(1)$ at $a=0$ along the path is
+\[
+ t_1(b)=-\frac12\int_0^1\frac{y[(1-y^4)+\kappa(y^2-y^4)]}{P_0^{3/2}}\dd y.
+\]
+The derivative is dominated at zero by a constant times $y^{-1/2}$. With $y=t^2$, write $t_1=-(I_1+\kappa I_2)/2$, where
+\[
+ I_1=2\int_0^1\frac{1-t^8}{[b+(1-b)t^6]^{3/2}}\dd t,\qquad
+ I_2=2\int_0^1\frac{t^4(1-t^4)}{[b+(1-b)t^6]^{3/2}}\dd t.
+\]
+A uniform sign certificate is obtained as follows. Partition $[1/4,2/5]$ into 30 equal intervals of width $1/200$ and $[0,1]$ into 256 equal intervals. On a cell $b\in[l,h]$, $t\in[u,v]$, bound the first integrand below by $2(1-v^8)/[h+(1-h)v^6]^{3/2}$ and the second above by $2v^4(1-u^4)/[l+(1-l)u^6]^{3/2}$. The bound for $|\kappa|$ is $(44/7)/(942/641)$ divided by a rational lower bound for $(l/(1-l))^{2/3}$. Outward square-root and cube-root bounds by integer arithmetic and outward-rounded panel sums prove $I_1-|\kappa|I_2>3$ on every cell (\texttt{check\_age\_sign.py}). Thus $t_1<-3/2$. The first-order Taylor remainder is bounded by splitting the integral at $y=a$. The inner interval contributes $O(a)\int_0^a y^{-1/2}\dd y=O(a^{3/2})$ after subtracting the linear term. On $[a,1]$ the second derivative of the weighted kernel is bounded by a constant times $y^{-3/2}$, yielding $a^2\int_a^1O(y^{-3/2})\dd y=O(a^{3/2})$. The $O(a^2)$ coefficient error contributes $O(a^2)$ by the first derivative bound. All constants can be chosen uniformly over the stated compact $b$ interval. This gives \eqref{eq:ageasym}.
+
+For $L$, replacing $P_a$ by $P_0+a$ gives an $O(a)$ integrated error: the remaining perturbation is $O(ay^2)$, and the inverse-root derivative is $O(y^{-3/2})$. Next let $g(P,a)=P^{-1/2}-(P+a)^{-1/2}$. Then $|\partial_Pg|\le3a/(4P^{5/2})$ and $P_0-by=(1-b)y^4$. Replacing $P_0$ by $by$ in the integral of $g$ therefore contributes only $O(a)$. Direct integration gives
+\[
+ \int_0^1g(by,a)\dd y=\frac2b(\sqrt a+\sqrt b-\sqrt{a+b})
+ =\frac{2\sqrt a}{b}+O(a).
+\]
+This proves \eqref{eq:horasym}. The preceding parameter limits and strict sign of $t_1$ prove the two orders, and the exponent $1/2$ in \eqref{eq:stabL} is sharp.
+\end{proof}
