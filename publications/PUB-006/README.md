@@ -26,4 +26,4 @@ Human investigator directed programme; contributions from ALG/PHYS ChatGPT, Gemi
 
 ## Derivative mathematical exposition
 
-- [SCI-001 v0.2](../SCI-001/README.md) — discussion note on Theorem 2.1; standalone deposit pending.
+- [SCI-001 v0.2](../SCI-001/README.md) — discussion note on Theorem 2.1; public discussion draft deposited.
