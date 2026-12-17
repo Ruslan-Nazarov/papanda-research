@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2.5em}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\opnorm}[1]{\|#1\|_{2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\hub}{\operatorname{hub}}
+
+\title{\textbf{Linear-Norm Exchange Operators and Schur-Reduced Weighted Frames\\in Symmetric-Power Spectral Height Presentations}}
+\author{Ruslan Nazarov\thanks{Project owner and research director (Papanda Research). Mathematical derivations, independent verification scripts, and manuscript preparation were conducted with AI assistance (ChatGPT and Gemini) under strict provenance tracking. Public discussion preprint v1.3 (December 18, 2026); not peer reviewed. The reported limit-regime budget is numerical, not an interval certificate.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This technical research note establishes two self-contained linear-algebraic and frame-theoretic refinements---completely independent of Diophantine applications---and applies them to tighten the quantitative metric and frame-cost estimates in the symmetric-power spectral height presentation of \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{sec:E5--E6}, OpenAI Family~385 release, December 14, 2026, commit \texttt{b114a05}~\cite{openai2026h31,openai2026history}).
+
+First, we analyze non-commuting additive-projective exchange chains of arbitrary interleaving schedule consisting of $T_{\mathrm{inc}}$ increase steps $(v, w_s^{\mathrm{inc}}) \mapsto (w_s^{\mathrm{inc}}, v + \iota_s w_s^{\mathrm{inc}})$ and $T_{\mathrm{dec}}$ decrease steps $(v, w_t^{\mathrm{dec}}) \mapsto (v, w_t^{\mathrm{dec}} - \pi_t v)$ acting across perturbed bases $U_c$ whose Gram matrices satisfy $\opnorm{G_c - I_r} \le \varepsilon < 1$. We prove that no exponential amplification $2^{2T}$ or $(1+\varepsilon)^T$ occurs: for $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$, the ambient-space operator norm satisfies $\opnorm{B_{\mathrm{exch}}} \le \sqrt{(1+\varepsilon)/(1-\varepsilon)}\,(T + 2)$ uniformly in the ambient dimension $r$ and schedule, and the coordinate-space norm with perturbed endpoint bases satisfies $\opnorm{\widetilde{B}_{\mathrm{exch}}} \le \frac{1+\varepsilon}{1-\varepsilon}(T + 2)$. For the round-by-round schedule ($T = c_{\mathrm{cls}} J_0$) in the orthonormal limit ($\varepsilon = 0$), this sharpens to $1 + \sqrt{T(T + c_{\mathrm{cls}} + 4)/2} \le c_{\mathrm{cls}} J_0 + 2$, replacing the naive $2^{2 c_{\mathrm{cls}} J_0}$ bound.
+
+Second, for star-shaped core-and-sink weighted frames $A = \bigl[\begin{smallmatrix} B & -BH \\ 0 & I_p \end{smallmatrix}\bigr]$ under Gram perturbation $\opnorm{G - I} \le \delta < 1$, we prove that the uniform-margin condition $(1-\delta)I - A^* W A \succ 0$ is equivalent to $0 \prec W_P \prec (1-\delta)I_p$ and the $d_C \times d_C$ core inequality $B^* W_C B \prec D_\delta^{-1}$, where $(D_\delta)_{hh} = \frac{1}{1-\delta} + \sum_{\hub(j)=h}\frac{1}{1-\delta-w_j}$. We prove via exact $\Q$-rational witnesses that (i) this condition is minimax necessary and sufficient over the ball $\opnorm{G - I} \le \delta$ (and equivalent at $\delta = 0$), while for every $\delta \in (0,1)$ it is \emph{sufficient}---not necessary---at a fixed $G$, and (ii) omitting the $\frac{1}{1-\delta}$ core diagonal term is unsound under simultaneous core-and-sink perturbation.
+
+Finally, applying these bounds to the audited core-terminal structure of \texttt{sec:E5--E6} (7 core packets and 6 terminal sink hubs per auxiliary line) under the proved branch field-degree upper bounds $m_0 \le e = [E:\Q]$ ($m_0 \le 5184$ for \texttt{X/E}, $m_0 \le 144$ for \texttt{X/Z}, $m_0 \le 24$ for \texttt{D})---excluding the unfounded $m_0=1$ simplification both structurally and numerically---yields numerical estimates of candidate sufficient even degrees $N_{\mathrm{est}}$ in the stated asymptotic $X \to \infty$ orthonormal-basis limit-regime budget of \texttt{prop:E-presentation}: $1{,}202{,}392$ (\texttt{X/E}; no baseline $N_{\mathrm{full}}$ computed), $28{,}482{,}920$ (\texttt{X/Z}, down $4.32 \times 10^8\times$ or $8.64$ decimal orders), and $262{,}252{,}400$ (\texttt{D}, down $7.82 \times 10^{10}\times$ or $10.89$ decimal orders). We make no claim of an independent proof of the Beal conjecture, do not claim that $N_{\mathrm{est}}$ is a certified sufficient or minimal degree or a measure of runtime, and leave the finite-$X$ effective bound explicitly \texttt{OPEN} pending an effective rate in \texttt{cor:E3extend}.
+\end{abstract}
+
+\section{Introduction and Literature Positioning}\label{sec:intro}
+
+In weighted-frame presentations of symmetric-power spectral height inequalities (\texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex}, hereafter \texttt{H31}, Sections~\texttt{sec:E5--E6}, lines \texttt{L15422--15968}), a filtered vector space $V$ of dimension $r$ undergoes $J_0$ rounds of coordinate-wise order increases and decreases across $c_{\mathrm{cls}}$ classes, coupled to $O(K)$ terminal sink comparisons. Two coarse analytic estimates in the baseline assembly inflate the required symmetric-power degree $N$:
+\begin{enumerate}
+    \item \emph{Sequential norm multiplication:} bounding each of the $2 c_{\mathrm{cls}} J_0$ exchange maps individually by the coarse uniform majorant $2$ (\texttt{H31}, \texttt{L15935--15942}) produces the exponential product $2^{2 c_{\mathrm{cls}} J_0} = 2^{120} \approx 1.33 \times 10^{36}$ at $c_{\mathrm{cls}}=3, J_0=20$; even multiplying the exact local step norms $\varphi = (1+\sqrt{5})/2$ yields $\varphi^{120} \approx 1.20 \times 10^{25}$ (exact $1.1981655542 \times 10^{25}$).
+    \item \emph{Uniform frame weighting:} applying a single uniform weight across both the small core $C$ and all $O(K)$ terminal sink rows $P$ in \texttt{cor:Dframe} (\texttt{L12137--12151}) charges every terminal sink with the global core norm.
+\end{enumerate}
+
+This paper isolates and proves the exact linear-algebraic mechanisms that remove both bottlenecks, together with their finite-perturbation stability under near-orthonormal basis approximations ($\opnorm{G - I} \le \varepsilon < 1$ and $\delta < 1$). (The broader methodological case study of reverse proof reconstruction on the same 17,332-line \texttt{H31} corpus is presented in the companion paper \emph{Reverse Proof Reconstruction with Mathematical Hooks: A Case Study of the Beal Conjecture}.)
+
+\paragraph{Literature Audit and Scope of Novelty.}
+We explicitly distinguish standard tools from the specific contribution of this work and make no unverified priority claims:
+\begin{itemize}
+    \item \emph{Schur Complements and Arrow/Chordal SDP Decomposition:} Eliminating decoupled diagonal blocks in positive-definite matrix inequalities is classical~\cite{zhang2005schur,horn2012matrix}, and exploiting star/arrow sparsity in semidefinite programming is well developed in chordal and arrow-matrix SDP theory (Vandenberghe and Andersen~\cite{vandenberghe2015chordal}; Ko\v{c}vara~\cite{kocvara2021arrow}). Our Theorem~\ref{thm:schur} is a specialized, exact specialization of Schur complement elimination to weighted star-shaped frames $A = \bigl[\begin{smallmatrix} B & -BH \\ 0 & I_p \end{smallmatrix}\bigr]$ with explicit perturbation margin $\delta \in [0, 1)$.
+    \item \emph{Block-Triangular Operator Norms and Frame Perturbations:} Bounding operator norms of block-triangular matrices via Cauchy--Schwarz and controlling frame/Riesz basis stability under Gram perturbations $\opnorm{G - I} \le \varepsilon < 1$ are standard in matrix analysis~\cite{horn2012matrix} and frame theory~\cite{christensen2016frames}.
+    \item \emph{Specific Contribution:} We make no claim of novelty for the classical Cauchy--Schwarz inequality or Schur complement identity themselves. The concrete contribution of this technical research note is (a) proving that the non-commuting additive-projective exchange architecture of \texttt{sec:E6} admits a \emph{strictly linear} global operator norm $\sqrt{(1+\varepsilon)/(1-\varepsilon)}(T+2)$ with \emph{zero} exponential accumulation $(1+\varepsilon)^T$ across arbitrary schedules and non-commuting bases, (b) pairing this with exact minimax perturbed Schur sink elimination (including the necessary $\frac{1}{1-\delta}$ core diagonal factor and explicit non-equivalence witness for $\delta > 0$), and (c) auditing the exact core-terminal structure of \texttt{H31} \texttt{sec:E5--E6} to derive reproducible six-term asymptotic ($X \to \infty$) sufficient degree bounds.
+\end{itemize}
+
+\section{Generalized Linear-Norm Theorem for Unperturbed Exchange Chains}\label{sec:unperturbed}
+
+Let $V$ be a finite-dimensional Hilbert space of dimension $r \ge 1$ with inner product $\langle \cdot, \cdot \rangle_V$ and norm $\|\cdot\|_V$. Consider a finite sequence (schedule) of $T_{\mathrm{inc}} \ge 0$ \emph{increase} steps and $T_{\mathrm{dec}} \ge 0$ \emph{decrease} steps arranged in an arbitrary interleaved order. For each decrease step $t \in \{1, \dots, T_{\mathrm{dec}}\}$, let $k(t) \in \{0, 1, \dots, T_{\mathrm{inc}}\}$ denote the number of increase steps executed strictly before decrease step $t$.
+
+At increase step $s \in \{1, \dots, T_{\mathrm{inc}}\}$, we are given a Hilbert space $W_s^{\mathrm{inc}}$ and a bounded linear map $\iota_s : W_s^{\mathrm{inc}} \to V$. At decrease step $t \in \{1, \dots, T_{\mathrm{dec}}\}$, we are given a Hilbert space $W_t^{\mathrm{dec}}$ and a bounded linear map $\pi_t : V \to W_t^{\mathrm{dec}}$. Starting from $(v_0, w^{\mathrm{inc}}, w^{\mathrm{dec}})$ in the orthogonal direct sum
+\[
+\mathcal{H} := V \oplus \Bigl(\bigoplus_{s=1}^{T_{\mathrm{inc}}} W_s^{\mathrm{inc}}\Bigr) \oplus \Bigl(\bigoplus_{t=1}^{T_{\mathrm{dec}}} W_t^{\mathrm{dec}}\Bigr),
+\]
+equipped with $\|(v_0, w^{\mathrm{inc}}, w^{\mathrm{dec}})\|_{\mathcal{H}}^2 := \|v_0\|_V^2 + \sum_{s=1}^{T_{\mathrm{inc}}} \|w_s^{\mathrm{inc}}\|^2 + \sum_{t=1}^{T_{\mathrm{dec}}} \|w_t^{\mathrm{dec}}\|^2$, the chain updates the ambient state $v \in V$ and produces outputs according to \texttt{H31} (\texttt{L15878--15904}):
+\begin{align}
+\text{Increase } s: &\quad (v,\; w_s^{\mathrm{inc}}) \longmapsto \bigl(w_s^{\mathrm{inc}},\; v + \iota_s w_s^{\mathrm{inc}}\bigr), \label{eq:inc}\\
+\text{Decrease } t: &\quad (v,\; w_t^{\mathrm{dec}}) \longmapsto \bigl(v,\; w_t^{\mathrm{dec}} - \pi_t v\bigr). \label{eq:dec}
+\end{align}
+Here the first output of \eqref{eq:inc} is the outgoing auxiliary vector $y_s^{\mathrm{inc}} = w_s^{\mathrm{inc}}$ and the second updates $v \leftarrow v + \iota_s w_s^{\mathrm{inc}}$; in \eqref{eq:dec}, $v$ continues unchanged and the outgoing auxiliary vector is $y_t^{\mathrm{dec}} = w_t^{\mathrm{dec}} - \pi_t v$. Let $B_{\mathrm{exch}} : \mathcal{H} \to \mathcal{H}$ denote the resulting global linear map sending $(v_0, w^{\mathrm{inc}}, w^{\mathrm{dec}}) \mapsto (y_0, y^{\mathrm{inc}}, y^{\mathrm{dec}})$.
+
+\begin{theorem}[Arbitrary-Schedule Linear Exchange Norm]\label{thm:linear_general}
+Suppose $\|\iota_s\|_{\mathrm{op}} \le M_{\mathrm{inc}}$ for all $s = 1, \dots, T_{\mathrm{inc}}$ and $\|\pi_t\|_{\mathrm{op}} \le M_{\mathrm{dec}}$ for all $t = 1, \dots, T_{\mathrm{dec}}$. Then for \emph{any} interleaving schedule $k : \{1, \dots, T_{\mathrm{dec}}\} \to \{0, \dots, T_{\mathrm{inc}}\}$ and \emph{any} ambient dimension $r \ge 1$ (without requiring $\iota_s, \pi_t$ to commute or share a basis),
+\begin{equation}\label{eq:general_cs}
+\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T_{\mathrm{inc}} M_{\mathrm{inc}}^2 + M_{\mathrm{dec}}^2 \sum_{t=1}^{T_{\mathrm{dec}}}\bigl(1 + k(t) M_{\mathrm{inc}}^2\bigr)}.
+\end{equation}
+In particular, in the unperturbed isometric/orthogonal-projection regime ($M_{\mathrm{inc}} = M_{\mathrm{dec}} = 1$) with $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$:
+\begin{enumerate}
+    \item For every interleaving schedule $k(t) \in \{0, \dots, T\}$,
+    \begin{equation}\label{eq:univ_lin}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T^2 + 2T} < T + 2.
+    \end{equation}
+    \item For the \texttt{H31} round-by-round schedule ($T = c_{\mathrm{cls}} J_0$ with $J_0 \ge 1$ rounds of $c_{\mathrm{cls}} \ge 1$ increases followed by $c_{\mathrm{cls}}$ decreases, so $k(t) = \lceil t/c_{\mathrm{cls}} \rceil c_{\mathrm{cls}}$),
+    \begin{equation}\label{eq:h31_sharp}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T + \frac{T(T + c_{\mathrm{cls}} + 2)}{2}} \le c_{\mathrm{cls}} J_0 + 2.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By induction on the steps of the schedule, because every increase step \eqref{eq:inc} adds $\iota_s w_s^{\mathrm{inc}}$ to $v$ with identity coefficient $I_V$ on $v$, and every decrease step \eqref{eq:dec} leaves $v$ identically unchanged, the state after $m$ increase steps is $v^{(m)} = v_0 + \sum_{s=1}^m \iota_s w_s^{\mathrm{inc}}$. Hence $B_{\mathrm{exch}}$ has the exact closed form
+\begin{equation}\label{eq:closed_form}
+y_0 = v_0 + \sum_{s=1}^{T_{\mathrm{inc}}} \iota_s w_s^{\mathrm{inc}}, \qquad y_s^{\mathrm{inc}} = w_s^{\mathrm{inc}}, \qquad y_t^{\mathrm{dec}} = w_t^{\mathrm{dec}} - \pi_t\!\left(v_0 + \sum_{s=1}^{k(t)} \iota_s w_s^{\mathrm{inc}}\right).
+\end{equation}
+Let $x = (v_0, w^{\mathrm{inc}}, w^{\mathrm{dec}}) \in \mathcal{H}$ with $\|x\|_{\mathcal{H}} \le 1$, and set $z := (B_{\mathrm{exch}} - I_{\mathcal{H}})x$. Then $z_s^{\mathrm{inc}} = 0$ for all $s$. By the triangle and Cauchy--Schwarz inequalities,
+\[
+\|z_0\|_V^2 \le \left(\sum_{s=1}^{T_{\mathrm{inc}}} M_{\mathrm{inc}} \|w_s^{\mathrm{inc}}\|\right)^2 \le T_{\mathrm{inc}} M_{\mathrm{inc}}^2 \sum_{s=1}^{T_{\mathrm{inc}}} \|w_s^{\mathrm{inc}}\|^2,
+\]
+and for each $t \in \{1, \dots, T_{\mathrm{dec}}\}$,
+\[
+\|z_t^{\mathrm{dec}}\|^2 \le M_{\mathrm{dec}}^2 \left(\|v_0\|_V + \sum_{s=1}^{k(t)} M_{\mathrm{inc}} \|w_s^{\mathrm{inc}}\|\right)^2 \le M_{\mathrm{dec}}^2\bigl(1 + k(t) M_{\mathrm{inc}}^2\bigr)\left(\|v_0\|_V^2 + \sum_{s=1}^{k(t)} \|w_s^{\mathrm{inc}}\|^2\right).
+\]
+Using $\|v_0\|_V^2 + \sum_{s=1}^{T_{\mathrm{inc}}} \|w_s^{\mathrm{inc}}\|^2 \le \|x\|_{\mathcal{H}}^2 \le 1$, summing over all blocks yields
+\[
+\|z\|_{\mathcal{H}}^2 = \|z_0\|_V^2 + \sum_{t=1}^{T_{\mathrm{dec}}} \|z_t^{\mathrm{dec}}\|^2 \le T_{\mathrm{inc}} M_{\mathrm{inc}}^2 + M_{\mathrm{dec}}^2 \sum_{t=1}^{T_{\mathrm{dec}}}\bigl(1 + k(t) M_{\mathrm{inc}}^2\bigr).
+\]
+By $\|B_{\mathrm{exch}}\| \le 1 + \|B_{\mathrm{exch}} - I_{\mathcal{H}}\|$, this proves \eqref{eq:general_cs}.
+
+For $M_{\mathrm{inc}} = M_{\mathrm{dec}} = 1$ and $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$, every schedule satisfies $k(t) \le T$, so $T + \sum_{t=1}^T (1+k(t)) \le T^2 + 2T < (T+1)^2$, proving \eqref{eq:univ_lin}. For the \texttt{H31} round-by-round schedule,
+\[
+\sum_{t=1}^T (1 + k(t)) = T + c_{\mathrm{cls}} \sum_{j=1}^{J_0} (j c_{\mathrm{cls}}) = T + \frac{T(T + c_{\mathrm{cls}})}{2} = \frac{T(T + c_{\mathrm{cls}} + 2)}{2},
+\]
+and $T + \frac{T(T+c_{\mathrm{cls}}+2)}{2} \le (T+1)^2 \iff T(T - c_{\mathrm{cls}}) + 2 \ge 2 > 0$, which holds for all $J_0 \ge 1, c_{\mathrm{cls}} \ge 1$ since $T = c_{\mathrm{cls}} J_0 \ge c_{\mathrm{cls}}$.
+\end{proof}
+
+\section{Gate-1 Part 1: Perturbation Stability under \texorpdfstring{$\opnorm{G_c - I_r} \le \varepsilon < 1$}{||G_c - I_r||_2 <= eps < 1}}\label{sec:gate1_exch}
+
+In \texttt{H31} (\texttt{L15861--15869}), the flag-adapted bases $U_c : \C^r \to V$ ($c = 1, \dots, c_{\mathrm{cls}}$) are approximated over the number field $E$ to approach orthonormality simultaneously at all archimedean embeddings. At finite approximation precision, $U_c$ is not orthonormal; instead, its Gram matrix $G_c := U_c^* U_c$ satisfies
+\begin{equation}\label{eq:gram_eps}
+\opnorm{G_c - I_r} \le \varepsilon < 1 \iff (1-\varepsilon) I_r \preceq G_c \preceq (1+\varepsilon) I_r.
+\end{equation}
+For each increase step $s$ (class $c(s)$, coordinate subset $S_s \subseteq \{1,\dots,r\}$ of size $d_s$, isometric injection $J_s : \C^{d_s} \to \C^r$), the coordinate inclusion is $\iota_s = U_{c(s)} J_s : \C^{d_s} \to V$. For each decrease step $t$ (class $c(t)$, coordinate subset $S_t$ of size $d_t$), the coordinate projection in basis $U_{c(t)}$ is the \emph{oblique} projection $\pi_t = J_t^* U_{c(t)}^{-1} : V \to \C^{d_t}$.
+
+A natural concern is whether finite basis perturbations induce an exponential factor $(1+\varepsilon)^T$ across $T$ steps. The next theorem proves that they do \emph{not}: because the ambient state $v$ is updated additively in $V$ without multiplicative rescaling, the condition-number factor enters only once.
+
+\begin{theorem}[Perturbed Exchange Operator Stability --- Gate-1 Part 1]\label{thm:gate1_exch}
+Assume \eqref{eq:gram_eps} holds for every class $c = 1, \dots, c_{\mathrm{cls}}$ with $0 \le \varepsilon < 1$. Then:
+\begin{enumerate}
+    \item Every inclusion and oblique coordinate projection satisfies
+    \[
+    \|\iota_s\|_{2 \to V} \le \sqrt{1+\varepsilon}, \qquad \|\pi_t\|_{V \to 2} \le \frac{1}{\sqrt{1-\varepsilon}}.
+    \]
+    \item For any schedule $(T_{\mathrm{inc}}, T_{\mathrm{dec}}, k)$ and any dimension $r \ge 1$, substituting $M_{\mathrm{inc}} = \sqrt{1+\varepsilon}$ and $M_{\mathrm{dec}} = (1-\varepsilon)^{-1/2}$ into \eqref{eq:general_cs} bounds $\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}}$. In particular, when $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$,
+    \begin{equation}\label{eq:gate1_amb}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T(1+\varepsilon) + \frac{1}{1-\varepsilon}\sum_{t=1}^{T}\bigl(1 + k(t)(1+\varepsilon)\bigr)} \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}\,(T + 2).
+    \end{equation}
+    \item If, in addition, the initial and final vectors in $V$ are expressed in perturbed bases $U_0, U_{\mathrm{fin}} : \C^r \to V$ satisfying $\opnorm{U_0^* U_0 - I_r} \le \varepsilon$ and $\opnorm{U_{\mathrm{fin}}^* U_{\mathrm{fin}} - I_r} \le \varepsilon$, then the coordinate-space operator $\widetilde{B}_{\mathrm{exch}} := \diag(U_{\mathrm{fin}}^{-1}, I, I)\,B_{\mathrm{exch}}\,\diag(U_0, I, I)$ satisfies
+    \begin{equation}\label{eq:gate1_coord}
+        \opnorm{\widetilde{B}_{\mathrm{exch}}} \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}\,\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le \frac{1+\varepsilon}{1-\varepsilon}\,(T + 2).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $w \in \C^{d_s}$, $\|\iota_s w\|_V^2 = w^* J_s^* G_{c(s)} J_s w \le (1+\varepsilon)\|J_s w\|_2^2 = (1+\varepsilon)\|w\|_2^2$, giving $\|\iota_s\|_{2 \to V} \le \sqrt{1+\varepsilon}$. For $v \in V$, set $\alpha := U_{c(t)}^{-1} v \in \C^r$; then $\|v\|_V^2 = \alpha^* G_{c(t)} \alpha \ge (1-\varepsilon)\|\alpha\|_2^2$, so $\|\pi_t v\|_2^2 = \|J_t^* \alpha\|_2^2 \le \|\alpha\|_2^2 \le (1-\varepsilon)^{-1}\|v\|_V^2$, giving $\|\pi_t\|_{V \to 2} \le (1-\varepsilon)^{-1/2}$.
+
+Substituting $M_{\mathrm{inc}} = \sqrt{1+\varepsilon}$ and $M_{\mathrm{dec}} = (1-\varepsilon)^{-1/2}$ into Theorem~\ref{thm:linear_general} yields the first inequality in \eqref{eq:gate1_amb}. Because $1+\varepsilon \le \frac{1+\varepsilon}{1-\varepsilon}$, $\frac{1}{1-\varepsilon} \le \frac{1+\varepsilon}{1-\varepsilon}$, and $k(t) \le T$, the radicand is bounded by $\frac{1+\varepsilon}{1-\varepsilon}(2T + T^2) < \frac{1+\varepsilon}{1-\varepsilon}(T+1)^2$. Since $1 \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}$, we obtain
+\[
+\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}(T+1) \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}(T+2).
+\]
+Finally, $\|U_0\|_{2 \to V} \le \sqrt{1+\varepsilon}$ and $\|U_{\mathrm{fin}}^{-1}\|_{V \to 2} \le (1-\varepsilon)^{-1/2}$, so submultiplicativity gives \eqref{eq:gate1_coord}.
+\end{proof}
+
+\begin{remark}[Empirical Confirmation vs.\ Naive Exponential Growth]
+In \texttt{paper\_b\_verify.py} (Part~2), at $r=4$, $c_{\mathrm{cls}}=3$, $J_0=20$ ($T=60$), and $\varepsilon = 0.75$, the naive exponential factor is $(1+\varepsilon)^T = 3.82 \times 10^{14}$, whereas the exact computed norms are $\opnorm{B_{\mathrm{exch}}} = 49.770 \le 164.037$ (ambient) and $\opnorm{\widetilde{B}_{\mathrm{exch}}} = 49.947 \le 434.000$ (coordinate-space).
+\end{remark}
+
+\section{Gate-1 Part 2: Exact and Perturbed Schur-Reduced Weighted Frames}\label{sec:schur}
+
+Consider a star-shaped core-and-sink coordinate map
+\[
+A = \begin{pmatrix} A_C \\ A_P \end{pmatrix} = \begin{pmatrix} B & -BH \\ 0 & I_p \end{pmatrix} \in \C^{(m_C + p) \times (d_C + p)},
+\]
+where $B \in \C^{m_C \times d_C}$ is the core map, $H \in \{0,1\}^{d_C \times p}$ has exactly one $1$ in each column $j$ at row $\hub(j) \in \{1,\dots,d_C\}$ (so $H H^* = \diag(m_1, \dots, m_{d_C})$ with $m_h = |\{j : \hub(j)=h\}|$), and $W = \diag(W_C, W_P)$ with $W_C \succ 0$ and $W_P = \diag(w_1, \dots, w_p) \succ 0$. Set $S := B^* W_C B \succeq 0$.
+
+\begin{theorem}[Perturbed Schur Complement Sink Reduction --- \texttt{C05-T02} + Gate-1 Part 2]\label{thm:schur}
+Let $\delta \in [0, 1)$.
+\begin{enumerate}
+    \item \emph{(Exact equivalence for the uniform margin $(1-\delta)I$.)} The $(d_C+p) \times (d_C+p)$ strict frame inequality $(1-\delta)I - A^* W A \succ 0$ holds \textbf{if and only if}
+    \begin{equation}\label{eq:schur_red}
+        0 \prec W_P \prec (1-\delta) I_p \qquad \text{and} \qquad B^* W_C B \prec D_\delta^{-1},
+    \end{equation}
+    where $D_\delta \in \R^{d_C \times d_C}$ is the positive diagonal matrix with entries
+    \begin{equation}\label{eq:D_delta}
+        (D_\delta)_{hh} := \frac{1}{1-\delta} + \sum_{j:\,\hub(j)=h} \frac{1}{1 - \delta - w_j} \qquad (h = 1, \dots, d_C).
+    \end{equation}
+    \item \emph{(Minimax equivalence vs.\ fixed-$G$ non-necessity for $\delta > 0$.)} Condition \eqref{eq:schur_red} is \emph{minimax necessary and sufficient} for $G - A^* W A \succ 0$ to hold simultaneously for all Hermitian $G$ in the closed ball $\opnorm{G - I} \le \delta$ (since $(1-\delta)I$ belongs to the ball). At $\delta = 0$, the unique matrix in the ball is $G = I$ and equivalence holds. For every $\delta \in (0, 1)$, however, \eqref{eq:schur_red} is \emph{not} necessary for a fixed $G$ in the ball: for example, at $\delta = 1/5$ with $d_C = p = 1$, $H = B = [1]$, $W_C = [1/100]$, $W_P = [17/20]$, and $G = (6/5)I$, one has $G - A^* W A = \bigl[\begin{smallmatrix} 119/100 & 1/100 \\ 1/100 & 34/100 \end{smallmatrix}\bigr] \succ 0$ (determinant $809/2000 > 0$), while $W_P = 17/20 \not< 4/5 = 1-\delta$.
+    \item \emph{(Necessity of the core $\frac{1}{1-\delta}$ term.)} Replacing $D_\delta$ by $I_{d_C} + H((1-\delta)I_p - W_P)^{-1} H^*$ (omitting $\frac{1}{1-\delta}$ on the core diagonal) is unsound when $G$ perturbs the core block.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Observe that
+\[
+(1-\delta)I - A^* W A = \begin{pmatrix} (1-\delta)I_{d_C} & 0 \\ 0 & (1-\delta)I_p - W_P \end{pmatrix} - \begin{pmatrix} I_{d_C} \\ -H^* \end{pmatrix} S \begin{pmatrix} I_{d_C} & -H \end{pmatrix}.
+\]
+If $(1-\delta)I - A^* W A \succ 0$, its lower-right principal block $(1-\delta)I_p - W_P - H^* S H \succ 0$; since $H^* S H \succeq 0$, this forces $M_P := (1-\delta)I_p - W_P \succ 0$, i.e., $0 < w_j < 1-\delta$ for all $j$.
+
+Conversely, assuming $M_P \succ 0$, apply congruence by the invertible matrix $\diag((1-\delta)^{-1/2} I_{d_C}, M_P^{-1/2})$:
+\[
+(1-\delta)I - A^* W A \succ 0 \iff I_{d_C + p} - X^* X \succ 0, \qquad X := S^{1/2}\bigl[(1-\delta)^{-1/2} I_{d_C},\; -H M_P^{-1/2}\bigr].
+\]
+Because $X^* X$ and $X X^*$ share the same nonzero eigenvalues~\cite{horn2012matrix}, $I - X^* X \succ 0 \iff X X^* \prec I_{d_C}$. Direct expansion gives $X X^* = S^{1/2} D_\delta S^{1/2}$, where $D_\delta = \frac{1}{1-\delta} I_{d_C} + H M_P^{-1} H^*$ is diagonal with entries \eqref{eq:D_delta}. Since $D_\delta \succ 0$, $S^{1/2} D_\delta S^{1/2} \prec I_{d_C} \iff D_\delta^{1/2} S D_\delta^{1/2} \prec I_{d_C} \iff S \prec D_\delta^{-1}$, proving Part~1.
+
+For Part~2, $\opnorm{G - I} \le \delta \implies G \succeq (1-\delta)I$, so $(1-\delta)I - A^* W A \succ 0 \implies G - A^* W A \succ 0$; conversely, since $(1-\delta)I$ lies in the ball $\opnorm{G - I} \le \delta$, holding for all $G$ in the ball implies $(1-\delta)I - A^* W A \succ 0$ and hence \eqref{eq:schur_red}. At $\delta = 0$, the ball is $\{I\}$, so equivalence holds. For $\delta = 1/5 > 0$, taking $d_C = p = 1$, $B = H = [1]$, $W_C = [1/100]$, $W_P = [17/20]$, and $G = (6/5)I$ yields $A = \bigl[\begin{smallmatrix} 1 & -1 \\ 0 & 1 \end{smallmatrix}\bigr]$, $A^* W A = \bigl[\begin{smallmatrix} 1/100 & -1/100 \\ -1/100 & 86/100 \end{smallmatrix}\bigr]$, and $G - A^* W A = \bigl[\begin{smallmatrix} 119/100 & 1/100 \\ 1/100 & 34/100 \end{smallmatrix}\bigr]$, which has positive leading minor $119/100 > 0$ and exact determinant $(119 \cdot 34 - 1)/10000 = 809/2000 > 0$, hence $G - A^* W A \succ 0$, whereas $W_P = 17/20 \not< 4/5 = 1 - \delta$. For Part~3, take a single core coordinate with $m_h = 0$, $B = [1]$, $\delta = 1/5$, and $w_C = 9/10$: the naive matrix without $\frac{1}{1-\delta}$ yields $D^{-1} = 1 > w_C$, falsely certifying $(1-\delta) - w_C = -1/10 < 0$. Both witnesses are verified in exact $\Q$-rational arithmetic in \texttt{paper\_b\_verify.py} (Part~3).
+\end{proof}
+
+\begin{corollary}[Continuous Perturbation Cost in Weighted Frame Bounds]\label{cor:weight_shift}
+If $(W_C, W_P)$ satisfies the unperturbed ($\delta = 0$) frame inequality $A^* W A \prec I$, then the rescaled weights $(\widetilde{W}_C, \widetilde{W}_P) := ((1-\delta)W_C, (1-\delta)W_P)$ satisfy \eqref{eq:schur_red} for every $\delta \in (0, 1)$, increasing the weighted log-metric cost $-\frac{1}{2}\sum_i R_i \ln w_i$ by \emph{exactly} $\frac{R_C + R_P}{2} \ln\frac{1}{1-\delta}$.
+\end{corollary}
+
+\section{Application to \texttt{H31} (\texttt{sec:E5--E6}) and Asymptotic \texorpdfstring{$N_{\mathrm{est}}$}{N_est} Budgets}\label{sec:h31}
+
+\subsection{Exact Core--Terminal Audit of \texttt{lem:E-lines} and \texttt{cor:E-localize}}
+Auditing \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{L15454--15531} and \texttt{L15912--15963}) reveals two structural nuances beyond a naive single-sink model:
+\begin{enumerate}
+    \item In \texttt{lem:E-lines} (\texttt{L15454--15478}), the pure-null packet $D_H$ has zero limiting dispersion (\texttt{C05-T03}), \emph{but its row lies in the core $C$ rather than $P$} because Comparison~1 feeds the continuing line.
+    \item In \texttt{cor:E-localize} (\texttt{L15522--15526}), a localized sink invokes an auxiliary $(0, L)$ \texttt{lem:E-lines} source (adding 3 core packets and 2 terminal sinks) before feeding the final terminal sink.
+\end{enumerate}
+Consequently, each auxiliary line in \texttt{sec:E6} (one localized source plus one localized sink) comprises \textbf{7 core packets} (5 non-null, 2 pure-null $D_H$) and \textbf{6 terminal sink hubs}. Placing $D_H$ and the auxiliary $(0, L)$ source inside $C$ preserves $A_C = [B, -BH]$, $A_P = [0, I_p]$ identically (verified by exact $\Q$-rational $LDL^T$ on the $8 \times 8$ core + 6-hub, $|P|=12$ map in \texttt{paper\_b\_verify.py}, Part~3, matching 9/9 feasible/infeasible test cases).
+
+Combining Theorem~\ref{thm:gate1_exch} with the parallel \texttt{cor:E-localize} comparison wrapper---where each step $(x,y) \mapsto (x, y-x)$ acts purely coordinate-wise on scalar lines (independent of $U_c$, with exact norm $\varphi = (1+\sqrt{5})/2$ and depth $\le 4$)---and the $m_0$-component summation map (\texttt{L15954--15963}, using perturbed component bases, factor $\sqrt{1+m_0}$), the full core operator satisfies
+\[
+\opnorm{B} \le \sqrt{1+m_0}\,\varphi^4 \frac{1+\varepsilon}{1-\varepsilon}\,(c_{\mathrm{cls}} J_0 + 2)
+\]
+(reducing to $\sqrt{1+m_0}\,\varphi^4 (c_{\mathrm{cls}} J_0 + 2)$ in the orthonormal limit $\varepsilon = 0$), where the cluster component count $m_0$ satisfies the proved conservative bound $1 < m_0 \le e = [E:\Q]$ ($e \le 5184$ for \texttt{X/E}, $e \le 144$ for \texttt{X/Z}, and $e \le 24$ for \texttt{D}),
+independent of $K$ and $n$, and linear in $J_0$.
+
+\subsection{Asymptotic (\texorpdfstring{$X \to \infty$}{X -> inf}) Numerical \texorpdfstring{$N_{\mathrm{est}}$}{N_est} Budgets}
+In the asymptotic $X \to \infty$ orthonormal-basis regime of \texttt{prop:E-presentation}---combining Theorem~\ref{thm:linear_general}, Theorem~\ref{thm:schur} (\texttt{C05-T02}), zero pure-null limiting dispersion (\texttt{C05-T03}), and exact convex integer-step residual minimization with duplicate-step removal (\texttt{C05-T04})---the metric term $E_{\mathrm{met}}$ is strictly increasing in $m_0$. Evaluating at the proved conservative branch upper bounds $m_0 = e$ ($5184$ for \texttt{X/E}, $144$ for \texttt{X/Z}, and $24$ for \texttt{D}) therefore gives a worst-case model estimate over every admissible component count $1 < m_0 \le e$ simultaneously; the resulting numerical estimates of candidate sufficient even degrees $N_{\mathrm{est}}$ are summarized in Table~\ref{tab:nmin}. Because $m_0$ enters $E_{\mathrm{met}}$ only logarithmically through $\ln\sqrt{1+m_0}$, replacing the excluded v1.1 calculation at $m_0=1$ with $m_0 \le e$ shifts $N_{\mathrm{est}}$ by only $+5.1\%$ (\texttt{D}), $+9.8\%$ (\texttt{X/Z}), and $+22.2\%$ (\texttt{X/E}). By Theorem~\ref{thm:gate1_exch} and Corollary~\ref{cor:weight_shift}, choosing finite basis-approximation tolerances $\varepsilon = \delta = 10^{-6}$ shifts $\ln\opnorm{B}$ by $1.00 \times 10^{-6}$ and the per-unit weight cost by $5.00 \times 10^{-7}$ (\texttt{paper\_b\_verify.log}, Part~4), indicating the size of the perturbation terms; the numerical margins in Table~\ref{tab:sixterms} do not certify this finite-tolerance choice.
+
+\begin{table}[t]
+\centering
+\caption{Numerical estimates of candidate sufficient even degrees $N_{\mathrm{est}}$ in the stated asymptotic $X \to \infty$ limit-regime budget (\texttt{C05-T02/T03/T04} + \texttt{G06-T01}, with $c_{\mathrm{cls}} = 3$, proved conservative upper bounds $m_0 \le e$ per branch, and conservative \texttt{L15474} packet mass $2 Z_{\max} R_1$; reproduced standalone in \texttt{paper\_\allowbreak b\_\allowbreak verify.py}). ``---'' / N/A indicates no baseline $N_{\mathrm{full}}$ was computed for \texttt{X/E} in \texttt{G02}. Dispersion-only baselines were $4.26\times 10^9$ (\texttt{X/Z}) and $6.02\times 10^{11}$ (\texttt{D}); approximate ratios relative to $N_{\mathrm{full}}$ are $4.31837747\times 10^8\times$ ($8.635$ decimal orders) for \texttt{X/Z} and $7.81689700\times 10^{10}\times$ ($10.893$ decimal orders) for \texttt{D}. Because baseline and refined budgets reflect different dispersion/metric models and rely on the qualitative $X \to \infty$ limit of \texttt{prop:E-presentation} (\texttt{cor:E3extend} remains \texttt{OPEN}), these estimates are conditional on the stated limit-regime accounting and are not certified interval bounds.}
+\label{tab:nmin}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrlr@{}}
+\toprule
+\textbf{Branch} & $m_0 \le e$ & $e_{\max}$ & \textbf{Baseline $N_{\mathrm{full}}$} & \textbf{New $N_{\mathrm{est}}$} & $(J_0, K)$ & \textbf{Collapse} & \textbf{Regime} \\
+\midrule
+\texttt{X/E} & $5184$ & $0.07182$ & --- & $1{,}202{,}392$ & $(4,\; 120{,}284)$ & N/A & $X \to \infty$ \\
+\texttt{X/Z} & $144$  & $0.00698$ & $1.23 \times 10^{16}$ & $28{,}482{,}920$ & $(10,\; 2{,}935{,}969)$ & $4.32 \times 10^8\times$ & $X \to \infty$ \\
+\texttt{D}   & $24$   & $0.00234$ & $2.05 \times 10^{19}$ & $262{,}252{,}400$ & $(16,\; 41{,}784{,}092)$ & $7.82 \times 10^{10}\times$ & $X \to \infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Numerical six-term normalized error budget (divided once by $eJ$, $J=N(N+1)(N+2)/6$) at the candidate degrees in Table~\ref{tab:nmin}. Part~4 of \texttt{paper\_b\_verify.py} uses rational interval arithmetic for selected constants but evaluates the tail and remaining arithmetic using floating point. Positive displayed margins are numerical diagnostics only; no rigorous interval enclosure of the complete sum is provided.}
+\label{tab:sixterms}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Branch & $E_{\mathrm{tr}}$ & $E_{\mathrm{clip}}$ & $E_{\mathrm{res}}$ & $E_{\mathrm{disp}}$ & $E_{\mathrm{met}}$ & $E_{\mathrm{loc}}$ & $E_{\mathrm{tot}}$ & $e_{\max}$ & Margin \\
+\midrule
+\texttt{X/E} & $0.034756$ & $0.007529$ & $0.001290$ & $0.000036$ & $0.027468$ & $0.000741$ & $0.071819995$ & $0.07182$ & $+4.71\times 10^{-9}$ \\
+\texttt{X/Z} & $0.002872$ & $0.001205$ & $0.000112$ & $0.000003$ & $0.002706$ & $0.000082$ & $0.006980000$ & $0.00698$ & $+2.26\times 10^{-10}$ \\
+\texttt{D}   & $0.001258$ & $0.000335$ & $0.000027$ & $0.000001$ & $0.000698$ & $0.000022$ & $0.002340000$ & $0.00234$ & $+4.52\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Explicit Limitations and Exclusions}\label{sec:limits}
+
+\begin{enumerate}
+    \item \textbf{Asymptotic vs.\ Finite-$X$ Scope (\texttt{cor:E3extend} is \texttt{OPEN}):} While Theorems~\ref{thm:linear_general}, \ref{thm:gate1_exch}, and \ref{thm:schur} are unconditional linear-algebraic theorems, their substitution into \texttt{H31} (\texttt{G06-C01}) relies on the $X \to \infty$ limit of \texttt{prop:E-presentation} in which pure-null leaf dispersion vanishes (\texttt{C05-T03}). Because \texttt{H31:cor:E3extend} (\texttt{L14629}) gives qualitative convergence without an effective finite-$X$ rate, converting Table~\ref{tab:nmin} into a fully explicit finite-$X$ certificate remains \texttt{OPEN}.
+    \item \textbf{Sufficiency vs.\ Minimality and Compute:} Every $N_{\mathrm{est}}$ in Table~\ref{tab:nmin} is a \emph{numerically proposed} sufficient degree for the stated error budget. Rigorous interval certification of the complete six-term sum is open. The estimates are neither bounds on the minimal possible $N$ nor measures of runtime or external compute resources.
+    \item \textbf{Exclusion of \texttt{Loop 4b} ($m_0 = 1$) and Proved $m_0 \le e$ Accounting:} Earlier exploratory notes considered dropping \texttt{H31:cor:E-localize} by assuming $m_0 = 1$ connected component. Auditing \texttt{L15505--15509} showed that central complex conjugation in CM/abelian Galois clusters forces $m_0 = k > 1$; hence $m_0=1$ is excluded both structurally (retaining \texttt{cor:E-localize}) and numerically (all bounds in Tables~\ref{tab:nmin}--\ref{tab:sixterms} are recomputed at the proved conservative upper bounds $m_0 \le e$, namely $5184, 144, 24$, resolving an internal inconsistency present in v1.1).
+    \item \textbf{Formalization Scope (\texttt{lean/docs/385.md}):} Per OpenAI's official Lean scope note~\cite{openai2026lean385} (commit \texttt{b114a05}), the Lean formalization of Beal's conjecture follows a different route and does \emph{not} cover \texttt{H31}~\cite{openai2026h31}. The present note provides analytical proofs and exact Python/rational verification for its own linear-algebraic and frame-theoretic results, not a Lean formalization of \texttt{H31}.
+\end{enumerate}
+
+\section*{Reproducibility}
+The proofs above are accompanied by numerical perturbation tests, exact $\Q$-rational Schur checks, counterexample witnesses, and sensitivity calculations in \texttt{paper\_b\_verify.py} (log \texttt{paper\_b\_verify.log}, exit~0) with source locators in the public \texttt{claims.tsv}.
+
+\bibliographystyle{plain}
+\bibliography{PAPER_B_BIBLIOGRAPHY}
+
+\end{document}

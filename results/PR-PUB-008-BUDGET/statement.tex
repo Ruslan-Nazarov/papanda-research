@@ -1,0 +1,37 @@
+\subsection{Asymptotic (\texorpdfstring{$X \to \infty$}{X -> inf}) Numerical \texorpdfstring{$N_{\mathrm{est}}$}{N_est} Budgets}
+In the asymptotic $X \to \infty$ orthonormal-basis regime of \texttt{prop:E-presentation}---combining Theorem~\ref{thm:linear_general}, Theorem~\ref{thm:schur} (\texttt{C05-T02}), zero pure-null limiting dispersion (\texttt{C05-T03}), and exact convex integer-step residual minimization with duplicate-step removal (\texttt{C05-T04})---the metric term $E_{\mathrm{met}}$ is strictly increasing in $m_0$. Evaluating at the proved conservative branch upper bounds $m_0 = e$ ($5184$ for \texttt{X/E}, $144$ for \texttt{X/Z}, and $24$ for \texttt{D}) therefore gives a worst-case model estimate over every admissible component count $1 < m_0 \le e$ simultaneously; the resulting numerical estimates of candidate sufficient even degrees $N_{\mathrm{est}}$ are summarized in Table~\ref{tab:nmin}. Because $m_0$ enters $E_{\mathrm{met}}$ only logarithmically through $\ln\sqrt{1+m_0}$, replacing the excluded v1.1 calculation at $m_0=1$ with $m_0 \le e$ shifts $N_{\mathrm{est}}$ by only $+5.1\%$ (\texttt{D}), $+9.8\%$ (\texttt{X/Z}), and $+22.2\%$ (\texttt{X/E}). By Theorem~\ref{thm:gate1_exch} and Corollary~\ref{cor:weight_shift}, choosing finite basis-approximation tolerances $\varepsilon = \delta = 10^{-6}$ shifts $\ln\opnorm{B}$ by $1.00 \times 10^{-6}$ and the per-unit weight cost by $5.00 \times 10^{-7}$ (\texttt{paper\_b\_verify.log}, Part~4), indicating the size of the perturbation terms; the numerical margins in Table~\ref{tab:sixterms} do not certify this finite-tolerance choice.
+
+\begin{table}[t]
+\centering
+\caption{Numerical estimates of candidate sufficient even degrees $N_{\mathrm{est}}$ in the stated asymptotic $X \to \infty$ limit-regime budget (\texttt{C05-T02/T03/T04} + \texttt{G06-T01}, with $c_{\mathrm{cls}} = 3$, proved conservative upper bounds $m_0 \le e$ per branch, and conservative \texttt{L15474} packet mass $2 Z_{\max} R_1$; reproduced standalone in \texttt{paper\_\allowbreak b\_\allowbreak verify.py}). ``---'' / N/A indicates no baseline $N_{\mathrm{full}}$ was computed for \texttt{X/E} in \texttt{G02}. Dispersion-only baselines were $4.26\times 10^9$ (\texttt{X/Z}) and $6.02\times 10^{11}$ (\texttt{D}); approximate ratios relative to $N_{\mathrm{full}}$ are $4.31837747\times 10^8\times$ ($8.635$ decimal orders) for \texttt{X/Z} and $7.81689700\times 10^{10}\times$ ($10.893$ decimal orders) for \texttt{D}. Because baseline and refined budgets reflect different dispersion/metric models and rely on the qualitative $X \to \infty$ limit of \texttt{prop:E-presentation} (\texttt{cor:E3extend} remains \texttt{OPEN}), these estimates are conditional on the stated limit-regime accounting and are not certified interval bounds.}
+\label{tab:nmin}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrlr@{}}
+\toprule
+\textbf{Branch} & $m_0 \le e$ & $e_{\max}$ & \textbf{Baseline $N_{\mathrm{full}}$} & \textbf{New $N_{\mathrm{est}}$} & $(J_0, K)$ & \textbf{Collapse} & \textbf{Regime} \\
+\midrule
+\texttt{X/E} & $5184$ & $0.07182$ & --- & $1{,}202{,}392$ & $(4,\; 120{,}284)$ & N/A & $X \to \infty$ \\
+\texttt{X/Z} & $144$  & $0.00698$ & $1.23 \times 10^{16}$ & $28{,}482{,}920$ & $(10,\; 2{,}935{,}969)$ & $4.32 \times 10^8\times$ & $X \to \infty$ \\
+\texttt{D}   & $24$   & $0.00234$ & $2.05 \times 10^{19}$ & $262{,}252{,}400$ & $(16,\; 41{,}784{,}092)$ & $7.82 \times 10^{10}\times$ & $X \to \infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Numerical six-term normalized error budget (divided once by $eJ$, $J=N(N+1)(N+2)/6$) at the candidate degrees in Table~\ref{tab:nmin}. Part~4 of \texttt{paper\_b\_verify.py} uses rational interval arithmetic for selected constants but evaluates the tail and remaining arithmetic using floating point. Positive displayed margins are numerical diagnostics only; no rigorous interval enclosure of the complete sum is provided.}
+\label{tab:sixterms}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Branch & $E_{\mathrm{tr}}$ & $E_{\mathrm{clip}}$ & $E_{\mathrm{res}}$ & $E_{\mathrm{disp}}$ & $E_{\mathrm{met}}$ & $E_{\mathrm{loc}}$ & $E_{\mathrm{tot}}$ & $e_{\max}$ & Margin \\
+\midrule
+\texttt{X/E} & $0.034756$ & $0.007529$ & $0.001290$ & $0.000036$ & $0.027468$ & $0.000741$ & $0.071819995$ & $0.07182$ & $+4.71\times 10^{-9}$ \\
+\texttt{X/Z} & $0.002872$ & $0.001205$ & $0.000112$ & $0.000003$ & $0.002706$ & $0.000082$ & $0.006980000$ & $0.00698$ & $+2.26\times 10^{-10}$ \\
+\texttt{D}   & $0.001258$ & $0.000335$ & $0.000027$ & $0.000001$ & $0.000698$ & $0.000022$ & $0.002340000$ & $0.00234$ & $+4.52\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+

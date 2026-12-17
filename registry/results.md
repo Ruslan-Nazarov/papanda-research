@@ -60,6 +60,17 @@ Each page carries a frozen source extract and proof route. Publication is separa
 | [PR-ODE-CE-001](../results/PR-ODE-CE-001/README.md) | Mixed rational–logarithmic primitive does not exclude rational first integrals | Cycle I |
 | [PR-ODE-CE-002](../results/PR-ODE-CE-002/README.md) | A linear ODE can have genus-one generic level curves | Cycle I |
 
+| [PR-PUB-007-AUDIT](../results/PR-PUB-007-AUDIT/README.md) | Dependency audit: line coverage is not graph compression | PUB-007 |
+| [PR-PUB-007-STOP](../results/PR-PUB-007-STOP/README.md) | Multiplicative direct-vector calibration obstruction | PUB-007 |
+| [PR-PUB-008-EXCHANGE](../results/PR-PUB-008-EXCHANGE/README.md) | Arbitrary-schedule linear exchange norm | PUB-008 |
+| [PR-PUB-008-PERTURB](../results/PR-PUB-008-PERTURB/README.md) | Perturbed exchange operator stability | PUB-008 |
+| [PR-PUB-008-SCHUR](../results/PR-PUB-008-SCHUR/README.md) | Perturbed Schur complement sink reduction | PUB-008 |
+| [PR-PUB-008-BUDGET](../results/PR-PUB-008-BUDGET/README.md) | Conditional numerical spectral-height degree estimates | PUB-008 |
+| [PR-PUB-009-ORBIT](../results/PR-PUB-009-ORBIT/README.md) | Exact ambient orbit-width formula | PUB-009 |
+| [PR-PUB-009-RIGIDITY](../results/PR-PUB-009-RIGIDITY/README.md) | Exact prime-power rigidity criterion | PUB-009 |
+| [PR-PUB-009-EQUAL](../results/PR-PUB-009-EQUAL/README.md) | Equal multipliers: capacity bottleneck and exact rate | PUB-009 |
+| [PR-PUB-009-VARIABLE](../results/PR-PUB-009-VARIABLE/README.md) | Quantitative exponential bounds for variable multipliers | PUB-009 |
+
 ## Derivative expositions (not additional result IDs)
 
 - [SCI-001 v0.2](../publications/SCI-001/README.md) — exposition of PR-PUB-006-THM-CRITERION; public discussion draft deposited.

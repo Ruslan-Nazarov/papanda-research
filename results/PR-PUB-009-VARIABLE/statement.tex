@@ -1,0 +1,29 @@
+\begin{theorem}[Quantitative exponential bounds for variable multipliers]\label{thm:variable}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ satisfy \textup{(R1)--(R2)} in a prime-power base $q = p^e$, and suppose there exists $d_1 \in R$ with $|a_{d_1}| \ge 2$. Pick any $d_0 \in R \setminus \{d_1\}$ and let $\Delta \neq 0$ be as in \eqref{eq:Delta}.
+
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Universal $3$-block lower bound:} Pick any prime $\pi \mid a_{d_1}$ \textup{(}necessarily $\pi \neq p$\textup{)}, and set $v_1 := v_\pi(a_{d_1}) \ge 1$, $v_0 := v_\pi(a_{d_0}) \ge 0$, $\tilde{v} := v_0 + 2v_1$, $\nu := v_\pi(\Delta) \ge 0$, and $c_1 := \lfloor (\nu + v_1)/\tilde{v} \rfloor$. Then there exists $C_* = C_*(\mathcal{H})$ such that for all $n \ge 3(c_1 + 1)$, on the linear horizon $\ell(n) := \lceil \frac{n}{3}\log_q |a_{d_0} a_{d_1}^2| \rceil + C_*$,
+  \begin{equation}\label{eq:3block}
+    W(n, \ell(n)) \ge \frac{1}{\varphi(q)} 3^{\lfloor n/3 \rfloor - c_1} = \Omega\bigl(3^{n/3}\bigr) \approx \Omega(1.4422^n).
+  \end{equation}
+
+  \item[\textup{(b)}] \textbf{$t_\pi$-bonacci lower bound:} Suppose further that $|a_{d_0}| \neq |a_{d_1}|$ and there exists a prime $\pi \mid a_{d_1}$ with $\pi \nmid a_{d_0}$ \textup{(}this holds automatically whenever $|a_{d_0}| = 1$ and $|a_{d_1}| \ge 2$\textup{)}. Set $c_2 := \lfloor \nu / v_1 \rfloor$ and
+  \begin{equation}\label{eq:tpi}
+    t_\pi := \begin{cases}
+      \pi, & \text{if } q \equiv a_{d_0} \pmod\pi, \\
+      \ord_\pi(q a_{d_0}^{-1}), & \text{if } q \not\equiv a_{d_0} \pmod\pi.
+    \end{cases}
+  \end{equation}
+  Then $t_\pi \ge 2$, and there exists $C_* = C_*(\mathcal{H})$ such that for all $n \ge c_2 + 1$, on the linear horizon $\ell(n) := \lceil n \log_q \max(|a_{d_0}|, |a_{d_1}|) \rceil + C_*$,
+  \begin{equation}\label{eq:tbonacci}
+    W(n, \ell(n)) \ge \frac{1}{\varphi(q)} T_{t_\pi}(n - c_2) = \Omega(\rho_{t_\pi}^n) \ge \Omega(\varphi^n),
+  \end{equation}
+  where $T_t(m)$ is the number of compositions of $m$ with parts in $\{1, \dots, t\}$ and $\rho_t \in [\varphi, 2)$ is the unique positive root of $x^t = x^{t-1} + \dots + x + 1$.
+
+  \item[\textup{(c)}] \textbf{Entropy-capacity upper bound:} If $|R| = 2$ with $|a_{d_0}| = 1$ and $|a_{d_1}| \ge 2$, then
+  \begin{equation}\label{eq:entropy}
+    \limsup_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) \le \max_{\alpha \in [0, 1]} \min\bigl(H(\alpha),\; \alpha \log |a_{d_1}|\bigr),
+  \end{equation}
+  where $H(\alpha) = -\alpha \log \alpha - (1 - \alpha)\log(1 - \alpha)$.
+\end{enumerate}
+\end{theorem}

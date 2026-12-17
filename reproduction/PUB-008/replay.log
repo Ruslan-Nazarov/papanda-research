@@ -1,0 +1,56 @@
+==============================================================================
+PART 1: THEOREM 2.1 — UNPERTURBED ARBITRARY-SCHEDULE EXCHANGE NORM
+==============================================================================
+  Round (r=4, c=3, J0= 2, T= 6): ||B_exch||_2 =  6.1331 <= CS =  7.2450 <= T+2 =   8.0  [PASS]
+  Round (r=4, c=3, J0=10, T=30): ||B_exch||_2 = 21.3791 <= CS = 24.5584 <= T+2 =  32.0  [PASS]
+  Round (r=4, c=3, J0=20, T=60): ||B_exch||_2 = 40.4560 <= CS = 45.8330 <= T+2 =  62.0  [PASS]
+  At c_cls=3, J0=20 (2T=120): 2^120 = 1.329227995784916e+36, phi^120 = 1.198165554202498e+25  [VERIFIED]
+  Arbitrary (r=5, T_inc=18, T_dec=17): ||B_exch||_2 = 11.7380 <= CS = 13.9228  [PASS]
+
+==============================================================================
+PART 2: THEOREM 3.1 — GATE-1 PERTURBED EXCHANGE NORM (||G_c - I_r||_2 <= eps < 1)
+==============================================================================
+  eps=0.01, T=15: amb= 11.855 <=  17.171 | coord= 11.855 <=  17.343 (vs (1+eps)^T=1.16e+00)  [PASS]
+  eps=0.01, T=60: amb= 40.457 <=  62.623 | coord= 40.457 <=  63.253 (vs (1+eps)^T=1.82e+00)  [PASS]
+  eps=0.10, T=15: amb= 11.883 <=  18.794 | coord= 11.888 <=  20.778 (vs (1+eps)^T=4.18e+00)  [PASS]
+  eps=0.10, T=60: amb= 40.557 <=  68.544 | coord= 40.560 <=  75.778 (vs (1+eps)^T=3.04e+02)  [PASS]
+  eps=0.50, T=15: amb= 12.713 <=  29.445 | coord= 12.847 <=  51.000 (vs (1+eps)^T=4.38e+02)  [PASS]
+  eps=0.50, T=60: amb= 43.378 <= 107.387 | coord= 43.449 <= 186.000 (vs (1+eps)^T=3.68e+10)  [PASS]
+  eps=0.75, T=15: amb= 14.746 <=  44.978 | coord= 15.169 <= 119.000 (vs (1+eps)^T=4.42e+03)  [PASS]
+  eps=0.75, T=60: amb= 49.770 <= 164.037 | coord= 49.947 <= 434.000 (vs (1+eps)^T=3.82e+14)  [PASS]
+
+==============================================================================
+PART 3: THEOREM 4.1 — GATE-1 PERTURBED SCHUR REDUCTION (EXACT Q-RATIONAL)
+==============================================================================
+  Case 1/9 (delta=0  , wC=1/20 ): full_PD=True , schur_PD=True   [PASS]
+  Case 2/9 (delta=1/10, wC=1/20 ): full_PD=True , schur_PD=True   [PASS]
+  Case 3/9 (delta=1/5, wC=1/25 ): full_PD=True , schur_PD=True   [PASS]
+  Case 4/9 (delta=1/5, wC=1/3  ): full_PD=False, schur_PD=False  [PASS]
+  Case 5/9 (delta=1/5, wC=1/50 ): full_PD=False, schur_PD=False  [PASS]
+  Case 6/9 (delta=1/4, wC=1/30 ): full_PD=True , schur_PD=True   [PASS]
+  Case 7/9 (delta=1/2, wC=1/100): full_PD=True , schur_PD=True   [PASS]
+  Case 8/9 (delta=1/2, wC=1/5  ): full_PD=False, schur_PD=False  [PASS]
+  Case 9/9 (delta=3/4, wC=1/200): full_PD=True , schur_PD=True   [PASS]
+  [PUB-C06 Non-equivalence witness] delta=1/5, G=(6/5)I, W_C=1/100, W_P=17/20:
+    G - A*WA = [[119/100, 1/100], [1/100, 34/100]], det = 809/2000 > 0, PD=True, W_P < 4/5 is False  [PASS]
+  [Core 1/(1-delta) necessity] m_h=0, delta=1/5, w_C=9/10: naive_D accepts, true PD=False  [PASS]
+
+==============================================================================
+PART 4: H31 (sec:E5-E6) STANDALONE 6-TERM BUDGET & PERTURBATION SENSITIVITY
+==============================================================================
+  Branch X/E (m0<=5184) | N=1,202,392 (J0=4, K=120,284, M_req=6,463,175, ||B||<=6909.60) | Reduction: N/A (no baseline N_full)
+    6 terms: E_tr=0.034756, E_clip=0.007529, E_res=0.001290, E_disp=0.000036, E_met=0.027468, E_loc=0.000741
+    TOTAL = 0.071819995 < e_max = 0.071820000 (strict margin = +4.708e-09)  [PASS]
+    Perturbation sensitivity (eps=delta=1e-6): d(ln||B||)=1.00e-06, d(cost/mass)=5.00e-07
+  Branch X/Z (m0<=144) | N=28,482,920 (J0=10, K=2,935,969, M_req=123,914,493, ||B||<=2641.10) | Reduction: 4.31837747e+08x (8.635 decimal orders)
+    6 terms: E_tr=0.002872, E_clip=0.001205, E_res=0.000112, E_disp=0.000003, E_met=0.002706, E_loc=0.000082
+    TOTAL = 0.006980000 < e_max = 0.006980000 (strict margin = +2.259e-10)  [PASS]
+    Perturbation sensitivity (eps=delta=1e-6): d(ln||B||)=1.00e-06, d(cost/mass)=5.00e-07
+  Branch D   (m0<=24) | N=262,252,400 (J0=16, K=41,784,092, M_req=1,485,626,280, ||B||<=1713.53) | Reduction: 7.81689700e+10x (10.893 decimal orders)
+    6 terms: E_tr=0.001258, E_clip=0.000335, E_res=0.000027, E_disp=0.000001, E_met=0.000698, E_loc=0.000022
+    TOTAL = 0.002340000 < e_max = 0.002340000 (strict margin = +4.529e-12)  [PASS]
+    Perturbation sensitivity (eps=delta=1e-6): d(ln||B||)=1.00e-06, d(cost/mass)=5.00e-07
+
+==============================================================================
+ALL CHECKS PASSED: True
+==============================================================================

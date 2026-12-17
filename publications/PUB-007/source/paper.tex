@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2.5em}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{protocol}{Protocol}[section]
+\newtheorem{remark}{Remark}[section]
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+
+\title{\textbf{Reverse Proof Reconstruction with Mathematical Hooks:\\A Case Study of the Beal Conjecture}}
+\author{Ruslan Nazarov\thanks{Original methodological conception and project ownership (Papanda Research). Analytical reconstruction, audit verification, and manuscript drafting were conducted with AI assistance (ChatGPT and Gemini) under explicit provenance separation; see Section~\ref{sec:contributions}. Public discussion preprint v1.3 (December 18, 2026); not peer reviewed. Numerical scope synchronized with Paper~B v1.3.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large-scale informal and semi-formal mathematical proofs---particularly those generated or co-authored with AI systems---pose acute challenges for human auditing, dependency tracking, and pre-formalization triage. We present a methodological reconstruction and empirical case study of \emph{Reverse Proof Reconstruction with Mathematical Hooks}, a four-graph conceptual framework originated within Papanda Research and applied analytically to a 48,975-line \LaTeX{} proof corpus targeting the Beal conjecture from the public OpenAI December 14, 2026 release (Family~385, commit \texttt{b114a05}~\cite{openai2026history,openai2026beal,openai2026h31,openai2026prices,openai2026emw}, including the 17,332-line spectral-height core \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex}), alongside a control episode from the Collatz problem (\texttt{OP02-Q008}).
+
+We strictly separate (i) the author's original conceptual principles, (ii) the actual software state of the audited prototype tools (\texttt{mathparser} and \texttt{conspect}), where a universal executable hook engine is \emph{not} implemented, (iii) verbal-analytical execution in the Beal and Collatz case studies, and (iv) open empirical hypotheses. Our case study yields three principal findings. First, a rigorous dependency audit (\texttt{PUB-G01}) refutes an early hypothesis of ``10--15\% proof-graph compression'': under the declared strict replacement scenario $S_{1,\mathrm{strict}}$ (which is a replacement accounting model rather than a formally closed end-to-end proof), node counts \emph{increase} from $85 \to 90$ in the two-paper scope $L_2$ ($\Delta_N = -5$, $-5.88\%$) and from $211 \to 216$ in the four-paper graph $G_{4\mathrm{paper}}$ ($\Delta_N = -5$, $-2.37\%$), while the figure $13.39\%$ measures local normalized \LaTeX{}-line coverage rather than graph compression; similarly, $5/5$ direct citation occurrences to \texttt{[33]} (\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}~\cite{openai2026emw}) in \texttt{Beal\_\allowbreak main.tex} are eliminated while $119$ transitive \texttt{Windows} and $143$ \texttt{Prices} citation occurrences remain inside \texttt{H31}. Second, barrier-oriented reverse expansion cleanly separates structural walls (such as the \texttt{G04-T01} trilemma for the multiplicative direct-vector calibration model $C_{\mathrm{vec}}$ of \texttt{thm:C}, triggering a strict \texttt{STOP}) from removable exponential assembly artifacts in \texttt{sec:E5--E6} (linear exchange norm \texttt{G06-T01} and Schur sink reduction \texttt{C05-T02}, giving numerical estimates of a candidate sufficient degree $N_{\mathrm{est}}$ in the stated $X \to \infty$ limit-regime budget under proved branch bounds $m_0 \le e$ by $8.6$--$10.9$ decimal orders of magnitude while keeping \texttt{cor:E3extend} explicitly \texttt{OPEN}). Third, contrasting local certificates against global gluing failures in both Collatz (\texttt{OP02-Q008-BARRIER-01} and the $3n-1$ control system) and the non-logarithmic Buium $\delta_p$ route (\texttt{BUIM-GAP-01}) motivates a structured, provenance-backed protocol for AI-assisted proof auditing that complements---but does not replace---formal proof kernels such as Lean~4~\cite{moura2021lean4} (noting that OpenAI's official Lean scope document~\cite{openai2026lean385} explicitly separates the Lean-formalized Beal route from \texttt{H31}, which is \emph{not} Lean-verified). This paper is a methodological case study: we make no claim of an independent proof of the Beal conjecture, no claim of borrowing by external authors, and no claim of experimentally proved superiority of this methodology over baseline auditing.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Modern mathematical workflows increasingly involve multi-thousand-line informal or semi-formal proof manuscripts, hybrid computer-assisted certificates, and AI-assisted proof drafts. While formal proof assistants such as Lean~4~\cite{moura2021lean4} provide a trusted logical kernel for fully formalized proofs, a substantial gap remains between raw informal text and a verified formal object: before formalization begins, researchers must determine which lemmas are genuinely load-bearing, which imports are local versus transitive, where hidden domain assumptions sit, and whether an apparent barrier reflects a deep mathematical obstruction or merely an overly coarse assembly bound.
+
+This paper reconstructs and evaluates a methodology called \emph{Reverse Proof Reconstruction with Mathematical Hooks} (originated by Ruslan Nazarov in Papanda Research) through a detailed empirical case study on a large Beal-conjecture proof corpus (\texttt{BEAL}, 48,975 lines of \LaTeX{} across the four OpenAI Family~385 preprints released December 14, 2026, commit \texttt{b114a05}~\cite{openai2026history,openai2026beal,openai2026h31,openai2026prices,openai2026emw}, centered on \texttt{Beal\_\allowbreak main.tex} and the 17,332-line \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex}) and a brief control episode from the Collatz problem (\texttt{OP02-Q008}).
+
+\paragraph{Scope and Non-Claims.}
+To maintain strict scientific hygiene, we state upfront what this paper does \emph{not} claim:
+\begin{enumerate}
+    \item We do \emph{not} claim a new or independent proof of the Beal conjecture or the Collatz conjecture.
+    \item We do \emph{not} claim that any external research group (including OpenAI) borrowed concepts from Papanda Research, nor do we reconstruct any unverified historical discovery process behind the target corpus.
+    \item We do \emph{not} claim that the methodology was executed automatically by the author's prototype software (\texttt{mathparser} / \texttt{conspect}); as documented by the December 10, 2026 read-only code audit, the universal executable hook engine is not implemented in code.
+    \item We do \emph{not} claim experimentally proved superiority over unstructured LLM auditing; a controlled blind evaluation is formulated in Section~\ref{sec:experiment} as a future protocol, not an executed result.
+\end{enumerate}
+
+Negative findings and falsifications---most notably the refutation of the graph-compression hypothesis in Section~\ref{sec:trace1}, the strict \texttt{STOP} on direct vector calibration in Section~\ref{sec:trace2}, and the rejection of three overclaimed shortcuts during audit in Section~\ref{sec:trace3}---are treated as first-class empirical outcomes of the methodology.
+
+\section{Methodological Reconstruction and Provenance Separation}\label{sec:reconstruction}
+
+A recurrent risk in retrospective methodological papers is conflating an author's original conceptual intuitions, the actual capabilities of prototype code, and later AI-assisted formalizations. Following the provenance discipline recorded in \texttt{METHOD\_SYNTHESIS.md} (December 17, 2026), we separate three layers explicitly.
+
+\subsection{Author's Original Conception vs.\ Audited Software State}
+The author's original conception (recorded in the December 10, 2026 architecture audit and December 16, 2026 hooks review) treats a natural number as a reference to a sum of units and multiplication as a folded repetition of sums, forming a \emph{quantitative graph} of mathematical forms driven by crises/contradictions and their resolutions. Crucially, this is a methodological basis for organizing quantitative development---not a claim that all abstract mathematical proofs reduce literally to unit arithmetic without additional definitions.
+
+In \texttt{Q006/AUTHOR\_DIALOGUE.md} (quoted verbatim in \texttt{CLAUDE\_\allowbreak HOOKS\_\allowbreak REVIEW\_\allowbreak INPUT\_\allowbreak 2026-12-16.txt}, Section~1), the author characterized mathematical hooks informally as \emph{``arbitrarily selected / cut-out parts of the dialectical graph''} (Russian original: \emph{``randomno vyrezaemye chasti dialekticheskogo grafa''}, where colloquial Russian \emph{randomno} conveys arbitrary choice rather than a probabilistic distribution) and posed the research question of whether such shortcuts obey qualitative rules, can be nested, and can be expanded back into full derivations.
+
+A read-only software audit conducted on December 10, 2026 (\texttt{02-Papanda\_\allowbreak Knowledge\_\allowbreak Architecture\_\allowbreak Audit\_\allowbreak v0.1}) inspected the two prototype applications:
+\begin{itemize}
+    \item \textbf{\texttt{mathparser}} (Node HTTP server, HTML/CSS/JS, local KaTeX): implements \texttt{Number\allowbreak Assembler} (14 quantitative assembly cards), \texttt{SymbolicAssembler} (restricted polynomial/rational forms with side conditions), \texttt{AnalysisRoute}, \texttt{GraphValidation}, and \texttt{FormulaEntities} (owner/\allowbreak range/\allowbreak revision addressing), alongside 361 qualitative cards and a historical layer. However, the \texttt{hooks} layer contains only \textbf{2 cards, 0 internal edges, and 0 assembly rules}. Thus, \emph{a universal executable hook graph is not implemented in the audited codebase}, and none of the Beal audit cycles (\texttt{G01--G07}, \texttt{C01--C05}, \texttt{PUB-G01/G02}) were executed by \texttt{mathparser}.
+    \item \textbf{\texttt{conspect}} (FastAPI, SQLAlchemy/\allowbreak aiosqlite, TipTap, KaTeX): implements \texttt{Note}, block-level provenance (\texttt{derivedFrom}, rejected drafts, \texttt{MathDocumentState}, \texttt{MathFormulaState}), intra-block \texttt{reading\_graph} with transition reasons, and \texttt{NoteConnection} (empty in the audited primary database).
+\end{itemize}
+Four broader conjectures recorded on December 10, 2026 (\texttt{HYPOTHESES.md})---universal four-graph representability (\texttt{H-PARSER-01}), using historical transition reconstruction to compensate for AI dialectical limitations (\texttt{H-HIST-01}), educational value of formula linking (\texttt{H-FORM-01}), and human understanding growth (\texttt{H-HUMAN-01})---remain explicitly \texttt{OPEN} hypotheses.
+
+\subsection{Six-Component Operational Synthesis}
+Combining the audited conceptual architecture with the analytical practice developed across \texttt{BEAL} and \texttt{OP02}, we formalize the methodology as six distinct components (Table~\ref{tab:synthesis}):
+\begin{enumerate}
+    \item \textbf{Quantitative / Contradiction Layer:} tracks structural forms and obstructions to transitions (explicitly recognizing that not every computational or analytic obstruction is a logical contradiction).
+    \item \textbf{Qualitative Layer:} records the mathematical meaning of objects, domains of definition, and necessary preconditions of operations (e.g., unitality, field degree, positivity, or cluster structure).
+    \item \textbf{Historical Layer:} records the genesis of theorems and primary sources. \emph{Historical connection is strictly separated from logical dependency:} an analogy to a historical development never justifies a logical inference.
+    \item \textbf{Conditional Expandable Hooks:} reusable shortcut transitions equipped with explicit preconditions and an expansion map back to a chosen formal or trusted basis.
+    \item \textbf{Reverse Builder and Barrier-Oriented Logic:} propagates requirements backward from a target threshold, validates local certificates, tests global \emph{gluing} (local-to-global closure), enforces a strict \texttt{STOP} when a necessary bridge is absent, and separates \emph{structural walls} from \emph{excessive assembly bounds}.
+    \item \textbf{Provenance Linking and Status Discipline:} binds every node to exact file/line/revision locators, separates direct from transitive dependencies, and enforces a strict status taxonomy.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Separation of original author positions, audited software implementation (2026-12-10), verbal-analytical application in BEAL/OP02, and open hypotheses.}
+\label{tab:synthesis}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Audited Code (10.12.2026)} & \textbf{Verbal Application (BEAL / OP02)} & \textbf{Verified Effect} & \textbf{Open Hypothesis / Limit} \\
+\midrule
+Quantitative / Contradiction & Partial: 14 assembly cards; \texttt{contradiction} fields & Separating upper shell vs.\ $\mathrm{Sym}^N$ core; binary expansion $B(n)$ & Isolated removable upper shell from core (\texttt{G04-T01}) & \texttt{H-PARSER-01} (\texttt{OPEN}); atomic graph $\neq$ full foundation \\
+Qualitative (Domains) & Partial: 361 cards; incomplete input checks & Checking unitality (\texttt{C05-A1}), field degree $e$, $m_0>1$ & Caught 3 subtle overclaims ($e^2=f$, CM clusters, $\rho=1$) & Selecting essential quality remains manual \\
+Historical Layer & Cards + literal/reconst.\ roles; no auto-search & Source tracking for \texttt{[31]}/\texttt{[33]}; no OpenAI history guesswork & Prevented conflating history with logical imports & \texttt{H-HIST-01} (\texttt{OPEN}); untested empirically \\
+Hooks Layer & \textbf{Not an engine:} 2 cards, 0 edges, 0 assembly & Reverse expansion \texttt{E2transfer} $\to$ \texttt{Dframe} $\to$ sink star; \texttt{P(47)} & \texttt{G06-T01}, \texttt{C05-T02}; 8-row expansion of \texttt{P(47)} & No executable hook engine; does not replace Lean \\
+Reverse Builder \& \texttt{STOP} & No automated solver; rejected drafts stored & Strict \texttt{STOP} on $C_{\mathrm{vec}}$ and \texttt{BARRIER-01}; \texttt{BUIM-GAP-01} & Halted blind search; separated walls vs.\ artifacts & Local filters cannot substitute for global gluing \\
+Provenance \& Statuses & Local \texttt{FormulaEntities}, \texttt{derivedFrom} & \texttt{PUB-G01} graph diff; \texttt{PUB-G02} 41-claim ledger & Refuted 10--15\% compression ($\Delta_N<0$); kept \texttt{cor:E3extend} \texttt{OPEN} & \texttt{H-FORM-01}, \texttt{H-HUMAN-01} (\texttt{OPEN}); pilot unrun \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formal Protocol: Conditional Hooks, Gluing, and Barrier Logic}\label{sec:protocol}
+
+We formulate the operational method as a composition of conditional expandable transitions over a typed provenance graph, without requiring abstract mathematics to be literally reduced to unit arithmetic. Instead, we distinguish three kinds of leaves: \emph{atomic operations} of a chosen formal basis, \emph{trusted imports} (explicitly cited external lemmas), and \emph{open contracts} (unverified or missing bridges).
+
+\begin{definition}[Typed Proof-Audit Node and Conditional Hook]\label{def:hook}
+An audit node $u$ is a tuple
+\[
+u = \bigl(\mathrm{stmt}(u),\; \Gamma(u),\; \mathcal{O}(u),\; \mathrm{Dep}_{\mathrm{dir}}(u),\; \mathrm{Dep}_{\mathrm{tr}}(u),\; h_u,\; \mathrm{Cert}(u),\; \mathrm{Loc}(u),\; \mathrm{Stat}(u)\bigr),
+\]
+where $\mathrm{stmt}(u)$ is the mathematical statement, $\Gamma(u)$ is its quantified context and hypotheses, $\mathcal{O}(u)$ lists the mathematical objects and domain constraints, $\mathrm{Dep}_{\mathrm{dir}}$ and $\mathrm{Dep}_{\mathrm{tr}}$ record direct and transitive dependencies, $h_u$ is an optional \emph{conditional hook} $(P_h \Rightarrow Q_h, \sigma_h, \mathrm{Exp}_h)$ consisting of preconditions $P_h$, target claim $Q_h$, instantiation $\sigma_h$, and an expansion map $\mathrm{Exp}_h$ into lower-level steps or certificates $\mathrm{Cert}(u)$, $\mathrm{Loc}(u)$ is the exact source locator (file, version/hash, line range), and $\mathrm{Stat}(u)$ belongs to the status taxonomy
+\[
+\{\texttt{PROVED},\; \texttt{TRUSTED\_IMPORT},\; \texttt{CONDITIONAL},\; \texttt{COUNTEREXAMPLE},\; \texttt{OPEN}\},
+\]
+with \texttt{NUMERICALLY\_VERIFIED} maintained as an orthogonal diagnostic flag (never promoted to \texttt{PROVED}).
+\end{definition}
+
+\begin{protocol}[Reverse Proof Reconstruction and Barrier-Oriented Routing]\label{prot:reverse}
+Given a target claim $Q$ with quantitative threshold $\tau$:
+\begin{enumerate}
+    \item \textbf{Reverse Requirement Propagation:} From $(Q,\tau)$, derive the exact preconditions $P_h$ required by each candidate hook $h$, matching $\sigma_h(P_h)$ against actually proved premises $\Gamma$ (rejecting mere syntactic or textual overlap).
+    \item \textbf{Local Certificate Validation:} Verify each local step by exact symbolic proof, exact rational/interval arithmetic (e.g., Python \texttt{Fraction}), or formal kernel check.
+    \item \textbf{Local-to-Global Gluing Check:} Test whether local certificates compose into a global closure (e.g., uniform constants across all primes, embeddings, or orbits). Any unverified import or missing global bridge propagates \texttt{CONDITIONAL} or \texttt{OPEN} upward to every dependent node.
+    \item \textbf{Barrier Classification and Strict \texttt{STOP}:} Partition outcomes into three solver levels:
+    \begin{itemize}
+        \item \emph{Level~1 (Verified Local Lemmas/Certificates):} closed inside explicit bounds and hypotheses.
+        \item \emph{Level~2 (Parametric Compression / Local Filters):} genuinely reduces complexity or candidate sets, explicitly tagged as insufficient for global closure.
+        \item \emph{Level~3 (Structural Barriers and Open Gaps):} triggers a mandatory \texttt{STOP} on the blocked route and moves the missing bridge to an explicit open-gap queue, prohibiting heuristic brute-force continuation.
+    \end{itemize}
+\end{enumerate}
+\end{protocol}
+
+\section{Empirical Case Traces}\label{sec:traces}
+
+We present three real traces cross-checked by ChatGPT and Gemini (with exact computational certificates where applicable) from the \texttt{BEAL} corpus and one control episode from Collatz (\texttt{OP02-Q008}) paired with the non-logarithmic $\delta_p$ route.
+
+\subsection{Trace 1: Upper-Layer Replacement and Refutation of Graph Compression (\texttt{PUB-G01})}\label{sec:trace1}
+The target corpus consists of four interconnected \LaTeX{} manuscripts totaling 48,975 lines, with the main Beal paper (\texttt{Beal\_\allowbreak main.tex}) importing the 17,332-line spectral-height core \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{H31}). Early cycles (\texttt{HA-C01/G01}, \texttt{FOUND-G01/G02}) successfully replaced upper-layer lemmas:
+\begin{itemize}
+    \item Exact C++ search certificates ($M < 2^{63}$ over $\mathbb{Z}$ and $M < 2^{60}$ over $\mathbb{Z}[\omega]$) replaced \texttt{Beal:lem:bounded} and \texttt{Beal:lem:large}; local budget lemmas (\texttt{HA-T01..T03}) replaced \texttt{Beal:lem:Fpair} and \texttt{Beal:lem:arch}.
+    \item Classical Fontaine--Witt arguments (\texttt{FOUND-G01}) removed \textbf{5/5 direct citations} to \texttt{[33]} (\texttt{Windows}) in \texttt{Beal\_\allowbreak main.tex}.
+    \item Exact \texttt{Fraction}-interval certificates (\texttt{FOUND-G02}) proved $W_Q(a_D)>0$, $W_Q(a_X)>0$ and replaced the asymptotic \texttt{H31:cor:E3trace} with finite step profiles $t_{U,X}$, while \texttt{H31:lem:E-merged} was dropped on constant mark $P_U$ ($\eta=+1$).
+\end{itemize}
+
+When we subjected these replacements to a formal dependency-graph audit (\texttt{PUB-G01}, re-executed in \texttt{PUB-G02}), the initial informal expectation of ``10--15\% proof-graph compression'' was \textbf{refuted} across all three scopes (Table~\ref{tab:pubg01}). Specifically, under the declared strict replacement scenario $S_{1,\mathrm{strict}}$---which we emphasize is an accounting scenario over declared replacements rather than a formally built and closed end-to-end proof---removing 7 original nodes and adding 12 replacement nodes \emph{increased} total node count from $85 \to 90$ in $L_2$ ($\Delta_N = -5$, $r_N = -5.88\%$) and from $211 \to 216$ in $G_{4\mathrm{paper}}$ ($\Delta_N = -5$, $r_N = -2.37\%$). The figure \textbf{13.39\%} is strictly the local normalized \LaTeX{}-line coverage ($(504+707)/9042$) in $L_2$, not net graph compression. Moreover, despite the $5/5$ direct removal of \texttt{[33]} in \texttt{Beal\_\allowbreak main.tex}, \textbf{119 transitive \texttt{Windows} citation occurrences and 143 \texttt{Prices} citation occurrences} persist inside \texttt{H31} (measured as citation occurrences per \texttt{PUB-G01/import\_registry.json}, distinct from unique theorem/lemma node counts: \texttt{H31} contains 76 unique statement nodes, of which 63 are reachable from \texttt{Beal:thm:beal}, with transitive finiteness classification \textbf{6 \texttt{FIN} / 57 \texttt{LIM}}).
+
+\begin{table}[t]
+\centering
+\caption{Quantitative dependency audit (\texttt{PUB-G01}, \texttt{graph\_diff\_S0\_to\_S1.json}) for the declared strict replacement scenario $S_{1,\mathrm{strict}}$. Negative $\Delta_N = N_0 - N_1$ indicates net node growth rather than compression.}
+\label{tab:pubg01}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scope} & $N_0$ & \textbf{Rem.} & \textbf{Mod.} & \textbf{Add.} & $N_1$ & $\Delta_N$ ($r_N$) & \textbf{Line Cov.} \\
+\midrule
+$L_1$ (\texttt{Beal\_main} only) & 22 & 4 & 8 & 9 & 27 & $-5$ ($-22.73\%$) & $59.04\%$ \\
+$L_2$ (\texttt{Beal\_main} + \texttt{H31}) & 85 & 7 & 11 & 12 & 90 & $-5$ ($-5.88\%$) & $13.39\%$ \\
+$G_{4\mathrm{paper}}$ (4-paper graph) & 211 & 7 & 11 & 12 & 216 & $-5$ ($-2.37\%$) & $6.43\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trace 2: Structural Wall Discovery and Strict \texttt{STOP} (\texttt{VECTOR-G04} + \texttt{C05-A1})}\label{sec:trace2}
+Reverse propagation from the main spectral height inequality asked whether the high-degree symmetric power $\mathrm{Sym}^N(E^2)$ could be bypassed by the multiplicative direct correlated vector calibration model ($C_{\mathrm{vec}}$) inside the multiplication-gate tree of \texttt{thm:C}. We emphasize that the resulting \texttt{VECTOR-G04-T01} trilemma is proved specifically for this multiplicative $C_{\mathrm{vec}}$ model of \texttt{thm:C}, not for all conceivable vector-calibration architectures. Rather than attempting ad hoc constructions, qualitative domain analysis yielded the \texttt{VECTOR-G04-T01} trilemma:
+\begin{enumerate}
+    \item \emph{Rank deficit:} exact linear coupling $x_i = L_i z$ across $k > r$ correlated packets incurs a prior deficit of $k-r$.
+    \item \emph{Character bound:} rank-one multiplicative factorization forces a character restriction, which---as caught by the cross-audit qualification \texttt{C05-A1}---requires a \emph{unitality} (or equal-functional symmetry) hypothesis. Indeed, in the 2D nonunital nilpotent commutative algebra with basis $e,f$ and $e^2=f$, $ef=f^2=0$, the linear functional $\varphi = f^*$ satisfies $\varphi(\mu(x,y)) = x_e y_e$ (rank one) yet is not a character ($\varphi(e^2)=1 \neq 0 = \varphi(e)^2$).
+    \item \emph{Entropy accounting:} independent leaf product contexts force block-diagonal centered covariance, recovering the width barrier.
+\end{enumerate}
+Following Protocol~\ref{prot:reverse}, this classified direct-vector $C_{\mathrm{vec}}$ as a Level~3 structural wall and triggered a strict \texttt{STOP} (no further search in $C_{\mathrm{vec}}$).
+
+\subsection{Trace 3: Separating Assembly Artifacts from Field-Degree Walls and Audit Catches (\texttt{C05--G07})}\label{sec:trace3}
+Applying reverse hook expansion specifically to the metric bottleneck in \texttt{H31} (\texttt{prop:E2transfer} $\to$ \texttt{cor:Dframe} $\to$ \texttt{sec:E5--E6}) revealed the opposite phenomenon: an \emph{excessive assembly artifact} rather than a structural wall. In \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{L15871--15963}), composing $T = c_{\mathrm{cls}} J_0$ increase/decrease exchanges with a naive uniform step bound of $2$ (\texttt{L15941}) produced the coarse exponential majorant $2^{2 c_{\mathrm{cls}} J_0}$ ($2^{120} \approx 1.33 \times 10^{36}$ at $c_{\mathrm{cls}}=3, J_0=20$), and even multiplying exact local step norms $\varphi = (1+\sqrt{5})/2$ gave $\varphi^{120} \approx 1.20 \times 10^{25}$, while uniform frame weighting charged all $O(K)$ terminal sink inputs with the global core norm.
+\begin{itemize}
+    \item Exploiting the exact additive-projective structure of the exchanges (\texttt{G06-T01}) reduced the operator norm from exponential to linear ($\|B_{\mathrm{exch}}\|_2 \le c_{\mathrm{cls}} J_0 + 2$, exact value $40.456$ at $T=60$), and exact Schur complement elimination (\texttt{C05-T02}, related to chordal/arrow-matrix SDP decompositions~\cite{vandenberghe2015chordal,kocvara2021arrow}) decoupled all $K$ terminal sink coordinates.
+    \item Together, in the asymptotic $X \to \infty$ orthonormal-basis regime of \texttt{prop:E-presentation} and under the proved conservative branch upper bounds $m_0 \le e$ ($e \le 5184, 144, 24$), the numerical budget suggests candidate sufficient degrees $N_{\mathrm{est}}$ in the stated limit-regime budget from $1.23 \times 10^{16} \to 2.85 \times 10^7$ ($28{,}482{,}920$) on branch \texttt{X/Z} ($4.32 \times 10^8\times$, $8.64$ decimal orders) and from $2.05 \times 10^{19} \to 2.62 \times 10^8$ ($262{,}252{,}400$) on branch \texttt{D} ($7.82 \times 10^{10}\times$, $10.89$ decimal orders), with branch \texttt{X/E} numerically passing at $1{,}202{,}392$ (no baseline $N_{\mathrm{full}}$ was computed for \texttt{X/E}). These six-term totals use floating-point arithmetic in the tail and metric calculations; their tiny positive margins are not rigorous interval certificates. Crucially, because \texttt{H31:cor:E3extend} provides only qualitative $X \to \infty$ convergence without an effective finite-$X$ rate, the global finite-$X$ certificate remains honestly marked \texttt{OPEN / CONDITIONAL}. (The full operator proofs and Gate-1 perturbation analysis appear in the companion paper \emph{Linear-Norm Exchange Operators and Schur-Reduced Weighted Frames in Symmetric-Power Spectral Height Presentations}.)
+\end{itemize}
+
+Equally important, qualitative domain checking during \texttt{PUB-G02} caught and rejected three tempting overclaims:
+\begin{enumerate}
+    \item \emph{Refutation of \texttt{Loop 4b} ($m_0 = 1$):} dropping \texttt{H31:cor:E-localize} by assuming a single connected component ($m_0=1$) fails on CM/abelian Galois clusters where central complex conjugation forces $m_0 = k > 1$ (\texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex}, \texttt{L15505--15509}); this candidate was excluded both structurally and from Paper~B's v1.2 quantitative budgets (which evaluate at the proved conservative upper bounds $m_0 \le e$).
+    \item \emph{Boundary supremum in \texttt{G07-T02}:} the correlated two-band cascade formula $m \log\frac{2}{1+\sin\theta}$ strictly beats $\rho^2 m \ln 2$ only on $0 < \rho < 1$, equals it at $\rho=0$ ($\theta=\pi/2$), and approaches $m \ln 2$ as an \emph{unattained supremum} as $\rho \to 1^-$.
+    \item \emph{Field-degree wall \texttt{G07-T04}:} for the inhomogeneous operator $\Xi(t) = I + t^2 T^*T$, the field-degree penalty $\frac{1}{2}\ln(e/r)$ is a \emph{strict infimum} as $t \to \infty$ rather than exact scaling invariance, and for large mark-field degrees ($e \le 24$ for \texttt{D}, $e \le 144$ for \texttt{X/Z}, $e \le 5184$ for \texttt{X/E}) it swamps the rank-2 gain ($\Phi_{\mathrm{Lean}}([1,3)) = -0.361709$).
+\end{enumerate}
+
+\subsection{Control Episode: Local-to-Global Gluing in Collatz (\texttt{OP02-Q008}) and \texorpdfstring{$\delta_p$}{delta_p} (\texttt{BUIM-GAP-01})}\label{sec:trace4}
+To verify that the barrier-oriented local-vs.-global distinction is not idiosyncratic to Beal, we examine two compact control episodes verified against primary archives:
+\begin{itemize}
+    \item \textbf{Collatz (\texttt{OP02-Q008}, \texttt{OP02\_\allowbreak 07\_\allowbreak Q008\_\allowbreak CURRENT.txt}):} Using signed defects $\delta(t) = [9t+2]-[t]$ in a torsion-free abelian group, binary expansion $B(n)$, and row relations $R_t$, local certificates expand cleanly into explicit dynamics edges (e.g., $P(47)$ in 8 rows) and establish an exact isomorphism $\mathcal{F}/\mathcal{R} \cong M_0$. Yet completeness of the infinite system $\{R_t\}$ is equivalent to the Collatz conjecture itself (\texttt{OP02-Q008-BARRIER-01}), triggering a strict \texttt{STOP}. The $3n-1$ control system confirms why local invariants are insufficient: it admits nontrivial models $d_5, d_{17}$ supported on the \emph{full cycle basins} (an audit catch in \texttt{OP02\_\allowbreak Q008\_\allowbreak CLOSEOUT/\allowbreak AUDIT.md} corrected earlier text that had written bare finite cycle sets $C_5, C_{17}$, where rows $R_{-,6}$ and $R_{-,14}$ actually evaluate to $-1$).
+    \item \textbf{Non-logarithmic Buium $\delta_p$ route (\texttt{BUIM-GAP-01}):} Applying $\delta_p(a) = (a - a^p)/p$ over $\mathbb{Z}$ ($e=1$) to $A^x + B^y = C^z$ avoids $\mathrm{Sym}^N$ and the $\frac{1}{2}\ln(e/r)$ penalty. For an odd prime $p$ with $p \nmid AB$ and $p^2 \mid A^x + B^y$, setting $u = A^x, v = B^y$ gives $v \equiv -u \pmod{p^2}$; since $p-1$ is even, $v^{p-1} \equiv u^{p-1} \pmod{p^2}$, so the standard Fermat quotient $q_p(a) = (a^{p-1}-1)/p$ satisfies $q_p(u) \equiv q_p(v) \pmod p$ and hence
+    \begin{equation}\label{eq:wieferich}
+        x\,q_p(A) - y\,q_p(B) \equiv 0 \pmod p
+    \end{equation}
+    (correcting an erroneous `$+$' sign in preliminary summary notes from December 17, 2026). Like Collatz's local row relations, \eqref{eq:wieferich} is strictly a local necessary condition per prime $p$: without logarithmic or archimedean estimates, it provides no cross-prime gluing and no global height bound (\texttt{BUIM-GAP-01} remains \texttt{OPEN}, and is not developed further here).
+\end{itemize}
+
+
+\subsection{Three Compact Reproducible Examples of the Method}\label{sec:examples}
+To make the operational workflow concrete without introducing any new research claims, we summarize three self-contained examples drawn strictly from the already-completed audit archives:
+\begin{enumerate}
+    \item \emph{Qualitative check (refutation of \texttt{Loop 4b}, $m_0 = 1$):} An exploratory proposal suggested bypassing \texttt{H31:cor:E-localize} by assuming a single connected component ($m_0 = 1$). Direct inspection of \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{L15505--15509}) showed that central complex conjugation in CM/abelian Galois clusters forces $m_0 = k > 1$. Status was set to \texttt{REFUTED} and $m_0 = 1$ was excluded both structurally and numerically from Paper~B v1.3 (which uses the proved branch upper bounds $m_0 \le e$; \texttt{BEAL\_\allowbreak PUB\_\allowbreak G02\_\allowbreak FULL\_\allowbreak AUDIT\_\allowbreak REPORT.md}).
+    \item \emph{Hook with reverse expansion and source locator (\texttt{G06-T01}):} Starting from the metric-cost bottleneck in \texttt{prop:E2transfer} $\to$ \texttt{cor:Dframe} $\to$ \texttt{sec:E5--E6} (\texttt{L15871--15963}), reverse expansion isolated the exact block structure $v_m = v_0 + \sum \iota_s w_s^{\mathrm{inc}}$ where decreases leave $v$ unchanged, collapsing the exchange norm from $2^{2T}$ (or $\varphi^{2T}$) to $T + 2$ (verified computationally in \texttt{beal\_\allowbreak frame\_\allowbreak g06\_\allowbreak verify.py} and \texttt{paper\_\allowbreak b\_\allowbreak verify.py}).
+    \item \emph{Structural \texttt{STOP} episode (\texttt{G04-T01}):} Attempting to eliminate $\mathrm{Sym}^N$ via the multiplicative direct-vector calibration model $C_{\mathrm{vec}}$ of \texttt{thm:C} (\texttt{BEAL\_\allowbreak MHT\_\allowbreak VECTOR\_\allowbreak G04}) hit a hard trilemma between rank deficit, unital character rigidity, and leaf-entropy accounting. Rather than patching heuristics, the protocol recorded \texttt{STOP} and closed the branch permanently.
+\end{enumerate}
+
+\section{AI-Assisted Proof Auditing: Conditional Hooks and Provenance}\label{sec:auditing}
+
+A natural application of the reconstructed protocol is \emph{pre-formalization AI-assisted proof auditing}. It is essential to distinguish three distinct regimes:
+\begin{enumerate}
+    \item \textbf{Unstructured LLM Auditing:} direct natural-language review by an LLM without explicit dependency graphs or typed obligations; vulnerable to hallucinated bridges, conflation of coverage with compression, and silent acceptance of missing domain conditions.
+    \item \textbf{Structured Hook-and-Provenance Auditing (this paper):} extracts typed nodes (Definition~\ref{def:hook}), enforces reverse precondition matching, checks exact locators/revisions, propagates \texttt{CONDITIONAL}/\texttt{OPEN} statuses transitively, and invokes local numerical/symbolic verifiers.
+    \item \textbf{Formal Kernel Verification:} machine-checked proof objects verified by a small trusted kernel such as Lean~4~\cite{moura2021lean4}. Notably, OpenAI's official Lean scope note for Family~385~\cite{openai2026lean385} explicitly states that the Lean proof of Beal's conjecture differs from the proof in \texttt{Beal\_\allowbreak main.tex} and does \emph{not} cover the main results of the other three papers (including \texttt{H31}); thus \texttt{H31} is \emph{not} Lean-verified. Structured hook auditing \emph{cannot replace} a formal kernel; its role is to extract structure, expose semantic/domain mismatches (such as unitality in \texttt{C05-A1} or $m_0>1$ in \texttt{cor:E-localize}), and prepare clean subgoals prior to formalization.
+\end{enumerate}
+
+\paragraph{Related Work.}
+Our framework intersects three established research traditions and does not claim wholesale novelty over them:
+\begin{itemize}
+    \item \emph{Proof Planning:} Bundy's proof plans~\cite{bundy1988use} introduced explicit meta-level methods with preconditions, effects, and patchability to guide backward proof search in inductive theorem proving. Conditional hooks play a structurally analogous role in informal/semi-formal proof reconstruction, differing primarily in targeting human/AI auditing of existing large manuscripts with explicit provenance and barrier-status tracking rather than automated tactic synthesis.
+    \item \emph{Formal Proof Dependencies:} Alama, Mamane, and Urban~\cite{alama2012dependencies} distinguished purely semantic/logical dependencies from pragmatic framework dependencies in Coq and Mizar and showed how bundled definitions create false-positive dependencies. Our \texttt{PUB-G01} separation of direct vs.\ transitive imports ($5/5$ direct \texttt{[33]} removal vs.\ $119$ transitive \texttt{Windows} imports) and our distinction between historical and logical links directly parallel this program at the informal \LaTeX{} level.
+    \item \emph{Fine-Grained LLM Proof Evaluation:} FaithSieve~\cite{wang2026faithsieve} decomposes natural-language proofs into proof-state trees of local typed obligations and pairs Lean/SymPy verification with explicit statement faithfulness scoring to localize the first error. Our protocol shares the core principle of local typed obligations and semantic domain faithfulness, while emphasizing macro-level dependency propagation (\texttt{FIN}/\texttt{LIM}, direct vs.\ transitive imports) and strict \texttt{STOP} barrier routing across multi-paper corpora.
+\end{itemize}
+
+\section{Proposed Controlled Experiment (Future Work, Not Executed)}\label{sec:experiment}
+
+Because our case study lacks a blind control group, it demonstrates feasibility and concrete audit catches but \emph{cannot} prove that structured hook auditing outperforms unstructured LLM review. We specify a minimal future pilot (deferred until after manuscript completion; not executed here):
+\begin{itemize}
+    \item \textbf{Corpus:} a blind, newly curated benchmark of short-to-medium mathematical proofs (both valid and containing subtle domain, quantifier, or gluing defects), strictly disjoint from any previously disclosed development set (e.g., \texttt{B01--B12}).
+    \item \textbf{Conditions:} identical underlying models and identical token/compute budgets comparing (A) direct unstructured LLM auditing vs.\ (B) structured Definition~\ref{def:hook} hook/provenance auditing.
+    \item \textbf{Metrics:} true-positive defect detection rate, false-positive accusation rate on valid steps, exact first-defect localization accuracy, premise-expansion accuracy, compute/time cost, and independent reproducibility of audit logs.
+\end{itemize}
+Until such a blind trial is run, any advantage of the structured protocol over baseline auditing remains a \texttt{HYPOTHESIS}.
+
+\section{Limitations, Contributions, and Reproducibility}\label{sec:contributions}
+
+\paragraph{Limitations.}
+First, all Beal and Collatz applications were executed verbally/analytically by human+AI collaboration with standalone Python/C++ scripts, not by an automated \texttt{mathparser} engine. Second, the \texttt{PUB-G01} graph diff evaluates a declared replacement scenario $S_{1,\mathrm{strict}}$ rather than a fully compiled replacement proof. Third, several historical project documents (full \texttt{EDU-048--055} registry, raw \texttt{RUN-019} logs, and complete \texttt{mathparser}/\texttt{conspect} repositories) were outside the audited excerpt package and are marked \texttt{UNKNOWN}. Fourth, the study has no blind control condition.
+
+\paragraph{Contribution Statements.}
+Ruslan Nazarov originated the Papanda Research conceptual methodology (four-graph architecture, informal concept of hooks, formula linking, and project direction) and owns all project decisions. ChatGPT and Gemini performed structured analytical reconstruction, independent cross-auditing (\texttt{C01--C05}, \texttt{G01--G07}, \texttt{PUB-G01--G05}), Python verification scripting, and manuscript drafting under explicit claim-by-claim provenance tracking.
+
+\paragraph{Reproducibility.}
+The public claim matrix \texttt{claims.tsv}, graph audit code, source locators and replay log accompany this paper. Additional historical provenance is recorded in private research materials, including \texttt{METHOD\_SYNTHESIS.md} and SHA-256 manifests in \texttt{BEAL\_PUB\_G01.zip}, \texttt{BEAL\_\allowbreak PUB\_\allowbreak G02\_\allowbreak FULL\_\allowbreak AUDIT.zip}, \texttt{BEAL\_MHT\_VECTOR\_G04.zip}, \texttt{BEAL\_MHT\_FRAME\_C05.zip}, \texttt{BEAL\_MHT\_FRAME\_G06.zip}, and \texttt{BEAL\_\allowbreak METHOD\_\allowbreak SOURCE\_\allowbreak EXCERPTS.zip}.
+
+\bibliographystyle{plain}
+\bibliography{PAPER_A_BIBLIOGRAPHY}
+
+\end{document}

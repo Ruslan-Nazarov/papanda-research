@@ -1,0 +1,22 @@
+\begin{theorem}[Equal multipliers: capacity bottleneck and exact rate]\label{thm:equal}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ satisfy \textup{(R1)--(R2)} in a prime-power base $q = p^e$ ($r = |R| \ge 2$), and suppose $a_d \equiv a$ for all $d \in R$ with $\gcd(a, p) = 1$.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Bounded width ($|a| = 1$):} If $|a| = 1$, then $W(n, \ell) \le |\mathcal{P}_n(\Z)| = O(1)$ uniformly in $(n, \ell)$.
+  \item[\textup{(ii)}] \textbf{Universal capacity ceiling ($|a| \ge 2$):} If $|a| \ge 2$, then for all $n \ge 1$ and $\ell \ge 1$,
+  \begin{equation}\label{eq:cap_ub}
+    W(n, \ell) \le |\mathcal{P}_n(\Z)| \le \min\bigl(r^n,\; (1 + o(1)) |a|^n\bigr),
+  \end{equation}
+  and consequently
+  \begin{equation*}
+    \limsup_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) \le \log\min(r, |a|).
+  \end{equation*}
+  \item[\textup{(iii)}] \textbf{Lower bound and exact rate ($|a| \ge 2$):} Let $m := \#\{b_d \bmod |a| : d \in R\}$. If $m \ge 2$, then $|\mathcal{P}_n(\Z)| \ge m^n$ for all $n \ge 1$, and there exists a constant $C_* = C_*(\mathcal{H})$ such that on the linear horizon $\ell(n) := \lceil n \log_q |a| \rceil + C_*$,
+  \begin{equation*}
+    W(n, \ell(n)) \ge \frac{m^n}{\varphi(q)}.
+  \end{equation*}
+  In particular, whenever $m = \min(r, |a|)$ \textup{(}including the sub-base regime $1 < |a| < q$\textup{)},
+  \begin{equation}\label{eq:exact_rate}
+    \lim_{n\to\infty} \frac{1}{n} \log W(n, \ell(n)) = \lim_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) = \log\min(r, |a|).
+  \end{equation}
+\end{enumerate}
+\end{theorem}

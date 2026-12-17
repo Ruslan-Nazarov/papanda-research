@@ -30,13 +30,21 @@ This is a research archive, not a certificate of novelty or universal correctnes
 - [PUB-005: Sound horizon asymptotics and bounds](publications/PUB-005/README.md)
 - [PUB-006: FLRW background integrability and stability](publications/PUB-006/README.md)
 
+## Mathematical hooks, proof auditing, and affine systems
+
+Public discussion preprints, 18 December 2026 (not externally peer reviewed; no DOI assigned to these versions):
+
+- [PUB-007: Reverse proof reconstruction with mathematical hooks](publications/PUB-007/README.md) — methodology, Beal case study and dependency audit.
+- [PUB-008: Linear-norm exchange operators and Schur-reduced weighted frames](publications/PUB-008/README.md) — analytical results; spectral-height degree budgets are conditional numerical estimates.
+- [PUB-009: Affine stabilizer rigidity and finite-horizon residual width](publications/PUB-009/README.md) — restricted radix-affine/Collatz results; novelty unestablished.
+
 ## Other research directions
 
-[Research history and boundaries](history/README.md) records mathematical-hook, Collatz, Beal, parser and comparative-methodology branches. Their uncurated evidence remains in the private archive. Future additions require claim-level review and approval.
+[Research history and boundaries](history/README.md) · [Open questions, barriers and research reserve](history/open-questions.md). The public archive includes curated results and targeted replay materials; uncurated evidence and private exchanges remain in the private archive.
 
 ## Scientific communication
 
-Cite the exact paper DOI, result ID and repository tag or commit, not the moving default branch alone. Report mathematical objections through Issues with the result ID, source version, assumptions and precise point of disagreement. Keep the original and connect the correction to it.
+Cite the exact paper DOI when assigned (otherwise the paper ID and version), result ID and repository tag or commit, not the moving default branch alone. Report mathematical objections through Issues with the result ID, source version, assumptions and precise point of disagreement. Keep the original and connect the correction to it.
 
 This initial public snapshot was authorized by the author for release on 2026-12-17. DOI entries were recovered from the author's publication archive, not independently resolved during preparation.
 

@@ -1,0 +1,11 @@
+local_file	git_blob_sha	original
+31_Absolute_spectral_height.tex	35e2df39e877a246ec713b755ec3d49077cfd6c3	https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex
+33_Erdos_Mollin_Walsh.tex	0c61c5d1d951daec7e452352a0f42b4109a1d6a0	https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex
+Simultaneous_adelic_comparison.tex	440a38e44279db31aef0cc1d03dd94debf1e7a81	https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex
+Beal_main.tex	45b9668f2eb9f6341586a3dc16d1b65d7ddaf8f5	https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex
+Lean_385.md	8f7262b832763df46c0aa6fa4ce60bd629d58001	https://github.com/openai/math/blob/main/lean/docs/385.md
+Beal_Main.lean	31b30a96676b88b03399c223103ff72edbe320d7	https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Main.lean
+Spectral.lean	280c6503a039cd88469c68515eee6e6305bb5731	https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Spectral.lean
+Cyclic_Bridge.lean	8452c52db591208d807124c834b0e4bfbc20a3e2	https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+SpectralBound_Inequality.lean	6b39621421c66bd7a48102343fef360bbff5030d	https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+SpectralBound_GlobalEstimate.lean	182473cdf167b55fbde867786d1a16cd2c4149b9	https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Beal/SpectralBound/GlobalEstimate.lean

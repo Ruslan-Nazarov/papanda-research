@@ -88,5 +88,53 @@
     "arxiv_id": null,
     "novelty": "not established",
     "path": "publications/PUB-006/README.md"
+  },
+  {
+    "id": "PUB-007",
+    "title": "Reverse Proof Reconstruction with Mathematical Hooks: A Case Study of the Beal Conjecture",
+    "version": "1.3",
+    "doi": null,
+    "publication_status": "public GitHub discussion preprint; not externally peer reviewed",
+    "local_pdf_sha256": "bc10214d43de51981eb0e2c665cbba765ead279e3c1cdcbdf54bd5a7d9cba21c",
+    "source_sha256": "f474c2dc1e9a3a0682d0c6c5e5439ee07c2f38ae002b711fd76bbe5806100cba",
+    "source_pdf_text_match": true,
+    "source_pdf_byte_match": true,
+    "review": "Source-dependent graph audit exit 0; no end-to-end proof, parser execution or experimentally established efficacy.",
+    "medium_status": "not submitted",
+    "arxiv_id": null,
+    "novelty": "not established",
+    "path": "publications/PUB-007/README.md"
+  },
+  {
+    "id": "PUB-008",
+    "title": "Linear-Norm Exchange Operators and Schur-Reduced Weighted Frames in Symmetric-Power Spectral Height Presentations",
+    "version": "1.3",
+    "doi": null,
+    "publication_status": "public GitHub discussion preprint; not externally peer reviewed",
+    "local_pdf_sha256": "afa42b12f4356341e59697ced614489e33608449a33c86a81bfa2e64d55dada6",
+    "source_sha256": "2bc25d6feaf70e38614cf05ddf7b68d25a7d99be0affe6d70a3c193733ef3238",
+    "source_pdf_text_match": true,
+    "source_pdf_byte_match": true,
+    "review": "Operator proof and Schur witnesses; script exit 0. Complete six-term degree budget is numerical, not interval certified; finite-X open.",
+    "medium_status": "not submitted",
+    "arxiv_id": null,
+    "novelty": "not established",
+    "path": "publications/PUB-008/README.md"
+  },
+  {
+    "id": "PUB-009",
+    "title": "Affine Stabilizer Rigidity and Finite-Horizon Residual Width of Partial Radix-Affine Systems",
+    "version": "0.3",
+    "doi": null,
+    "publication_status": "public GitHub discussion preprint; not externally peer reviewed",
+    "local_pdf_sha256": "a521e1abb5b377dbb40cf3eaa32f26b41584d36fa441ff61ba385525e9b04e7f",
+    "source_sha256": "36808b2111202bd89cba9136806f311f2b6998e4608d6a4eb61fc7f9f3dfd226",
+    "source_pdf_text_match": true,
+    "source_pdf_byte_match": true,
+    "review": "1,142 finite checks, 0 failures; quantitative novelty and variable-multiplier exact limit unestablished.",
+    "medium_status": "not submitted",
+    "arxiv_id": null,
+    "novelty": "not established",
+    "path": "publications/PUB-009/README.md"
   }
 ]

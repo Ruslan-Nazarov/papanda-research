@@ -22,3 +22,9 @@ The OP02 Q008 audit documents local executable checks of B(n), R_t, combinations
 - [Decision procedure](../results/PR-PUB-002-DECISION/README.md): torsion alone is insufficient; holomorphic remainder test required.
 
 The links between the last three are an editorial representation of mathematical prerequisites, not evidence that a program executed these graphs during discovery.
+
+## Public methodological case study (18 December 2026)
+
+- [PUB-007: Reverse Proof Reconstruction with Mathematical Hooks](../publications/PUB-007/README.md) formalizes the four-graph conception as a typed proof-audit protocol with explicit preconditions, expansion certificates, provenance, and strict STOP routing.
+- [PUB-008: Linear exchange norms and Schur reduction](../publications/PUB-008/README.md) exhibits analytical simplifications within the audited route, with a conditional numerical application.
+- [Open research hypotheses](../history/open-questions.md) distinguish conjectured representability and efficacy from tested software capabilities.

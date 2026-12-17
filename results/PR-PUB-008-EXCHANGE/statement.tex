@@ -1,0 +1,17 @@
+\begin{theorem}[Arbitrary-Schedule Linear Exchange Norm]\label{thm:linear_general}
+Suppose $\|\iota_s\|_{\mathrm{op}} \le M_{\mathrm{inc}}$ for all $s = 1, \dots, T_{\mathrm{inc}}$ and $\|\pi_t\|_{\mathrm{op}} \le M_{\mathrm{dec}}$ for all $t = 1, \dots, T_{\mathrm{dec}}$. Then for \emph{any} interleaving schedule $k : \{1, \dots, T_{\mathrm{dec}}\} \to \{0, \dots, T_{\mathrm{inc}}\}$ and \emph{any} ambient dimension $r \ge 1$ (without requiring $\iota_s, \pi_t$ to commute or share a basis),
+\begin{equation}\label{eq:general_cs}
+\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T_{\mathrm{inc}} M_{\mathrm{inc}}^2 + M_{\mathrm{dec}}^2 \sum_{t=1}^{T_{\mathrm{dec}}}\bigl(1 + k(t) M_{\mathrm{inc}}^2\bigr)}.
+\end{equation}
+In particular, in the unperturbed isometric/orthogonal-projection regime ($M_{\mathrm{inc}} = M_{\mathrm{dec}} = 1$) with $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$:
+\begin{enumerate}
+    \item For every interleaving schedule $k(t) \in \{0, \dots, T\}$,
+    \begin{equation}\label{eq:univ_lin}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T^2 + 2T} < T + 2.
+    \end{equation}
+    \item For the \texttt{H31} round-by-round schedule ($T = c_{\mathrm{cls}} J_0$ with $J_0 \ge 1$ rounds of $c_{\mathrm{cls}} \ge 1$ increases followed by $c_{\mathrm{cls}}$ decreases, so $k(t) = \lceil t/c_{\mathrm{cls}} \rceil c_{\mathrm{cls}}$),
+    \begin{equation}\label{eq:h31_sharp}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T + \frac{T(T + c_{\mathrm{cls}} + 2)}{2}} \le c_{\mathrm{cls}} J_0 + 2.
+    \end{equation}
+\end{enumerate}
+\end{theorem}

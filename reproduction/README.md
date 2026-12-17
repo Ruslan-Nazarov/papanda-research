@@ -12,3 +12,13 @@ Use ordinary Python, without optimization (assertions are essential). The local 
 | PUB-003 | source-to-proof audit and full release replay | Pending; historical G014 smoke test is not full verification. |
 
 [PUB-002 log](PUB-002/replay.log) · [PUB-004 log](PUB-004/replay.log). These are targeted checks, not independent validation of all theorems. The original packages and earlier failed runs remain in the private archive. Do not regenerate certificates by default.
+
+## Public snapshot extension (18 December 2026)
+
+| Paper | Command from repository root | Status |
+|---|---|---|
+| [PUB-007](PUB-007/README.md) | python3 reproduction/PUB-007/fetch_upstream_sources.py; python3 reproduction/PUB-007/beal_pub_g01_audit.py | Replay on hash-matching recovered public inputs: exit 0. Download helper is provided but live retrieval was not exercised. |
+| [PUB-008](PUB-008/README.md) | python3 reproduction/PUB-008/paper_b_verify.py | NumPy required; exit 0. Exact rational Schur witnesses and numerical operator checks; Part 4 is a numerical diagnostic, not full interval certification. |
+| [PUB-009](PUB-009/README.md) | python3 reproduction/PUB-009/verify.py | Exact finite test suite: 1,142 checks, 0 failures. |
+
+Previous Zenodo DOI continues to denote the previous archived snapshot, not this extension.

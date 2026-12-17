@@ -1,0 +1,12 @@
+\begin{theorem}[Exact prime-power rigidity criterion]\label{thm:rigidity}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ be a partial radix-affine system in a prime-power base $q = p^e$ ($p$ prime, $e \ge 1$, $2 \le |R| < q$). Then the reduction homomorphism $\pi_\ell : \Aff(S_\ell; q^\ell) \to \Aff(R; q)$ is injective ($\ker \pi_\ell = \{1\}$) for every $\ell \ge 2$ if and only if the digit set $R$ satisfies both:
+\begin{itemize}
+  \item[\textup{(R1)}] $R + p^{e-1} \not\equiv R \pmod q$ \textup{(}$R$ is not invariant under translation by $p^{e-1}$\textup{)};
+  \item[\textup{(R2)}] $|R \bmod p| \ge 2$ \textup{(}$R$ is not contained in a single residue class modulo $p$\textup{)}.
+\end{itemize}
+Moreover, whenever \textup{(R1)--(R2)} hold, $\Aff(R; q)$ contains no nontrivial translations, and therefore
+\begin{equation}\label{eq:unif_bound}
+  g_\ell = |\Aff(S_\ell; q^\ell)| \;\Big|\; |\Aff(R; q)| \;\Big|\; \varphi(q) = p^{e-1}(p - 1) < q
+\end{equation}
+uniformly for all $\ell \ge 1$. When $e = 1$ \textup{(}$p$ an odd prime\textup{)}, \textup{(R1)--(R2)} hold automatically for every proper subset $R$ with $2 \le |R| < p$, and furthermore $|\Aff(R; p)| \mid \gcd(p - 1, |R| - \mathbf{1}_{z_* \in R}) \le |R|$ whenever $|\Aff(R; p)| > 1$ \textup{(}where $z_* \in \Z/p\Z$ is the unique common fixed point of $\Aff(R; p)$\textup{)}.
+\end{theorem}

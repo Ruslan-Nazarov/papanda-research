@@ -1,0 +1,17 @@
+\begin{theorem}[Perturbed Exchange Operator Stability --- Gate-1 Part 1]\label{thm:gate1_exch}
+Assume \eqref{eq:gram_eps} holds for every class $c = 1, \dots, c_{\mathrm{cls}}$ with $0 \le \varepsilon < 1$. Then:
+\begin{enumerate}
+    \item Every inclusion and oblique coordinate projection satisfies
+    \[
+    \|\iota_s\|_{2 \to V} \le \sqrt{1+\varepsilon}, \qquad \|\pi_t\|_{V \to 2} \le \frac{1}{\sqrt{1-\varepsilon}}.
+    \]
+    \item For any schedule $(T_{\mathrm{inc}}, T_{\mathrm{dec}}, k)$ and any dimension $r \ge 1$, substituting $M_{\mathrm{inc}} = \sqrt{1+\varepsilon}$ and $M_{\mathrm{dec}} = (1-\varepsilon)^{-1/2}$ into \eqref{eq:general_cs} bounds $\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}}$. In particular, when $T_{\mathrm{inc}} = T_{\mathrm{dec}} = T$,
+    \begin{equation}\label{eq:gate1_amb}
+        \|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le 1 + \sqrt{T(1+\varepsilon) + \frac{1}{1-\varepsilon}\sum_{t=1}^{T}\bigl(1 + k(t)(1+\varepsilon)\bigr)} \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}\,(T + 2).
+    \end{equation}
+    \item If, in addition, the initial and final vectors in $V$ are expressed in perturbed bases $U_0, U_{\mathrm{fin}} : \C^r \to V$ satisfying $\opnorm{U_0^* U_0 - I_r} \le \varepsilon$ and $\opnorm{U_{\mathrm{fin}}^* U_{\mathrm{fin}} - I_r} \le \varepsilon$, then the coordinate-space operator $\widetilde{B}_{\mathrm{exch}} := \diag(U_{\mathrm{fin}}^{-1}, I, I)\,B_{\mathrm{exch}}\,\diag(U_0, I, I)$ satisfies
+    \begin{equation}\label{eq:gate1_coord}
+        \opnorm{\widetilde{B}_{\mathrm{exch}}} \le \sqrt{\frac{1+\varepsilon}{1-\varepsilon}}\,\|B_{\mathrm{exch}}\|_{\mathcal{H} \to \mathcal{H}} \le \frac{1+\varepsilon}{1-\varepsilon}\,(T + 2).
+    \end{equation}
+\end{enumerate}
+\end{theorem}

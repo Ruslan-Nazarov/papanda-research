@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,62,115}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Affine Stabilizer Rigidity and Finite-Horizon Residual Width of Partial Radix-Affine Systems},
+  pdfauthor={Ruslan Nazarov (Papanda Research)}
+}
+
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Aff}{Aff}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Rset}{R}
+
+\title{\bfseries Affine Stabilizer Rigidity and Finite-Horizon Residual Width of Partial Radix-Affine Systems}
+\author{Ruslan Nazarov\thanks{Papanda Research (public discussion preprint, v0.3, December 18, 2026). Original concept of certified contractions and carrier-change problem framing: R.~Nazarov. Mathematical formalization, proofs, independent cross-audit, and exact-arithmetic verification: Gemini and ChatGPT (see Section~\ref{sec:attribution}). Not externally peer-reviewed.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the finite-horizon survival languages of deterministic partial radix-affine systems in a prime-power base $q = p^e$ ($e \ge 1$, $p$ prime including $p = 2$). On a proper digit subset $R \subsetneq \Z/q\Z$ ($2 \le |R| < q$), each branch $h_d(x) = (a_d x + b_d)/q$ ($\gcd(a_d, p) = 1$, $a_d d + b_d \equiv 0 \pmod q$) acts on the residue class $x \equiv d \pmod q$. For prefix length $n$ and lookahead horizon $\ell$, the residual width $W(n, \ell)$ counts the distinct nonempty residual languages at boundary $n$ for the $(n+\ell)$-step survival language read least-significant digit first.
+
+First, we express $W(n, \ell)$ exactly as the number of ambient orbits of the affine stabilizer $\Aff(S_\ell; q^\ell)$ on $\Aff(\Z/q^\ell\Z)$ intersecting the reachable affine-pair set $\mathcal{P}_{n,\ell}$, and prove an exact ``if and only if'' rigidity criterion: the reduction $\pi_\ell : \Aff(S_\ell; q^\ell) \to \Aff(R; q)$ is injective for all $\ell \ge 2$ if and only if $R + p^{e-1} \not\equiv R \pmod q$ and $|R \bmod p| \ge 2$. Under these two digit conditions, the stabilizer order satisfies $g_\ell \mid |\Aff(R; q)| \mid \varphi(q) < q$ uniformly in $\ell$.
+
+Because fixed-horizon width is trivially bounded ($W(n, \ell) \le 2^{q^\ell} = O_\ell(1)$), all exponential lower bounds below hold on explicit linear lookahead horizons $\ell(n) = \Theta(n)$ (and hence for $\sup_{\ell \ge 1} W(n, \ell)$). Second, for equal multipliers $a_d \equiv a$ ($|a| \ge 2$), we prove the universal upper bound $\limsup_{n\to\infty} \frac{1}{n}\log \sup_{\ell \ge 1} W(n, \ell) \le \log\min(r, |a|)$ (exposing a carry-capacity bottleneck when $|a| < r$) and establish the exact exponential limit $\lim_{n\to\infty} \frac{1}{n}\log W(n, \ell(n)) = \lim_{n\to\infty} \frac{1}{n}\log\sup_{\ell\ge 1} W(n,\ell) = \log\min(r, |a|)$ on $\ell(n) = \lceil n\log_q|a|\rceil + C_*$ whenever the shifts $b_d$ cover $\min(r, |a|)$ residue classes modulo $|a|$.
+
+Third, for arbitrary variable multipliers with at least one $|a_{d_1}| \ge 2$ (where existence of an exact exponential limit remains open), we prove a universal $3$-block lower bound $W(n, \ell(n)) = \Omega(3^{n/3})$ on $\ell(n) = \lceil \frac{n}{3}\log_q|a_{d_0} a_{d_1}^2|\rceil + C_*$, and sharpen it via a $t_\pi$-bonacci word construction to $W(n, \ell(n)) = \Omega(\rho_{t_\pi}^n) \ge \Omega(\varphi^n)$ on $\ell(n) = \lceil n\log_q\max(|a_{d_0}|,|a_{d_1}|)\rceil + C_*$ whenever $|a_{d_0}| \neq |a_{d_1}|$ and a prime $\pi$ divides $a_{d_1}$ but not $a_{d_0}$. For two-branch mixed systems ($|a_0|=1, |a_1| \ge 2$), we pair this with the $\limsup$ entropy-capacity upper bound $\max_{\alpha \in [0,1]} \min(H(\alpha), \alpha\log|a_1|)$. We illustrate the theory on a concrete $2$-step Collatz survival system in base $q = 4$, pinching the $\liminf$ and $\limsup$ exponential growth bases of $\sup_\ell W(n,\ell)$ into $[1.83928, 1.95259]$, and test theorem predictions and boundary counterexamples with exact integer arithmetic ($1{,}142$ checks, $0$ failures). Qualitative automaticity is already known in the literature; because parts of one related preprint remain inaccessible and external peer review has not been conducted, the scientific novelty of the quantitative bounds is explicitly recorded as provisional / unestablished.
+\end{abstract}
+
+\section{Introduction}
+
+Piecewise-affine maps defined on residue classes of $\Z$---including residue-class-wise affine (RCWA) maps \cite{kohl2010simple} and the $3x+1$ (Collatz) conjugacy dynamics \cite{bernstein1996conjugacy}---induce natural formal languages when inputs are encoded in a fixed radix $q$. In the $p$-adic setting, Abram and Lagarias \cite{abram2014padic} studied $p$-adic path set fractals generated by finite automata and their closure under rational arithmetic, while Hare and V\'avra \cite{hare2024selfsimilar} established finite-state transducer recognizability for $p$-adic self-similar sets under Condition~(C). A qualitative automaticity dichotomy---that finite-state recognizability of thin rational affine attractors requires signed prime-power slopes---is already known in the literature \cite{hare2024selfsimilar,rstation72}.
+
+The present paper addresses a sharper, \emph{quantitative finite-horizon} question: when a deterministic partial radix-affine system in a prime-power base $q = p^e$ fails to be finite-state (i.e., at least one branch has $|a_d| \ge 2$), how fast does the \emph{finite-horizon residual width} $W(n, \ell)$ grow as a function of the prefix length $n$ and lookahead horizon $\ell$?
+
+To answer this precisely, two obstructions must be resolved:
+\begin{enumerate}
+  \item \textbf{Stabilizer collapse.} Distinct reachable affine transformations $(A(w), C(w)) \bmod q^\ell$ after $n$ steps can generate identical residual languages if they lie in the same orbit of the affine stabilizer $\Aff(S_\ell; q^\ell)$ of the $\ell$-step survival set $S_\ell \subseteq \Z/q^\ell\Z$. If $|\Aff(S_\ell; q^\ell)|$ were allowed to grow with $\ell$, exponential growth in reachable affine pairs $|\mathcal{P}_{n,\ell}|$ would not automatically imply exponential growth in $W(n, \ell)$.
+  \item \textbf{Variable-multiplier separation and carry capacity.} When multipliers $a_d$ vary across branches (or satisfy $1 < |a| < q$), naive digit-counting arguments fail: small multipliers impose a carry-interval capacity ceiling ($|a| < r$), while unequal multipliers require $\pi$-adic separation across words of identical or distinct multiplicative weights.
+\end{enumerate}
+
+Our main contributions resolve both obstructions cleanly for all prime-power bases $q = p^e$ (including the binary-power case $p = 2$, $e \ge 2$):
+\begin{itemize}
+  \item \textbf{Exact ambient orbit-width formula (Proposition~\ref{prop:orbit}):} $W(n, \ell)$ equals the number of ambient orbits of $\Aff(S_\ell; q^\ell)$ on $\Aff(\Z/q^\ell\Z)$ intersecting $\mathcal{P}_{n,\ell}$ (correcting the naive assumption that $\mathcal{P}_{n,\ell}$ is stabilizer-invariant).
+  \item \textbf{Exact prime-power rigidity criterion (Theorem~\ref{thm:rigidity}):} For any prime power $q = p^e$ ($e \ge 1$, $2 \le |R| < q$), the reduction $\pi_\ell : \Aff(S_\ell; q^\ell) \to \Aff(R; q)$ is injective for all $\ell \ge 2$ if and only if
+  \begin{equation*}
+    \text{(R1)}\quad R + p^{e-1} \not\equiv R \pmod q
+    \qquad\text{and}\qquad
+    \text{(R2)}\quad |R \bmod p| \ge 2.
+  \end{equation*}
+  Under (R1)--(R2), $g_\ell := |\Aff(S_\ell; q^\ell)|$ divides $|\Aff(R; q)|$, which divides $\varphi(q) = p^{e-1}(p-1) < q$, uniformly in $\ell$.
+  \item \textbf{Exact equal-multiplier growth rate and capacity bottleneck (Theorem~\ref{thm:equal}):} Under (R1)--(R2) and $a_d \equiv a$ ($|a| \ge 2$), $\limsup_{n\to\infty}\frac{1}{n}\log\sup_\ell W(n,\ell) \le \log\min(r, |a|)$, with exact equality on linear horizons $\ell(n) = \lceil n\log_q|a|\rceil + C_*$ whenever $\{b_d \bmod |a| : d \in R\}$ has size $\min(r, |a|)$.
+  \item \textbf{Quantitative variable-multiplier bounds (Theorem~\ref{thm:variable}):} Under (R1)--(R2) and $\exists d_1 \in R$ with $|a_{d_1}| \ge 2$, we prove a universal $3$-block lower bound $W(n, \ell(n)) = \Omega(3^{n/3}) \approx \Omega(1.4422^n)$ for $n \ge 3(c_1+1)$ on the linear horizon $\ell(n) = \lceil \frac{n}{3}\log_q|a_{d_0} a_{d_1}^2|\rceil + C_*$; when $|a_{d_0}| \neq |a_{d_1}|$ and $\exists \pi \mid a_{d_1}$ with $\pi \nmid a_{d_0}$, a $t_\pi$-bonacci construction yields $W(n, \ell(n)) = \Omega(\rho_{t_\pi}^n) \ge \Omega(\varphi^n)$ for $n \ge c_2 + 1$ on $\ell(n) = \lceil n\log_q\max(|a_{d_0}|,|a_{d_1}|)\rceil + C_*$ ($\rho_2 = \varphi \approx 1.61803$, $\rho_3 \approx 1.83929$, $\rho_4 \approx 1.92756$, $\rho_5 \approx 1.96595$); for two-branch mixed systems ($|a_0|=1, |a_1|\ge 2$), a $\limsup$ entropy-capacity upper bound $\max_{\alpha\in[0,1]}\min(H(\alpha), \alpha\log|a_1|)$ bounds $\limsup_{n\to\infty}\frac{1}{n}\log\sup_{\ell\ge 1} W(n,\ell)$ without assuming that an exact limit exists.
+\end{itemize}
+
+\textbf{Scope, novelty boundaries, and non-claims.} Throughout this paper, $W(n, \ell)$ denotes the number of distinct nonempty residual languages at prefix boundary $n$ for horizon $\ell$ in least-significant-digit-first radix-$q$ encoding. It must be strictly distinguished from the total state count of a complete minimal DFA (which includes rejecting states and all prefix lengths, as studied for Collatz stopping sets in \cite{rstation373}). Likewise, fixed-horizon width $W(n, \ell)$ is trivially bounded by $2^{q^\ell} = O_\ell(1)$: every exponential lower bound in Theorems~\ref{thm:equal} and~\ref{thm:variable} refers strictly to an explicit linear horizon $\ell(n) = \Theta(n)$ (and hence to $\sup_{\ell \ge 1} W(n, \ell)$), and an exact exponential limit is established only in the equal-multiplier full-coverage regime of Theorem~\ref{thm:equal}(iii) (for variable multipliers in Theorem~\ref{thm:variable}, only $\liminf$/asymptotic lower bounds and $\limsup$ upper bounds are proved). Concerning scientific novelty, we explicitly separate three tiers (detailed in Section~\ref{sec:discussion}): (1) classical Myhill--Nerode equivalence \cite{nerode1958linear} and known qualitative automaticity \cite{hare2024selfsimilar,rstation72} (not claimed as new); (2) algebraic specialization of residual equivalence to ambient $\Aff(S_\ell; q^\ell)$-orbits (Proposition~\ref{prop:orbit}); and (3) the quantitative results in Theorems~\ref{thm:rigidity}--\ref{thm:variable}, whose novelty is explicitly marked \emph{provisional / unestablished} pending full access to \cite{rstation373} and external peer review. We make no claims about lower bounds for arbitrary algorithms, register machines, or alternative encodings, nor any claim toward resolving the Collatz conjecture.
+
+\section{Definitions and Exact Ambient Orbit-Width Formula}\label{sec:setup}
+
+\begin{definition}[Partial radix-affine system]\label{def:system}
+Let $q = p^e$ be a prime power ($p$ prime, $e \ge 1$) and let $R \subsetneq \Z/q\Z$ be a proper residue subset of cardinality $r = |R|$ with $2 \le r < q$ (note that this excludes $q = 2$, where no such $R$ exists). A \emph{partial radix-affine system} $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ assigns to each $d \in R$ an affine branch
+\begin{equation*}
+  h_d(x) = \frac{a_d x + b_d}{q}, \qquad a_d, b_d \in \Z,\quad \gcd(a_d, p) = 1,\quad a_d d + b_d \equiv 0 \pmod q,
+\end{equation*}
+defined on the residue class $x \equiv d \pmod q$. The system is deterministic: at each step, an integer $x \in \Z$ survives if and only if $(x \bmod q) \in R$, in which case $x \mapsto h_{x \bmod q}(x) \in \Z$.
+\end{definition}
+
+For a word $w = d_0 d_1 \cdots d_{n-1} \in R^n$ of length $n \ge 0$, define the composition $h_w := h_{d_{n-1}} \circ \cdots \circ h_{d_0}$ (with $h_\varepsilon = \mathrm{id}$). By induction on $n$,
+\begin{equation}\label{eq:hw}
+  h_w(x) = \frac{A(w) x + B(w)}{q^n},
+\end{equation}
+where
+\begin{equation}\label{eq:AB}
+  A(w) = \prod_{i=0}^{n-1} a_{d_i}, \qquad B(w) = \sum_{i=0}^{n-1} b_{d_i} q^i \prod_{j=i+1}^{n-1} a_{d_j}.
+\end{equation}
+Because $\gcd(A(w), p) = 1$, every itinerary $w \in R^n$ is realized by a unique residue class $t_w \in \{0, 1, \dots, q^n - 1\}$ modulo $q^n$, obtained by solving $h_{d_0 \cdots d_{k-1}}(t_w) \equiv d_k \pmod q$ sequentially for $k = 0, \dots, n-1$. Let
+\begin{equation*}
+  S_\ell := \{t_w \bmod q^\ell : w \in R^\ell\} \subseteq \Z/q^\ell\Z
+\end{equation*}
+denote the $\ell$-step survival set; it has exact cardinality $|S_\ell| = r^\ell$. For each $w \in R^n$, setting $C(w) := h_w(t_w) = (A(w) t_w + B(w))/q^n \in \Z$ gives
+\begin{equation}\label{eq:shift}
+  h_w(t_w + q^n y) = A(w) y + C(w) \qquad \forall y \in \Z.
+\end{equation}
+Note that $q^n C(w) = A(w) t_w + B(w)$, so
+\begin{equation}\label{eq:cong}
+  q^n C(w) \equiv B(w) \pmod{A(w)}.
+\end{equation}
+
+Let $\mathcal{P}_n(\Z) := \{(A(w), C(w)) : w \in R^n\} \subseteq \Z \times \Z$ be the set of reachable integer affine pairs, and let $\mathcal{P}_{n,\ell} \subseteq \Aff(\Z/q^\ell\Z) := (\Z/q^\ell\Z)^\times \times (\Z/q^\ell\Z)$ denote its componentwise reduction modulo $q^\ell$.
+
+\begin{definition}[Finite-horizon residual width]\label{def:width}
+Reading an integer $x = t + q^n y$ least-significant digit first in base $q$, a length-$n$ prefix $t \in S_n$ (corresponding to a unique itinerary $w \in R^n$) admits a length-$\ell$ suffix $y \in \Z/q^\ell\Z$ in $S_{n+\ell}$ if and only if $h_w(t + q^n y) \in S_\ell \pmod{q^\ell}$. Its \emph{horizon-$\ell$ residual language} is
+\begin{equation*}
+  \mathcal{R}_{w,\ell} := \bigl\{ y \in \Z/q^\ell\Z : A(w) y + C(w) \in S_\ell \pmod{q^\ell} \bigr\} = A(w)^{-1}\bigl(S_\ell - C(w)\bigr) \pmod{q^\ell}.
+\end{equation*}
+The \emph{finite-horizon residual width} at boundary $n$ with lookahead $\ell$ is
+\begin{equation*}
+  W(n, \ell) := \#\{\mathcal{R}_{w,\ell} : w \in R^n\}.
+\end{equation*}
+\end{definition}
+
+By classical Myhill--Nerode equivalence \cite{nerode1958linear}, any deterministic finite automaton recognizing the $(n+\ell)$-step survival language $S_{n+\ell}$ (read least-significant digit first) must possess at least $W(n, \ell)$ distinct states reachable after $n$ input digits.
+
+Let $\Aff(S_\ell; q^\ell) := \{(\lambda, \mu) \in \Aff(\Z/q^\ell\Z) : \lambda S_\ell + \mu = S_\ell \text{ in } \Z/q^\ell\Z\}$ be the affine stabilizer of $S_\ell$, of order $g_\ell := |\Aff(S_\ell; q^\ell)|$. It acts freely on the left of the full affine group $\Aff(\Z/q^\ell\Z)$ via
+\begin{equation*}
+  (\lambda, \mu) \cdot (A, C) := (\lambda A \bmod q^\ell,\; \lambda C + \mu \bmod q^\ell).
+\end{equation*}
+Define the equivalence relation $(A, C) \sim_\ell (A', C')$ on $\Aff(\Z/q^\ell\Z)$ by membership in the same $\Aff(S_\ell; q^\ell)$-orbit.
+
+\begin{proposition}[Exact ambient orbit-width formula]\label{prop:orbit}
+For every $n \ge 1$ and $\ell \ge 1$, two words $w, w' \in R^n$ have $\mathcal{R}_{w,\ell} = \mathcal{R}_{w',\ell}$ if and only if $(A(w), C(w)) \sim_\ell (A(w'), C(w'))$ modulo $q^\ell$. Consequently,
+\begin{equation}\label{eq:orbit}
+  W(n, \ell) = \bigl|\mathcal{P}_{n,\ell} / {\sim_\ell}\bigr| = \#\Bigl\{\mathcal{O} \in \Aff(\Z/q^\ell\Z)/\Aff(S_\ell; q^\ell) : \mathcal{O} \cap \mathcal{P}_{n,\ell} \neq \emptyset\Bigr\},
+\end{equation}
+and hence
+\begin{equation}\label{eq:sandwich}
+  \frac{|\mathcal{P}_{n,\ell}|}{g_\ell} \le W(n, \ell) \le |\mathcal{P}_{n,\ell}|.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Working modulo $q^\ell$, $\mathcal{R}_{w,\ell} = \mathcal{R}_{w',\ell}$ holds if and only if $A^{-1}(S_\ell - C) = (A')^{-1}(S_\ell - C')$, where $(A, C)$ and $(A', C')$ are the reductions of $(A(w), C(w))$ and $(A(w'), C(w'))$. Multiplying on the left by $A'$ and setting $\lambda := A' A^{-1} \in (\Z/q^\ell\Z)^\times$ and $\mu := C' - \lambda C \in \Z/q^\ell\Z$, this equality is equivalent to $\lambda S_\ell + \mu = S_\ell$, i.e., $(\lambda, \mu) \in \Aff(S_\ell; q^\ell)$ with $(A', C') = (\lambda, \mu) \cdot (A, C)$. Thus the distinct residual languages biject with the ambient $\Aff(S_\ell; q^\ell)$-orbits in $\Aff(\Z/q^\ell\Z)$ that intersect $\mathcal{P}_{n,\ell}$. Since $\Aff(S_\ell; q^\ell)$ acts freely on $\Aff(\Z/q^\ell\Z)$, every orbit $\mathcal{O}$ has size $g_\ell$, so $|\mathcal{O} \cap \mathcal{P}_{n,\ell}| \le g_\ell$, yielding \eqref{eq:sandwich}.
+\end{proof}
+
+\begin{remark}[Non-invariance of $\mathcal{P}_{n,\ell}$]\label{rem:noninv}
+The reachable set $\mathcal{P}_{n,\ell}$ itself need not be invariant under $\Aff(S_\ell; q^\ell)$, so writing $\mathcal{P}_{n,\ell}/\Aff(S_\ell; q^\ell)$ as a group action quotient on $\mathcal{P}_{n,\ell}$ would be inaccurate. For example, for $q = 3$, $R = \{0, 1\}$, $h_0(x) = x/3$, $h_1(x) = (2x+1)/3$, at $n = 2, \ell = 1$ we have $\mathcal{P}_{2,1} = \{(1,0), (1,1), (2,1)\}$ and $(2, 1) \in \Aff(S_1; 3)$, yet $(2, 1) \cdot (1, 1) = (2, 0) \notin \mathcal{P}_{2,1}$; nevertheless, \eqref{eq:orbit} gives $W(2, 1) = 2$ exactly.
+\end{remark}
+
+\section{Exact Prime-Power Affine Stabilizer Rigidity}\label{sec:rigidity}
+
+Since $S_\ell \bmod q = R$, componentwise reduction modulo $q$ induces a group homomorphism
+\begin{equation*}
+  \pi_\ell : \Aff(S_\ell; q^\ell) \longrightarrow \Aff(R; q), \qquad (\lambda, \mu) \longmapsto (\lambda \bmod q,\; \mu \bmod q).
+\end{equation*}
+
+\begin{theorem}[Exact prime-power rigidity criterion]\label{thm:rigidity}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ be a partial radix-affine system in a prime-power base $q = p^e$ ($p$ prime, $e \ge 1$, $2 \le |R| < q$). Then the reduction homomorphism $\pi_\ell : \Aff(S_\ell; q^\ell) \to \Aff(R; q)$ is injective ($\ker \pi_\ell = \{1\}$) for every $\ell \ge 2$ if and only if the digit set $R$ satisfies both:
+\begin{itemize}
+  \item[\textup{(R1)}] $R + p^{e-1} \not\equiv R \pmod q$ \textup{(}$R$ is not invariant under translation by $p^{e-1}$\textup{)};
+  \item[\textup{(R2)}] $|R \bmod p| \ge 2$ \textup{(}$R$ is not contained in a single residue class modulo $p$\textup{)}.
+\end{itemize}
+Moreover, whenever \textup{(R1)--(R2)} hold, $\Aff(R; q)$ contains no nontrivial translations, and therefore
+\begin{equation}\label{eq:unif_bound}
+  g_\ell = |\Aff(S_\ell; q^\ell)| \;\Big|\; |\Aff(R; q)| \;\Big|\; \varphi(q) = p^{e-1}(p - 1) < q
+\end{equation}
+uniformly for all $\ell \ge 1$. When $e = 1$ \textup{(}$p$ an odd prime\textup{)}, \textup{(R1)--(R2)} hold automatically for every proper subset $R$ with $2 \le |R| < p$, and furthermore $|\Aff(R; p)| \mid \gcd(p - 1, |R| - \mathbf{1}_{z_* \in R}) \le |R|$ whenever $|\Aff(R; p)| > 1$ \textup{(}where $z_* \in \Z/p\Z$ is the unique common fixed point of $\Aff(R; p)$\textup{)}.
+\end{theorem}
+
+\begin{proof}
+We give a unified proof covering all $q = p^e$ ($e \ge 1$, $2 \le |R| < q$). Note that if $p = 2$, then $2 \le |R| < q$ forces $e \ge 2$. Let $\ell \ge 2$, $N := e\ell$, and $K_\ell := \ker \pi_\ell$.
+
+\emph{Step 1: Elements of order $p$ in $K_\ell$.}\par
+The kernel $K_\ell$ is a subgroup of the finite $p$-group $\ker(\Aff(\Z/p^N\Z) \to \Aff(\Z/p^e\Z))$. If $K_\ell \neq \{1\}$, it contains an element $f(z) = \lambda z + \mu$ of exact order $p$, with $\lambda \equiv 1 \pmod{p^e}$ and $\mu \equiv 0 \pmod{p^e}$.
+\begin{itemize}
+  \item If $p$ is odd ($e \ge 1$, $N \ge 2$), the Lifting the Exponent (LTE) lemma gives $v_p(\lambda^p - 1) = v_p(\lambda - 1) + 1$, so $\lambda^p \equiv 1 \pmod{p^N}$ implies $\lambda \equiv 1 + c p^{N-1} \pmod{p^N}$ for some $c \in \Z$. Moreover, $\sum_{j=0}^{p-1} \lambda^j \equiv p + c \binom{p}{2} p^{N-1} \equiv p \pmod{p^N}$ since $p \mid \binom{p}{2}$.
+  \item If $p = 2$ ($e \ge 2$, $N \ge 4$), we have $\lambda \equiv 1 \pmod 4$, so $v_2(\lambda^2 - 1) = v_2(\lambda - 1) + 1$, giving $\lambda \equiv 1 + c 2^{N-1} \pmod{2^N}$. Then $f^2(z) = \lambda^2 z + \mu(\lambda + 1) \equiv z + \mu(2 + c 2^{N-1}) \pmod{2^N}$. Since $2^e \mid \mu$ and $e + N - 1 \ge N + 1 > N$, the cross-term $\mu c 2^{N-1}$ vanishes modulo $2^N$.
+\end{itemize}
+In both cases, $f^p(z) \equiv z + p\mu \pmod{p^N}$, so $p\mu \equiv 0 \pmod{p^N}$, i.e., $\mu \equiv d p^{N-1} \pmod{p^N}$. Thus every order-$p$ element of $K_\ell$ takes the form
+\begin{equation}\label{eq:order_p}
+  f(z) \equiv z + (c z + d) p^{e\ell - 1} \pmod{q^\ell}, \qquad (c, d) \not\equiv (0, 0) \pmod p.
+\end{equation}
+
+\emph{Step 2: Sufficiency of \textup{(R1)--(R2)}.}
+Write $p^{e\ell - 1} = q^{\ell - 1} p^{e - 1}$. For any $z \in S_\ell$, \eqref{eq:order_p} implies $f(z) \equiv z \pmod{q^{\ell - 1}}$, so $z$ and $f(z)$ follow the exact same $(\ell - 1)$-step itinerary $w = d_0 d_1 \cdots d_{\ell - 2} \in R^{\ell - 1}$. Applying $h_w$ via \eqref{eq:hw} and noting $z \equiv d_0 \pmod p$, we obtain
+\begin{equation}\label{eq:last_digit}
+  h_w(f(z)) \equiv h_w(z) + A(w)(c d_0 + d) p^{e - 1} \pmod q.
+\end{equation}
+For each fixed $w \in R^{\ell - 1}$, as $z$ ranges over the $r$ elements of $S_\ell$ with prefix $w$, the final digit $h_w(z) \bmod q$ ranges over the entire set $R$. Consequently, $f(S_\ell) = S_\ell$ holds if and only if
+\begin{equation*}
+  R + A(w)(c d_0 + d) p^{e - 1} \equiv R \pmod q \qquad \forall w = d_0 \cdots d_{\ell - 2} \in R^{\ell - 1}.
+\end{equation*}
+Since $\gcd(A(w), p) = 1$, whenever $c d_0 + d \not\equiv 0 \pmod p$ the element $A(w)(c d_0 + d) p^{e-1}$ generates the subgroup $p^{e-1}\Z/q\Z$, forcing $R + p^{e-1} \equiv R \pmod q$, contrary to (R1). Hence $c d_0 + d \equiv 0 \pmod p$ for every $d_0 \in R$. If $c \equiv 0 \pmod p$, then $d \equiv 0 \pmod p$, contradicting $(c, d) \not\equiv (0, 0) \pmod p$. If $c \not\equiv 0 \pmod p$, then $d_0 \equiv -c^{-1} d \pmod p$ is unique, contradicting (R2). Therefore $K_\ell = \{1\}$.
+
+\emph{Step 3: Necessity of \textup{(R1)} and \textup{(R2)}.}
+\begin{itemize}
+  \item If (R1) fails ($R + p^{e-1} \equiv R \pmod q$), let $f(z) = z + p^{e\ell - 1} \pmod{q^\ell}$. By \eqref{eq:last_digit} with $(c, d) = (0, 1)$, $h_w(f(z)) - h_w(z) \equiv A(w) p^{e-1} \pmod q$ is a multiple of $p^{e-1}$, hence preserves $R$. Thus $1 \neq f \in K_\ell$.
+  \item If (R2) fails ($R \subseteq d_* + p\Z/q\Z$), let $f(z) = (1 + p^{e\ell - 1}) z - d_* p^{e\ell - 1} \pmod{q^\ell}$. Every $z \in S_\ell$ satisfies $z \equiv d_* \pmod p$, so $f(z) \equiv z + (z - d_*) p^{e\ell - 1} \equiv z \pmod{q^\ell}$. Thus $1 \neq f \in K_\ell$ fixes $S_\ell$ pointwise.
+\end{itemize}
+
+\emph{Step 4: Uniform stabilizer bound.}
+Under (R1), $\Aff(R; q)$ cannot contain any nontrivial translation $z \mapsto z + \mu$ ($\mu \not\equiv 0 \pmod{p^e}$), because every nontrivial subgroup of the cyclic $p$-group $\Z/p^e\Z$ contains $p^{e-1}\Z/p^e\Z$, which would violate (R1). Thus the multiplicative projection $\Aff(R; q) \to (\Z/q\Z)^\times$ is injective, proving \eqref{eq:unif_bound}. For $e = 1$ ($p$ odd), $(\Z/p\Z)^\times$ is cyclic; if $|\Aff(R; p)| > 1$, a generator $(\lambda_0, \mu_0)$ with $\lambda_0 \not\equiv 1 \pmod p$ has a unique fixed point $z_* = \mu_0 (1 - \lambda_0)^{-1} \in \Z/p\Z$, which is fixed by the entire group $\Aff(R; p)$, while $\Aff(R; p)$ acts freely on $R \setminus \{z_*\}$. Hence $|\Aff(R; p)|$ divides both $p - 1$ and $|R| - \mathbf{1}_{z_* \in R}$.
+\end{proof}
+
+\begin{remark}[Smallest prime with trivial stabilizer]\label{rem:census}
+For $e = 1$, exhaustive enumeration (verified in \texttt{verify.py}, Section~1) shows that no proper subset $R \subsetneq \Z/q\Z$ ($2 \le |R| < q$) has trivial $\Aff(R; q) = \{1\}$ for $q \in \{3, 5, 7\}$: e.g., $q = 5, R = \{0, 1, 3\}$ admits the reflection $z \mapsto 1 - z \pmod 5$, and $q = 7, R = \{0, 1, 3\}$ admits the $3$-cycle $z \mapsto 2z + 1 \pmod 7$. The smallest prime admitting $|\Aff(R; q)| = 1$ is $q = 11$ (with $1{,}320$ such subsets, the lexicographically smallest being $R = \{0, 1, 3\}$).
+\end{remark}
+
+\section{Equal Multipliers: Capacity Bottleneck and Exact Growth Rate}\label{sec:equal}
+
+We now determine the exact exponential growth rate of $W(n, \ell)$ when all branches share a common multiplier $a_d \equiv a$.
+
+\begin{theorem}[Equal multipliers: capacity bottleneck and exact rate]\label{thm:equal}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ satisfy \textup{(R1)--(R2)} in a prime-power base $q = p^e$ ($r = |R| \ge 2$), and suppose $a_d \equiv a$ for all $d \in R$ with $\gcd(a, p) = 1$.
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Bounded width ($|a| = 1$):} If $|a| = 1$, then $W(n, \ell) \le |\mathcal{P}_n(\Z)| = O(1)$ uniformly in $(n, \ell)$.
+  \item[\textup{(ii)}] \textbf{Universal capacity ceiling ($|a| \ge 2$):} If $|a| \ge 2$, then for all $n \ge 1$ and $\ell \ge 1$,
+  \begin{equation}\label{eq:cap_ub}
+    W(n, \ell) \le |\mathcal{P}_n(\Z)| \le \min\bigl(r^n,\; (1 + o(1)) |a|^n\bigr),
+  \end{equation}
+  and consequently
+  \begin{equation*}
+    \limsup_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) \le \log\min(r, |a|).
+  \end{equation*}
+  \item[\textup{(iii)}] \textbf{Lower bound and exact rate ($|a| \ge 2$):} Let $m := \#\{b_d \bmod |a| : d \in R\}$. If $m \ge 2$, then $|\mathcal{P}_n(\Z)| \ge m^n$ for all $n \ge 1$, and there exists a constant $C_* = C_*(\mathcal{H})$ such that on the linear horizon $\ell(n) := \lceil n \log_q |a| \rceil + C_*$,
+  \begin{equation*}
+    W(n, \ell(n)) \ge \frac{m^n}{\varphi(q)}.
+  \end{equation*}
+  In particular, whenever $m = \min(r, |a|)$ \textup{(}including the sub-base regime $1 < |a| < q$\textup{)},
+  \begin{equation}\label{eq:exact_rate}
+    \lim_{n\to\infty} \frac{1}{n} \log W(n, \ell(n)) = \lim_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) = \log\min(r, |a|).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $B_{\max} := \max_{d \in R} |b_d|$. For every $w \in R^n$, $A(w) = a^n$ and $C(w) = (a^n t_w + B(w))/q^n$ with $0 \le t_w < q^n$ and
+\begin{equation}\label{eq:B_bound}
+  \frac{|B(w)|}{q^n} \le \frac{B_{\max}}{q^n} \sum_{i=0}^{n-1} q^i |a|^{n-1-i}.
+\end{equation}
+For (i), when $|a| = 1$, $|B(w)|/q^n \le B_{\max}/(q - 1)$, so $|C(w)| \le 1 + B_{\max}/(q - 1)$ and $A(w) \in \{-1, 1\}$, giving $|\mathcal{P}_n(\Z)| = O(1)$.
+
+For (ii), since $\gcd(a, p) = 1$, we have $|a| \neq q$. If $|a| < q$, then $|B(w)|/q^n \le B_{\max}/(q - |a|) = O(1)$; if $|a| > q$, then $|B(w)|/q^n \le B_{\max} (|a|/q)^n / (|a| - q) = o(|a|^n)$ because $q \ge 3$. Meanwhile, $a^n t_w / q^n$ lies in $[0, |a|^n)$ (if $a^n > 0$) or $(-|a|^n, 0]$ (if $a^n < 0$). Hence all integer values $C(w)$ lie in an interval of length $(1 + o(1))|a|^n$. Combined with the trivial word-count bound $|\mathcal{P}_n(\Z)| \le |R^n| = r^n$, this proves \eqref{eq:cap_ub}.
+
+For (iii), pick a subset $R' \subseteq R$ of size $m$ whose shifts $b_d$ are pairwise incongruent modulo $|a|$. For any two distinct words $w \neq w' \in (R')^n$, let $i^* = \max\{i : d_i \neq d'_i\}$. By \eqref{eq:AB},
+\begin{equation*}
+  B(w) - B(w') = a^{n - 1 - i^*} \left[ (b_{d_{i^*}} - b_{d'_{i^*}}) q^{i^*} + a \sum_{i < i^*} (b_{d_i} - b_{d'_i}) q^i a^{i^* - 1 - i} \right].
+\end{equation*}
+Because $\gcd(q, a) = 1$ and $|a| \nmid (b_{d_{i^*}} - b_{d'_{i^*}})$, the bracketed integer is not divisible by $|a|$, so $a^n \nmid (B(w) - B(w'))$. By \eqref{eq:cong} and $\gcd(q, a) = 1$, it follows that $C(w) \neq C(w')$. Thus $|\mathcal{P}_n(\Z)| \ge m^n$. Note that $|B(w)|/q^n \le B_{\max}|a|^n / |q - |a||$ holds uniformly for all $n \ge 1$ in both regimes $|a| < q$ (since $1 \le |a|^n$) and $|a| > q$ (since $(|a|/q)^n \le |a|^n$), so $|C(w)| \le (1 + B_{\max}/|q - |a||)|a|^n$. Choosing $C_* = C_*(\mathcal{H})$ so that $q^{C_*} > 2(1 + B_{\max}/|q - |a||)$ therefore ensures $q^{\ell(n)} > 2\max_{w} |C(w)|$ for all $n \ge 1$, keeping all $m^n$ pairs distinct modulo $q^{\ell(n)}$. Applying Proposition~\ref{prop:orbit} and Theorem~\ref{thm:rigidity} ($g_\ell \le \varphi(q)$) yields $W(n, \ell(n)) \ge m^n / \varphi(q)$, and \eqref{eq:exact_rate} follows immediately when $m = \min(r, |a|)$.
+\end{proof}
+
+\begin{remark}[Capacity bottleneck vs.\ residue coverage]
+Theorem~\ref{thm:equal}(ii) exhibits a genuine carry-capacity bottleneck when $|a| < r$: for instance, $q = 5, R = \{0, 1, 2\}, a = 2, b_d = (0, 3, 1)$ has $r^n = 3^n$ itineraries, yet $|\mathcal{P}_n(\Z)| = 2^n$ exactly for all $n \ge 1$. Conversely, the residue-coverage condition $m = \min(r, |a|)$ refers specifically to $b_d \bmod |a|$ (not merely $d \bmod |a|$): for $q = 5, R = \{0, 1, 2\}, a = 3, b_d = (0, -3, -6)$, all shifts satisfy $b_d \equiv 0 \pmod 3$ ($m = 1$), so $|\mathcal{P}_n(\Z)| = 3^{n-1} < 3^n$ (verified in \texttt{verify.py}, Section~3).
+\end{remark}
+
+\section{Variable Multipliers: $3$-Block, $t_\pi$-bonacci, and Entropy-Capacity Bounds}\label{sec:variable}
+
+When multipliers vary across branches, we establish two quantitative exponential lower bounds---one completely universal, the other sharper under a mild coprimality condition---together with a separate upper bound for two-branch mixed systems.
+
+Let $d_0, d_1 \in R$ be two distinct digits and define the \emph{cross-commutator}
+\begin{equation}\label{eq:Delta}
+  \Delta := B(d_0 d_1) - B(d_1 d_0) = (a_{d_1} - q) b_{d_0} - (a_{d_0} - q) b_{d_1}.
+\end{equation}
+Since $b_d \equiv -a_d d \pmod q$, we have
+\begin{equation}\label{eq:Delta_nonzero}
+  \Delta \equiv a_{d_1}(-a_{d_0} d_0) - a_{d_0}(-a_{d_1} d_1) = a_{d_0} a_{d_1}(d_1 - d_0) \not\equiv 0 \pmod q,
+\end{equation}
+because $\gcd(a_{d_0} a_{d_1}, p) = 1$ and $d_1 \not\equiv d_0 \pmod q$. In particular, $\Delta \neq 0$ unconditionally.
+
+\begin{theorem}[Quantitative exponential bounds for variable multipliers]\label{thm:variable}
+Let $\mathcal{H} = (q, R, \{h_d\}_{d \in R})$ satisfy \textup{(R1)--(R2)} in a prime-power base $q = p^e$, and suppose there exists $d_1 \in R$ with $|a_{d_1}| \ge 2$. Pick any $d_0 \in R \setminus \{d_1\}$ and let $\Delta \neq 0$ be as in \eqref{eq:Delta}.
+
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Universal $3$-block lower bound:} Pick any prime $\pi \mid a_{d_1}$ \textup{(}necessarily $\pi \neq p$\textup{)}, and set $v_1 := v_\pi(a_{d_1}) \ge 1$, $v_0 := v_\pi(a_{d_0}) \ge 0$, $\tilde{v} := v_0 + 2v_1$, $\nu := v_\pi(\Delta) \ge 0$, and $c_1 := \lfloor (\nu + v_1)/\tilde{v} \rfloor$. Then there exists $C_* = C_*(\mathcal{H})$ such that for all $n \ge 3(c_1 + 1)$, on the linear horizon $\ell(n) := \lceil \frac{n}{3}\log_q |a_{d_0} a_{d_1}^2| \rceil + C_*$,
+  \begin{equation}\label{eq:3block}
+    W(n, \ell(n)) \ge \frac{1}{\varphi(q)} 3^{\lfloor n/3 \rfloor - c_1} = \Omega\bigl(3^{n/3}\bigr) \approx \Omega(1.4422^n).
+  \end{equation}
+
+  \item[\textup{(b)}] \textbf{$t_\pi$-bonacci lower bound:} Suppose further that $|a_{d_0}| \neq |a_{d_1}|$ and there exists a prime $\pi \mid a_{d_1}$ with $\pi \nmid a_{d_0}$ \textup{(}this holds automatically whenever $|a_{d_0}| = 1$ and $|a_{d_1}| \ge 2$\textup{)}. Set $c_2 := \lfloor \nu / v_1 \rfloor$ and
+  \begin{equation}\label{eq:tpi}
+    t_\pi := \begin{cases}
+      \pi, & \text{if } q \equiv a_{d_0} \pmod\pi, \\
+      \ord_\pi(q a_{d_0}^{-1}), & \text{if } q \not\equiv a_{d_0} \pmod\pi.
+    \end{cases}
+  \end{equation}
+  Then $t_\pi \ge 2$, and there exists $C_* = C_*(\mathcal{H})$ such that for all $n \ge c_2 + 1$, on the linear horizon $\ell(n) := \lceil n \log_q \max(|a_{d_0}|, |a_{d_1}|) \rceil + C_*$,
+  \begin{equation}\label{eq:tbonacci}
+    W(n, \ell(n)) \ge \frac{1}{\varphi(q)} T_{t_\pi}(n - c_2) = \Omega(\rho_{t_\pi}^n) \ge \Omega(\varphi^n),
+  \end{equation}
+  where $T_t(m)$ is the number of compositions of $m$ with parts in $\{1, \dots, t\}$ and $\rho_t \in [\varphi, 2)$ is the unique positive root of $x^t = x^{t-1} + \dots + x + 1$.
+
+  \item[\textup{(c)}] \textbf{Entropy-capacity upper bound:} If $|R| = 2$ with $|a_{d_0}| = 1$ and $|a_{d_1}| \ge 2$, then
+  \begin{equation}\label{eq:entropy}
+    \limsup_{n\to\infty} \frac{1}{n} \log \sup_{\ell \ge 1} W(n, \ell) \le \max_{\alpha \in [0, 1]} \min\bigl(H(\alpha),\; \alpha \log |a_{d_1}|\bigr),
+  \end{equation}
+  where $H(\alpha) = -\alpha \log \alpha - (1 - \alpha)\log(1 - \alpha)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Consider the three length-$3$ blocks $u_0 = d_0 d_1 d_1$, $u_1 = d_1 d_0 d_1$, $u_2 = d_1 d_1 d_0$. All three share the multiplier $\tilde{a}_3 := a_{d_0} a_{d_1}^2$ with $v_\pi(\tilde{a}_3) = \tilde{v} = v_0 + 2v_1$. Direct expansion via \eqref{eq:AB} gives
+\begin{equation*}
+  B(u_0) - B(u_1) = a_{d_1} \Delta, \qquad
+  B(u_1) - B(u_2) = q \Delta, \qquad
+  B(u_0) - B(u_2) = (a_{d_1} + q) \Delta.
+\end{equation*}
+Because $\pi \nmid q$ and $\pi \mid a_{d_1}$, their $\pi$-adic valuations are $\nu + v_1$, $\nu$, and $\nu$, respectively; every pairwise difference has valuation in $[\nu, \nu + v_1]$.
+
+Write $n = 3M + s$ with $M = \lfloor n/3 \rfloor \ge c_1 + 1$ and $s \in \{0, 1, 2\}$. Consider the $3^{M - c_1}$ words $w(\varepsilon) = u_0^{c_1} u_{\varepsilon_{c_1}} \cdots u_{\varepsilon_{M-1}} d_0^s$ with $\varepsilon_i \in \{0, 1, 2\}$. All such words share the multiplier $A = a_{d_0}^s \tilde{a}_3^M$, and appending the common tail $d_0^s$ multiplies $B(\cdot) - B(\cdot)$ by $a_{d_0}^s$, which cancels in the divisibility condition $A \mid (B(w(\varepsilon)) - B(w(\varepsilon')))$. On the $M$-block prefix, for $\varepsilon \neq \varepsilon'$ with $i^* = \max\{i \ge c_1 : \varepsilon_i \neq \varepsilon'_i\}$,
+\begin{equation*}
+  B(\varepsilon) - B(\varepsilon') = \sum_{i=c_1}^{i^*} \bigl(B(u_{\varepsilon_i}) - B(u_{\varepsilon'_i})\bigr) q^{3i} \tilde{a}_3^{M - 1 - i}.
+\end{equation*}
+The leading term $i = i^*$ has $\pi$-adic valuation at most $\nu + v_1 + (M - 1 - i^*)\tilde{v}$, while every term $i < i^*$ has valuation at least $\nu + (M - i^*)\tilde{v} = \nu + \tilde{v} + (M - 1 - i^*)\tilde{v}$. Since $\tilde{v} = v_0 + 2v_1 > v_1$, the $i = i^*$ term strictly dominates the ultrametric sum, giving
+\begin{equation*}
+  v_\pi\bigl(B(\varepsilon) - B(\varepsilon')\bigr) \le \nu + v_1 + (M - 1 - i^*)\tilde{v} < M\tilde{v} = v_\pi(\tilde{a}_3^M)
+\end{equation*}
+because $i^* \ge c_1 \implies (i^* + 1)\tilde{v} > \nu + v_1$. Thus $\tilde{a}_3^M \nmid (B(\varepsilon) - B(\varepsilon'))$, hence $C(w(\varepsilon)) \neq C(w(\varepsilon'))$ by \eqref{eq:cong}. Because $\max_{i \le n} \prod_{j=i}^{n-1} |a_{d_j}|$ along every block word $w(\varepsilon)$ is bounded by $O_{\mathcal{H}}(|\tilde{a}_3|^M)$ and $q^3 \neq |\tilde{a}_3|$ (since $\gcd(\tilde{a}_3, p) = 1$), the geometric sum \eqref{eq:AB} gives $|C(w(\varepsilon))| \le K_1(\mathcal{H})\, |\tilde{a}_3|^M$ uniformly for all $n \ge 3(c_1+1)$. Choosing $C_* = C_*(\mathcal{H})$ with $q^{C_*} > 2 K_1(\mathcal{H})$ ensures $q^{\ell(n)} > 2\max_\varepsilon |C(w(\varepsilon))|$, separating all $3^{M - c_1}$ pairs modulo $q^{\ell(n)}$, and Theorem~\ref{thm:rigidity} yields \eqref{eq:3block}.
+
+\emph{Part (b).} Note that $q \neq a_{d_0}$ because $\gcd(a_{d_0}, p) = 1$. For any word $w \in \{d_0, d_1\}^n$ having $K$ occurrences of $d_1$ at positions $0 \le p_1 < \dots < p_K \le n - 1$, let $m_r := (n - 1 - p_r) - (K - r)$ be the number of $d_0$'s strictly after position $p_r$. We claim the exact integer identity
+\begin{equation}\label{eq:exact_id}
+  (q - a_{d_0}) B(w) = (q^n - A(w)) b_{d_0} + \Delta \sum_{r=1}^{K} q^{p_r} a_{d_0}^{m_r} a_{d_1}^{K - r}.
+\end{equation}
+We verify \eqref{eq:exact_id} by induction on $n$. For $n = 0$ both sides are $0$. Appending $d_0$ gives $B(wd_0) = a_{d_0} B(w) + q^n b_{d_0}$ and increments every $m_r$ by $1$, yielding
+\begin{equation*}
+  (q - a_{d_0}) B(wd_0) = a_{d_0}(q^n - A(w)) b_{d_0} + (q - a_{d_0}) q^n b_{d_0} + \Delta \sum_{r=1}^K q^{p_r} a_{d_0}^{m_r + 1} a_{d_1}^{K - r},
+\end{equation*}
+which matches \eqref{eq:exact_id} since $a_{d_0}(q^n - A(w)) + (q - a_{d_0}) q^n = q^{n+1} - A(wd_0)$. Appending $d_1$ gives $B(wd_1) = a_{d_1} B(w) + q^n b_{d_1}$ and adds a $(K+1)$-st occurrence at $p_{K+1} = n$ with $m_{K+1} = 0$; since $a_{d_1} q^n b_{d_0} + (q - a_{d_0}) q^n b_{d_1} = q^{n+1} b_{d_0} + q^n \Delta$, \eqref{eq:exact_id} is preserved.
+
+Now consider all length-$n$ words of the form $w = d_1^{c_2} \cdot u$, where $u \in \{d_1, d_0 d_1, \dots, d_0^{t_\pi - 1} d_1\}^*$ has length $n - c_2$; there are exactly $T_{t_\pi}(n - c_2)$ such words. Let $w \neq w'$ be two of them. If their $d_1$-counts $K, K'$ differ, then $|A(w)| = |a_{d_0}|^{n-K} |a_{d_1}|^K \neq |a_{d_0}|^{n-K'} |a_{d_1}|^{K'} = |A(w')|$ because $|a_{d_0}| \neq |a_{d_1}|$. If $K = K'$, then $A(w) = A(w')$ and $p_K = p'_K = n - 1$. Observe that $p_r + m_r = n - 1 - (K - r) = p'_r + m'_r$ for every $r$. Subtracting \eqref{eq:exact_id} for $w$ and $w'$ and dividing by $q - a_{d_0} \neq 0$ yields
+\begin{equation*}
+  B(w) - B(w') = \Delta \sum_{r=1}^{r^*} \operatorname{sgn}(p_r - p'_r)\, q^{\min(p_r, p'_r)} a_{d_0}^{\min(m_r, m'_r)} \left(\frac{q^{|p_r - p'_r|} - a_{d_0}^{|p_r - p'_r|}}{q - a_{d_0}}\right) a_{d_1}^{K - r},
+\end{equation*}
+where $r^* = \max\{r : p_r \neq p'_r\} \le K - 1$. Since $p_{r^*+1} = p'_{r^*+1}$ and consecutive $d_1$-gaps lie in $\{1, \dots, t_\pi\}$, we have $\delta^* := |p_{r^*} - p'_{r^*}| \in \{1, \dots, t_\pi - 1\}$. By \eqref{eq:tpi}, $\pi$ does not divide $(q^{\delta^*} - a_{d_0}^{\delta^*})/(q - a_{d_0}) = \sum_{j=0}^{\delta^*-1} q^j a_{d_0}^{\delta^*-1-j}$: if $q \equiv a_{d_0} \pmod\pi$ this sum is $\delta^* a_{d_0}^{\delta^*-1} \not\equiv 0 \pmod\pi$ since $1 \le \delta^* < \pi$; otherwise it vanishes modulo $\pi$ iff $\ord_\pi(q a_{d_0}^{-1}) \mid \delta^*$, impossible for $1 \le \delta^* < t_\pi$. Because $\pi \nmid q a_{d_0}$, the $r = r^*$ term has $\pi$-adic valuation exactly $\nu + (K - r^*) v_1$, while every $r < r^*$ has valuation at least $\nu + (K - r^* + 1) v_1$. Since $w, w'$ begin with $d_1^{c_2}$, we have $r^* \ge c_2 + 1 > \nu / v_1$, so $v_\pi(B(w) - B(w')) = \nu + (K - r^*) v_1 < K v_1 = v_\pi(A(w))$, hence $C(w) \neq C(w')$. Setting $M_{\max} := \max(|a_{d_0}|, |a_{d_1}|) \ge 2$ (noting $M_{\max} \neq q$ since $\gcd(a_{d_0}a_{d_1}, p) = 1$), we have $|A(w)| \le M_{\max}^n$ and $|C(w)| \le (1 + B_{\max}/|q - M_{\max}|) M_{\max}^n$ uniformly for all $n \ge 1$. Choosing $C_* = C_*(\mathcal{H})$ with $q^{C_*} > 2(1 + B_{\max}/|q - M_{\max}|)$ guarantees $q^{\ell(n)} > 2\max(|A(w)|, |C(w)|)$ for all $n \ge c_2 + 1$, preserving all $T_{t_\pi}(n - c_2)$ pairs modulo $q^{\ell(n)}$. Theorem~\ref{thm:rigidity} completes \eqref{eq:tbonacci}.
+
+\emph{Part (c).} For $|R| = 2$ with $|a_{d_0}| = 1, |a_{d_1}| \ge 2$, partition $R^n$ by the number $k \in \{0, \dots, n\}$ of occurrences of $d_1$. For fixed $k$, there are $\binom{n}{k}$ words, all sharing $|A(w)| = |a_{d_1}|^k$ (with at most $2$ signs for $A(w)$). In \eqref{eq:AB}, every suffix product $\prod_{j=i+1}^{n-1} |a_{d_j}|$ is bounded by $|a_{d_1}|^k$, so
+\begin{equation*}
+  |C(w)| \le |a_{d_1}|^k + \frac{B_{\max}}{q^n} \sum_{i=0}^{n-1} q^i |a_{d_1}|^k \le \left(1 + \frac{B_{\max}}{q - 1}\right) |a_{d_1}|^k.
+\end{equation*}
+Thus the $k$-th stratum contributes at most $\min\bigl(\binom{n}{k},\; C_0 |a_{d_1}|^k\bigr)$ distinct pairs in $\mathcal{P}_n(\Z)$. Summing over $k = 0, \dots, n$ and applying Stirling's approximation yields \eqref{eq:entropy}.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Pinched exponential growth bases for two-branch mixed systems ($|a_0|=1, |a_1| \ge 2$) under Theorem~\ref{thm:variable}(b)--(c), verified in \texttt{verify.py} (Section~4). Note that $t_\pi$ depends on $(q, \pi, a_0)$, not on $|a_1|$ alone.}
+\label{tab:pinch}
+\footnotesize
+\begin{tabularx}{\linewidth}{lccccX}
+\toprule
+$|a_1|$ & Example $(q, \pi, a_0, a_1)$ & $t_\pi$ & Lower base $\rho_{t_\pi}$ & Upper base $\exp(\max_\alpha \min)$ & $\alpha^*$ \\
+\midrule
+$2$ & $(3, 2, 1, 2)$ & $2$ (Fibonacci) & $1.61803399$ & $1.70871028$ & $0.77290780$ \\
+$3$ & $(4, 3, 1, 3)$ & $3$ (Tribonacci) & $1.83928676$ & $1.95258377$ & $0.60908977$ \\
+$4$ & $(3, 2, 1, 4)$ & $2$ (Fibonacci) & $1.61803399$ & $2.00000000$ & $0.50000000$ \\
+$5$ & $(3, 5, 1, 5)$ & $4$ (Tetranacci) & $1.92756198$ & $2.00000000$ & $0.50000000$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Worked Example: $2$-Step Collatz Survival Systems in Base $q = 4$}\label{sec:collatz}
+
+Consider the accelerated Collatz map $T(x) = x/2$ ($x$ even) and $T(x) = (3x+1)/2$ ($x$ odd). Grouping two consecutive steps produces a radix-$4$ map ($q = 2^2$) with four residue branches:
+\begin{equation*}
+  h_0(x) = \frac{x}{4},\quad
+  h_1(x) = \frac{3x + 1}{4},\quad
+  h_2(x) = \frac{3x + 2}{4},\quad
+  h_3(x) = \frac{9x + 5}{4}.
+\end{equation*}
+Restricting to the proper subset $R_3 = \{0, 1, 2\} \subsetneq \Z/4\Z$ (trajectories avoiding consecutive odd-odd $2$-step blocks $x \equiv 3 \pmod 4$) or $R_2 = \{0, 1\} \subsetneq \Z/4\Z$ yields a partial radix-affine system in base $q = 4 = 2^2$:
+\begin{itemize}
+  \item \textbf{Hypotheses (R1)--(R2):} For both $R_2 = \{0, 1\}$ and $R_3 = \{0, 1, 2\}$, $R + 2 \not\equiv R \pmod 4$ and $|R \bmod 2| = 2$, so Theorem~\ref{thm:rigidity} applies directly with $p = 2, e = 2$.
+  \item \textbf{Uniform stabilizer rigidity:} $|\Aff(R_2; 4)| = |\Aff(R_3; 4)| = 2 = \varphi(4)$, so $g_\ell \mid 2$ for all $\ell \ge 1$. Direct computation (\texttt{verify.py}, Section~5) confirms $g_1 = g_2 = 2$ and $g_3 = g_4 = 1$ for both systems.
+  \item \textbf{Tribonacci lower bound and pinched growth window:} Taking $(d_0, d_1) = (0, 1)$ with $(a_0, b_0) = (1, 0)$ and $(a_1, b_1) = (3, 1)$, we have $\pi = 3 \mid a_1$, $3 \nmid a_0$, $q = 4 \equiv 1 = a_0 \pmod 3$, hence $t_3 = 3$ (Tribonacci) and $\Delta = 3$ ($\nu = 1, c_2 = 1$). By Theorem~\ref{thm:variable}(b), on $\ell(n) = \lceil n \log_4 3 \rceil + C_*$, both survival systems satisfy
+  \begin{equation*}
+    W(n, \ell(n)) \ge \frac{1}{2} T_3(n - 1) = \Omega(\rho_3^n) \approx \Omega(1.83929^n).
+  \end{equation*}
+  For the two-branch system $R_2 = \{0, 1\}$, Theorem~\ref{thm:variable}(c) additionally bounds the upper base by $1.95259$, pinching $\liminf_{n\to\infty} \sup_\ell W(n, \ell)^{1/n}$ and $\limsup_{n\to\infty} \sup_\ell W(n, \ell)^{1/n}$ into $[1.83928, 1.95259]$ (without claiming that the limit exists).
+\end{itemize}
+This example strictly illustrates the finite-horizon residual width of a partial survival language and makes no claim regarding the Collatz conjecture.
+
+\section{Verification, Literature Context, and Open Questions}\label{sec:discussion}
+
+\subsection{Independent Exact-Arithmetic Verification}
+All theorems, counterexamples, and numerical constants are verified by the standalone exact-arithmetic Python script \texttt{verify.py} (deterministic seed $20261217$, standard library only; $1{,}142$ checks, $0$ failures in \texttt{verify.log}):
+\begin{itemize}
+  \item \emph{Theorem~\ref{thm:rigidity}:} Exhaustively verified over all $904$ proper subsets $R \subsetneq \Z/q\Z$ ($2 \le |R| < q$) for $q \in \{3, 4, 5, 7, 8, 9\}$ at $\ell = 2$ (confirming the exact IFF equivalence, explicit order-$p$ kernel witnesses when (R1) or (R2) fails, and $g_\ell \mid |\Aff(R; q)| \mid \varphi(q)$), $13$ configurations at $\ell = 3$ ($q = 4, 8, 9$), and $132$ direct residual-language vs.\ ambient-orbit comparisons.
+  \item \emph{Theorem~\ref{thm:equal}:} Verified across $7$ systems ($42$ checks for $n = 1 \dots 6$), including capacity bottlenecks ($|a| < r$) and a non-covering $b_d$ example.
+  \item \emph{Theorem~\ref{thm:variable}:} Verified across $15$ three-block families (including $p = 2$, $\gcd(a_0, a_1) = 2$, and tail lengths $0, 1, 2$) and $t_\pi$-bonacci families for $t_\pi \in \{2, 3, 4, 5\}$ ($100\%$ injectivity modulo $q^\ell$), plus the $q = 4$ Collatz $2$-step systems ($R_2, R_3$).
+\end{itemize}
+These checks independently corroborate the $1{,}693$ verification groups of the internal audit \texttt{MHT-013}.
+
+\subsection{Relation to Prior Literature and Honest Novelty Boundaries}
+To keep the boundaries of scientific novelty unambiguous, we classify every component of this paper into four explicit tiers:
+\begin{enumerate}
+  \item \textbf{Classical and already-known results (not claimed as new):} Residual-language lower bounds follow directly from classical Myhill--Nerode theory \cite{nerode1958linear}. The qualitative characterization of finite-state automaticity ($|a_d| = 1$ for all $d \in R$) is \textbf{known} and preempted by Hare--V\'avra \cite{hare2024selfsimilar} (sufficiency via Condition~(C)) and the public preprint rStation Paper~72 \cite{rstation72} (Theorem~2, necessity of signed prime-power slopes for thin rational affine attractors).
+  \item \textbf{Algebraic specialization (routine):} Proposition~\ref{prop:orbit} specializes Myhill--Nerode residual equivalence to ambient $\Aff(S_\ell; q^\ell)$-orbits intersecting $\mathcal{P}_{n,\ell}$ (correcting the informal assumption that $\mathcal{P}_{n,\ell}$ is stabilizer-invariant).
+  \item \textbf{Provisional quantitative contributions (novelty unestablished):} The exact prime-power rigidity IFF criterion (R1)--(R2) (Theorem~\ref{thm:rigidity}), the equal-multiplier capacity bottleneck and exact rate $\log\min(r, |a|)$ (Theorem~\ref{thm:equal}), and the variable-multiplier $3$-block and $t_\pi$-bonacci bounds with a $\limsup$ entropy-capacity ceiling (Theorem~\ref{thm:variable}) did not appear in any read section of \cite{abram2014padic,hare2024selfsimilar,rstation72} or in Sections~1--5 and the accessible portion of Appendix~B of rStation Paper~373 \cite{rstation373} (which studies complete minimal DFAs of Collatz stopping sets rather than boundary residual width $W(n,\ell)$ of partial survival languages). However, because the remainder of Appendix~B and the bibliography tail of \cite{rstation373} remain inaccessible (\texttt{SOURCE\_BLOCKED}), and because this manuscript has not undergone external peer review, the novelty of Theorems~\ref{thm:rigidity}--\ref{thm:variable} is explicitly recorded as \textbf{provisional / unestablished}.
+  \item \textbf{Explicit non-claims:} All exponential lower bounds hold strictly for the boundary residual width $W(n, \ell(n))$ on linear lookahead horizons $\ell(n) = \Theta(n)$ in fixed radix-$q$ least-significant-digit-first encoding; we make no claim of general algorithmic complexity lower bounds, encoding-independent obstructions, or progress toward the Collatz conjecture.
+\end{enumerate}
+
+\subsection{Open Questions}
+\begin{enumerate}
+  \item \textbf{Existence of an exact variable-multiplier limit:} For a two-branch mixed system ($|a_0| = 1, |a_1| \ge 2$), does $\lim_{n\to\infty} \frac{1}{n}\log \sup_\ell W(n, \ell)$ always exist, and does it equal the entropy-capacity upper bound \eqref{eq:entropy} or a strictly smaller algebraic constant?
+  \item \textbf{Composite bases $q$:} When $q$ has two or more distinct prime factors, the kernel $\ker \pi_\ell$ is no longer a $p$-group; characterizing exact stabilizer rigidity in composite bases remains open.
+  \item \textbf{Guard-graph extensions:} For partial systems defined on residue classes modulo $m = q^s$ ($s \ge 2$), preliminary audit work (\texttt{AUD-03}) showed that naive reduction to initial digits $R_u$ fails (counterexample $q = 5, m = 25$), requiring live first digits $R_{u,\ell} = S_\ell(u) \bmod q$ and explicit horizon quantifiers; a clean general theory for graph-directed survival languages remains to be developed.
+\end{enumerate}
+
+\section{Author Contributions and Provenance}\label{sec:attribution}
+The underlying conceptual framing---studying certified contractions (``hooks''), domain guards, and the representational cost of fixed digital carriers when partial operations are iterated---was originated by Ruslan Nazarov (Papanda Research). Within the internal research cycles \texttt{MHT-010}--\texttt{MHT-013}, ChatGPT formulated the initial prime-base equal-multiplier framework (\texttt{MHT-010}), identified the audit corrections \texttt{AUD-01}--\texttt{AUD-03} (\texttt{MHT-011} pre-check), and performed the independent closeout audit (\texttt{MHT-013}); Gemini formulated and proved the uniform prime rigidity, the prime-power IFF criterion (Theorem~\ref{thm:rigidity}), the equal-multiplier capacity bottleneck (Theorem~\ref{thm:equal}), the $3$-block and $t_\pi$-bonacci variable-multiplier bounds (Theorem~\ref{thm:variable}), and compiled the present manuscript and verification suite (\texttt{PUB-G01}). No theorem prover (e.g., Lean) was used, and no external software parser was modified.
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}

@@ -22,3 +22,7 @@
 - MHT and Beal sources distinguish known/preempted results, restricted claims, unresolved gaps and conditional computation.
 
 No private correspondence is included.
+
+## Public closeout, 18 December 2026
+
+Three new public discussion preprints (PUB-007–009) and associated targeted replay evidence were curated from the later BEAL and OP02/MHT research. Published status is independent of peer review and novelty. The graph-compression hypothesis is refuted in the declared audit scenario; the spectral-height finite-X bridge, complete interval certification of the numerical budgets, and general variable-multiplier limit remain open. See the [open-question register](open-questions.md).

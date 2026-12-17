@@ -1,0 +1,154 @@
+{
+  "L1_Beal": {
+    "Height_31_cites": 15,
+    "Windows_33_cites": 5,
+    "Prices_P00_cites": 0,
+    "unbundled_companion_cites": {},
+    "classical_unique_keys": 4,
+    "classical_total_cites": 4,
+    "top_classical": [
+      [
+        "GaussCubes",
+        1
+      ],
+      [
+        "BruinCubes",
+        1
+      ],
+      [
+        "Witt1937",
+        1
+      ],
+      [
+        "FontainePeriodes",
+        1
+      ]
+    ]
+  },
+  "L2_Beal_H31": {
+    "Height_31_cites": 15,
+    "Windows_33_cites": 124,
+    "Prices_P00_cites": 143,
+    "unbundled_companion_cites": {
+      "Dedekind": 1,
+      "Adelic": 1,
+      "Geometry": 1
+    },
+    "classical_unique_keys": 36,
+    "classical_total_cites": 58,
+    "top_classical": [
+      [
+        "Davenport",
+        6
+      ],
+      [
+        "LO",
+        5
+      ],
+      [
+        "Neukirch",
+        4
+      ],
+      [
+        "Witt1937",
+        3
+      ],
+      [
+        "SerreLocal",
+        3
+      ],
+      [
+        "FontainePeriodes",
+        3
+      ],
+      [
+        "MilneANT",
+        3
+      ],
+      [
+        "IK",
+        2
+      ],
+      [
+        "Shannon1948",
+        2
+      ],
+      [
+        "Nyman",
+        1
+      ],
+      [
+        "Beurling",
+        1
+      ],
+      [
+        "DeRoton",
+        1
+      ]
+    ]
+  },
+  "G_4paper": {
+    "Height_31_cites": 15,
+    "Windows_33_cites": 124,
+    "Prices_P00_cites": 363,
+    "unbundled_companion_cites": {
+      "Dedekind": 5,
+      "Adelic": 15,
+      "ERH": 3,
+      "abc": 2,
+      "Geometry": 1
+    },
+    "classical_unique_keys": 50,
+    "classical_total_cites": 100,
+    "top_classical": [
+      [
+        "SerreLocal",
+        7
+      ],
+      [
+        "LO",
+        6
+      ],
+      [
+        "Davenport",
+        6
+      ],
+      [
+        "Witt1937",
+        5
+      ],
+      [
+        "FontainePeriodes",
+        5
+      ],
+      [
+        "HesselholtWitt",
+        5
+      ],
+      [
+        "Neukirch",
+        4
+      ],
+      [
+        "Shannon1948",
+        4
+      ],
+      [
+        "MilneANT",
+        3
+      ],
+      [
+        "BryantTupper",
+        3
+      ],
+      [
+        "BoucksomEriksson",
+        2
+      ],
+      [
+        "CarterWegman",
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+\begin{theorem}[Perturbed Schur Complement Sink Reduction --- \texttt{C05-T02} + Gate-1 Part 2]\label{thm:schur}
+Let $\delta \in [0, 1)$.
+\begin{enumerate}
+    \item \emph{(Exact equivalence for the uniform margin $(1-\delta)I$.)} The $(d_C+p) \times (d_C+p)$ strict frame inequality $(1-\delta)I - A^* W A \succ 0$ holds \textbf{if and only if}
+    \begin{equation}\label{eq:schur_red}
+        0 \prec W_P \prec (1-\delta) I_p \qquad \text{and} \qquad B^* W_C B \prec D_\delta^{-1},
+    \end{equation}
+    where $D_\delta \in \R^{d_C \times d_C}$ is the positive diagonal matrix with entries
+    \begin{equation}\label{eq:D_delta}
+        (D_\delta)_{hh} := \frac{1}{1-\delta} + \sum_{j:\,\hub(j)=h} \frac{1}{1 - \delta - w_j} \qquad (h = 1, \dots, d_C).
+    \end{equation}
+    \item \emph{(Minimax equivalence vs.\ fixed-$G$ non-necessity for $\delta > 0$.)} Condition \eqref{eq:schur_red} is \emph{minimax necessary and sufficient} for $G - A^* W A \succ 0$ to hold simultaneously for all Hermitian $G$ in the closed ball $\opnorm{G - I} \le \delta$ (since $(1-\delta)I$ belongs to the ball). At $\delta = 0$, the unique matrix in the ball is $G = I$ and equivalence holds. For every $\delta \in (0, 1)$, however, \eqref{eq:schur_red} is \emph{not} necessary for a fixed $G$ in the ball: for example, at $\delta = 1/5$ with $d_C = p = 1$, $H = B = [1]$, $W_C = [1/100]$, $W_P = [17/20]$, and $G = (6/5)I$, one has $G - A^* W A = \bigl[\begin{smallmatrix} 119/100 & 1/100 \\ 1/100 & 34/100 \end{smallmatrix}\bigr] \succ 0$ (determinant $809/2000 > 0$), while $W_P = 17/20 \not< 4/5 = 1-\delta$.
+    \item \emph{(Necessity of the core $\frac{1}{1-\delta}$ term.)} Replacing $D_\delta$ by $I_{d_C} + H((1-\delta)I_p - W_P)^{-1} H^*$ (omitting $\frac{1}{1-\delta}$ on the core diagonal) is unsound when $G$ perturbs the core block.
+\end{enumerate}
+\end{theorem}

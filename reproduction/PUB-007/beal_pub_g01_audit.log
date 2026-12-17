@@ -1,0 +1,83 @@
+==============================================================================
+PUB-G01 STRUCTURAL AUDIT: BASELINE S0 (ROOT = Beal:thm:beal)
+==============================================================================
+
+[L1_Beal]
+  Reachable statement nodes N0_stmt = 22 (defs N0_def = 0, total = 22)
+  Unique edges (stmt->stmt) E0_stmt = 86 (all formal E0_all = 86)
+  Call-site multiedges (stmt->stmt) = 303 (repeated calls = 217)
+  Normalized TeX (stmts): 1565 non-empty lines, 26131 tokens
+  By paper (stmts): {'Beal': 22}
+  Top external cites in reachable subgraph: [('Height', 15), ('Windows', 5), ('GaussCubes', 1), ('BruinCubes', 1), ('Witt1937', 1), ('FontainePeriodes', 1)]
+
+[L2_Beal_H31]
+  Reachable statement nodes N0_stmt = 85 (defs N0_def = 11, total = 96)
+  Unique edges (stmt->stmt) E0_stmt = 648 (all formal E0_all = 733)
+  Call-site multiedges (stmt->stmt) = 4114 (repeated calls = 3466)
+  Normalized TeX (stmts): 9042 non-empty lines, 136802 tokens
+  By paper (stmts): {'Beal': 22, 'H31': 63}
+  Top external cites in reachable subgraph: [('Prices', 143), ('Windows', 124), ('Height', 15), ('Davenport', 6), ('LO', 5), ('Neukirch', 4), ('Witt1937', 3), ('SerreLocal', 3)]
+
+[G_4paper]
+  Reachable statement nodes N0_stmt = 211 (defs N0_def = 45, total = 256)
+  Unique edges (stmt->stmt) E0_stmt = 3947 (all formal E0_all = 4750)
+  Call-site multiedges (stmt->stmt) = 22410 (repeated calls = 18463)
+  Normalized TeX (stmts): 18821 non-empty lines, 274661 tokens
+  By paper (stmts): {'Beal': 22, 'H31': 63, 'P00': 72, 'W33': 54}
+  Top external cites in reachable subgraph: [('Prices', 363), ('Windows', 124), ('Height', 15), ('Adelic', 15), ('SerreLocal', 7), ('LO', 6), ('Davenport', 6), ('Dedekind', 5)]
+
+==============================================================================
+PUB-G01 BEFORE / AFTER COMPARISON (COMPRESSION vs COVERAGE)
+==============================================================================
+
+--- Scope: L1_Beal (N0_stmt = 22) ---
+  S1_strict : N0= 22 -> N1= 27 | rem= 4, mod= 8, add= 9 | Delta_N= -5 (r_N=-22.73%) | del_only=18.18% | COVERAGE=12/22 (54.55%) | TeX_line_cov=59.04%
+  S1_cond   : N0= 22 -> N1= 27 | rem= 4, mod= 8, add= 9 | Delta_N= -5 (r_N=-22.73%) | del_only=18.18% | COVERAGE=12/22 (54.55%) | TeX_line_cov=59.04%
+  S1_cand   : N0= 22 -> N1= 27 | rem= 4, mod= 8, add= 9 | Delta_N= -5 (r_N=-22.73%) | del_only=18.18% | COVERAGE=12/22 (54.55%) | TeX_line_cov=59.04%
+
+--- Scope: L2_Beal_H31 (N0_stmt = 85) ---
+  S1_strict : N0= 85 -> N1= 90 | rem= 7, mod=11, add=12 | Delta_N= -5 (r_N= -5.88%) | del_only= 8.24% | COVERAGE=18/85 (21.18%) | TeX_line_cov=13.39%
+  S1_cond   : N0= 85 -> N1= 95 | rem= 7, mod=14, add=17 | Delta_N=-10 (r_N=-11.76%) | del_only= 8.24% | COVERAGE=21/85 (24.71%) | TeX_line_cov=18.09%
+  S1_cand   : N0= 85 -> N1= 96 | rem= 8, mod=14, add=19 | Delta_N=-11 (r_N=-12.94%) | del_only= 9.41% | COVERAGE=22/85 (25.88%) | TeX_line_cov=18.39%
+
+--- Scope: G_4paper (N0_stmt = 211) ---
+  S1_strict : N0=211 -> N1=216 | rem= 7, mod=11, add=12 | Delta_N= -5 (r_N= -2.37%) | del_only= 3.32% | COVERAGE=18/211 ( 8.53%) | TeX_line_cov= 6.43%
+  S1_cond   : N0=211 -> N1=221 | rem= 7, mod=14, add=17 | Delta_N=-10 (r_N= -4.74%) | del_only= 3.32% | COVERAGE=21/211 ( 9.95%) | TeX_line_cov= 8.69%
+  S1_cand   : N0=211 -> N1=222 | rem= 8, mod=14, add=19 | Delta_N=-11 (r_N= -5.21%) | del_only= 3.79% | COVERAGE=22/211 (10.43%) | TeX_line_cov= 8.84%
+
+==============================================================================
+PUB-G01 FIN / LIM AUDIT ON 31_Absolute_spectral_height.tex
+==============================================================================
+  Introduction                                     | ALL= 1 (stmtFIN= 1/ 0, fullFIN= 1/ 0) | REACH= 0 (fullFIN= 0/ 0, transFIN= 0/ 0)
+  The absolute spectral height inequality          | ALL= 3 (stmtFIN= 3/ 0, fullFIN= 3/ 0) | REACH= 3 (fullFIN= 3/ 0, transFIN= 0/ 3)
+  Optimal metrics and unrestricted flag weights    | ALL= 5 (stmtFIN= 5/ 0, fullFIN= 3/ 2) | REACH= 2 (fullFIN= 2/ 0, transFIN= 0/ 2)
+  A product formula with the archimedean kernel    | ALL=10 (stmtFIN= 7/ 3, fullFIN= 2/ 8) | REACH=10 (fullFIN= 2/ 8, transFIN= 1/ 9)
+  Local jets of arbitrary order                    | ALL=12 (stmtFIN= 8/ 4, fullFIN= 7/ 5) | REACH=11 (fullFIN= 6/ 5, transFIN= 1/10)
+  Calibration for trees of multiplication gates    | ALL=18 (stmtFIN=10/ 8, fullFIN= 5/13) | REACH=18 (fullFIN= 5/13, transFIN= 2/16)
+  A volume inequality for filtered jets            | ALL= 6 (stmtFIN= 5/ 1, fullFIN= 1/ 5) | REACH= 5 (fullFIN= 0/ 5, transFIN= 0/ 5)
+  Proof of the absolute spectral height inequality | ALL=14 (stmtFIN=12/ 2, fullFIN=10/ 4) | REACH=14 (fullFIN=10/ 4, transFIN= 2/12)
+  Algebraic flags and independent orders           | ALL= 7 (stmtFIN= 7/ 0, fullFIN= 6/ 1) | REACH= 0 (fullFIN= 0/ 0, transFIN= 0/ 0)
+  TOTAL H31                                        | ALL=76 (stmtFIN=58/18, fullFIN=38/38) | REACH=63 (fullFIN=28/35, transFIN= 6/57)
+
+=== H31 Section Line Spans (total lines = 17332 ) ===
+  L  269-L  662 (  394 lines,  2.27%): Introduction
+  L  663-L 1253 (  591 lines,  3.41%): The absolute spectral height inequality
+  L 1254-L 1827 (  574 lines,  3.31%): Optimal metrics and unrestricted flag weights
+  L 1828-L 3022 ( 1195 lines,  6.89%): From pivot valuations to tensor measurements
+  L 3023-L 5903 ( 2881 lines, 16.62%): A product formula with the archimedean kernel
+  L 5904-L 8421 ( 2518 lines, 14.53%): Local jets of arbitrary order
+  L 8422-L11892 ( 3471 lines, 20.03%): Calibration for trees of multiplication gates
+  L11893-L13747 ( 1855 lines, 10.70%): A volume inequality for filtered jets
+  L13748-L16137 ( 2390 lines, 13.79%): Proof of the absolute spectral height inequality
+  L16138-L17332 ( 1195 lines,  6.89%): Algebraic flags and independent orders
+
+==============================================================================
+PUB-G01 EXTERNAL IMPORT REGISTRY (DIRECT vs TRANSITIVE)
+==============================================================================
+  Windows ([33]) cites in reachable Beal_main.tex (direct):     S0=5 -> S1_strict=0 (REPLACED by G01-ThmB1/B2)
+  Windows ([33]) cites in reachable H31 (transitive):           S0=119 -> S1_strict=119 (UNCHANGED)
+  Prices (P00) cites in reachable H31 (transitive):             S0=143 -> S1_strict=143 (UNCHANGED)
+  Unbundled OpenAI companion cites in G_4paper:                 {'Dedekind': 5, 'Adelic': 15, 'ERH': 3, 'abc': 2, 'Geometry': 1}
+  Classical bibliography keys in G_4paper (reachable):          50 unique keys, 100 total cites
+
+ALL PUB-G01 AUDIT CHECKS COMPLETED (EXIT 0).

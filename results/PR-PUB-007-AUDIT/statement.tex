@@ -1,0 +1,26 @@
+\subsection{Trace 1: Upper-Layer Replacement and Refutation of Graph Compression (\texttt{PUB-G01})}\label{sec:trace1}
+The target corpus consists of four interconnected \LaTeX{} manuscripts totaling 48,975 lines, with the main Beal paper (\texttt{Beal\_\allowbreak main.tex}) importing the 17,332-line spectral-height core \texttt{31\_\allowbreak Absolute\_\allowbreak spectral\_\allowbreak height.tex} (\texttt{H31}). Early cycles (\texttt{HA-C01/G01}, \texttt{FOUND-G01/G02}) successfully replaced upper-layer lemmas:
+\begin{itemize}
+    \item Exact C++ search certificates ($M < 2^{63}$ over $\mathbb{Z}$ and $M < 2^{60}$ over $\mathbb{Z}[\omega]$) replaced \texttt{Beal:lem:bounded} and \texttt{Beal:lem:large}; local budget lemmas (\texttt{HA-T01..T03}) replaced \texttt{Beal:lem:Fpair} and \texttt{Beal:lem:arch}.
+    \item Classical Fontaine--Witt arguments (\texttt{FOUND-G01}) removed \textbf{5/5 direct citations} to \texttt{[33]} (\texttt{Windows}) in \texttt{Beal\_\allowbreak main.tex}.
+    \item Exact \texttt{Fraction}-interval certificates (\texttt{FOUND-G02}) proved $W_Q(a_D)>0$, $W_Q(a_X)>0$ and replaced the asymptotic \texttt{H31:cor:E3trace} with finite step profiles $t_{U,X}$, while \texttt{H31:lem:E-merged} was dropped on constant mark $P_U$ ($\eta=+1$).
+\end{itemize}
+
+When we subjected these replacements to a formal dependency-graph audit (\texttt{PUB-G01}, re-executed in \texttt{PUB-G02}), the initial informal expectation of ``10--15\% proof-graph compression'' was \textbf{refuted} across all three scopes (Table~\ref{tab:pubg01}). Specifically, under the declared strict replacement scenario $S_{1,\mathrm{strict}}$---which we emphasize is an accounting scenario over declared replacements rather than a formally built and closed end-to-end proof---removing 7 original nodes and adding 12 replacement nodes \emph{increased} total node count from $85 \to 90$ in $L_2$ ($\Delta_N = -5$, $r_N = -5.88\%$) and from $211 \to 216$ in $G_{4\mathrm{paper}}$ ($\Delta_N = -5$, $r_N = -2.37\%$). The figure \textbf{13.39\%} is strictly the local normalized \LaTeX{}-line coverage ($(504+707)/9042$) in $L_2$, not net graph compression. Moreover, despite the $5/5$ direct removal of \texttt{[33]} in \texttt{Beal\_\allowbreak main.tex}, \textbf{119 transitive \texttt{Windows} citation occurrences and 143 \texttt{Prices} citation occurrences} persist inside \texttt{H31} (measured as citation occurrences per \texttt{PUB-G01/import\_registry.json}, distinct from unique theorem/lemma node counts: \texttt{H31} contains 76 unique statement nodes, of which 63 are reachable from \texttt{Beal:thm:beal}, with transitive finiteness classification \textbf{6 \texttt{FIN} / 57 \texttt{LIM}}).
+
+\begin{table}[t]
+\centering
+\caption{Quantitative dependency audit (\texttt{PUB-G01}, \texttt{graph\_diff\_S0\_to\_S1.json}) for the declared strict replacement scenario $S_{1,\mathrm{strict}}$. Negative $\Delta_N = N_0 - N_1$ indicates net node growth rather than compression.}
+\label{tab:pubg01}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scope} & $N_0$ & \textbf{Rem.} & \textbf{Mod.} & \textbf{Add.} & $N_1$ & $\Delta_N$ ($r_N$) & \textbf{Line Cov.} \\
+\midrule
+$L_1$ (\texttt{Beal\_main} only) & 22 & 4 & 8 & 9 & 27 & $-5$ ($-22.73\%$) & $59.04\%$ \\
+$L_2$ (\texttt{Beal\_main} + \texttt{H31}) & 85 & 7 & 11 & 12 & 90 & $-5$ ($-5.88\%$) & $13.39\%$ \\
+$G_{4\mathrm{paper}}$ (4-paper graph) & 211 & 7 & 11 & 12 & 216 & $-5$ ($-2.37\%$) & $6.43\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
