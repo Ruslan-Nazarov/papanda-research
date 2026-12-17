@@ -35,3 +35,7 @@ This is a research archive, not a certificate of novelty or universal correctnes
 Cite the exact paper DOI, result ID and repository tag or commit, not the moving default branch alone. Report mathematical objections through Issues with the result ID, source version, assumptions and precise point of disagreement. Keep the original and connect the correction to it.
 
 This initial public snapshot was authorized by the author for release on 2026-12-17. DOI entries were recovered from the author's publication archive, not independently resolved during preparation.
+
+## Mathematical discussion notes
+
+- [SCI-001 v0.2: Rational Riccati reductions and a prescribed logarithmic differential](publications/SCI-001/README.md) — derivative of PUB-006; standalone deposit pending.
