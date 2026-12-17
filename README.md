@@ -1,5 +1,9 @@
 # Papanda Research
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326239.svg)](https://doi.org/10.5281/zenodo.25326239)
+
+Archived release v0.1.0: [10.5281/zenodo.25326239](https://doi.org/10.5281/zenodo.25326239) · All versions: [10.5281/zenodo.25326238](https://doi.org/10.5281/zenodo.25326238)
+
 Research by Ruslan Nazarov — mathematical results, proofs, algorithms, counterexamples, research history and reproducible evidence.
 
 [Русская документация](README.ru.md) | [Result register](registry/results.md) | [Methodology](methodology/README.md) | [Reproduction](reproduction/README.md) | [Citation](CITATION.cff)
