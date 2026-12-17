@@ -1,0 +1,37 @@
+# Papanda Research
+
+Research by Ruslan Nazarov — mathematical results, proofs, algorithms, counterexamples, research history and reproducible evidence.
+
+[Русская документация](README.ru.md) | [Result register](registry/results.md) | [Methodology](methodology/README.md) | [Reproduction](reproduction/README.md) | [Citation](CITATION.cff)
+
+This is a research archive, not a certificate of novelty or universal correctness. Human and AI contributions are documented; model review is not human peer review. No solution of the Poincaré, Collatz, Beal or odd-perfect-number problem is asserted.
+
+## Differential algebra
+
+- [PUB-001: Effective reconstruction](publications/PUB-001/README.md)
+- [PUB-002: Arithmetic descent and Riccati reduction](publications/PUB-002/README.md)
+- [Exact geometric degree](results/PR-PUB-002-GEOM/README.md)
+- [Arithmetic degree (m or 2m)](results/PR-PUB-002-ARITH/README.md)
+- [Decision procedure in monic hyperelliptic class](results/PR-PUB-002-DECISION/README.md)
+- [Historical counterexample: mixed primitive](results/PR-ODE-CE-001/README.md)
+- [Historical counterexample: genus-one level](results/PR-ODE-CE-002/README.md)
+
+## Odd perfect numbers
+
+- [PUB-003: High even exponents](publications/PUB-003/README.md) — preliminary; integrated proof audit outstanding.
+- [PUB-004: Cyclotomic subsystems and low leakage](publications/PUB-004/README.md) — restricted local classification and exact certificate replay.
+
+## Mathematical cosmology
+
+- [PUB-005: Sound horizon asymptotics and bounds](publications/PUB-005/README.md)
+- [PUB-006: FLRW background integrability and stability](publications/PUB-006/README.md)
+
+## Other research directions
+
+[Research history and boundaries](history/README.md) records mathematical-hook, Collatz, Beal, parser and comparative-methodology branches. Their uncurated evidence remains in the private archive. Future additions require claim-level review and approval.
+
+## Scientific communication
+
+Cite the exact paper DOI, result ID and repository tag or commit, not the moving default branch alone. Report mathematical objections through Issues with the result ID, source version, assumptions and precise point of disagreement. Keep the original and connect the correction to it.
+
+This initial public snapshot was authorized by the author for release on 2026-12-17. DOI entries were recovered from the author's publication archive, not independently resolved during preparation.
