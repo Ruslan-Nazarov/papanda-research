@@ -32,11 +32,11 @@ This is a research archive, not a certificate of novelty or universal correctnes
 
 ## Mathematical hooks, proof auditing, and affine systems
 
-Public discussion preprints, 18 December 2026 (not externally peer reviewed; no DOI assigned to these versions):
+Public discussion preprints, 18 December 2026 (not externally peer reviewed; individual Zenodo DOIs assigned):
 
-- [PUB-007: Reverse proof reconstruction with mathematical hooks](publications/PUB-007/README.md) — methodology, Beal case study and dependency audit.
-- [PUB-008: Linear-norm exchange operators and Schur-reduced weighted frames](publications/PUB-008/README.md) — analytical results; spectral-height degree budgets are conditional numerical estimates.
-- [PUB-009: Affine stabilizer rigidity and finite-horizon residual width](publications/PUB-009/README.md) — restricted radix-affine/Collatz results; novelty unestablished.
+- [PUB-007: Reverse proof reconstruction with mathematical hooks](publications/PUB-007/README.md) — methodology, Beal case study and dependency audit. · [DOI: 10.5281/zenodo.25349415](https://doi.org/10.5281/zenodo.25349415)
+- [PUB-008: Linear-norm exchange operators and Schur-reduced weighted frames](publications/PUB-008/README.md) — analytical results; spectral-height degree budgets are conditional numerical estimates. · [DOI: 10.5281/zenodo.25349490](https://doi.org/10.5281/zenodo.25349490)
+- [PUB-009: Affine stabilizer rigidity and finite-horizon residual width](publications/PUB-009/README.md) — restricted radix-affine/Collatz results; novelty unestablished. · [DOI: 10.5281/zenodo.25349508](https://doi.org/10.5281/zenodo.25349508)
 
 ## Other research directions
 

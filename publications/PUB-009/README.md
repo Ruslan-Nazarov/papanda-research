@@ -2,9 +2,10 @@
 
 Ruslan Nazarov · public discussion preprint v0.3 · 18 December 2026
 
-**Publication status:** GitHub preprint; not externally peer reviewed. DOI and arXiv identifier not assigned to this version.
+**Publication status:** Public GitHub and Zenodo preprint; not externally peer reviewed. [DOI: 10.5281/zenodo.25349508](https://doi.org/10.5281/zenodo.25349508). No arXiv identifier assigned.
 
 - [English PDF](paper.pdf)
+- [Zenodo record](https://zenodo.org/records/25349508)
 - [LaTeX source](source/paper.tex)
 - [Claim-level register](claims.tsv)
 - [Python checks, logs, source instructions](../../reproduction/PUB-009/README.md)
