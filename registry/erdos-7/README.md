@@ -42,3 +42,23 @@ See [stage history](../../history/erdos-7/stages-029-033.md). No independent cer
 | E35-3 | INTERNAL_CERTIFIED_ON_TWO_CONFIGURATIONS |
 
 [Stage 35 details](../../history/erdos-7/stage-035.md).
+
+## Stage 36 update
+
+| ID | Status |
+|---|---|
+| S34-T1-P19 / C36-P19 | CROSS_CHECKED_ON_SPECIFIED_840 — 0.940006600345 reproduced with convexified action envelope; full geometry/embedding audit pending |
+| S36-P17-PHASE-DOM | PARTITION_TESTS_PASS — transfer to actual CRT geometry pending |
+| S36-T1-P17-EXACT-W0W1-SHARED | MODEL_CERTIFICATE_840 — shared 0.981148271831 |
+| S36-T1-P17-EXACT-W0W1-QSAFE | PARTIAL — 672 tested pass; synthetic 30/168 fail |
+| SYNC36-ACTION-35 | EXACT_ENUMERATION — 18 actual actions, 10 maximal; two not pointwise dominated by S5_30 but in its convex hull |
+| B36-48 | PARTIAL — four coincident-lift types pass; distinct lifts open |
+| B36-18 | PARTIAL — two lift types remain open |
+| D36-FULL-EQUIV | CONDITIONAL — correct action set and transition/payoff invariance required |
+| D36-TRUE10-STAB | CORRECTED_SCOPE — 8 for hard-coded list; 12 for generated canonical set |
+| D36-SIG-PHASE-S11 | MODEL_QUOTIENT_203 — full layer symmetry required |
+| E36-1/2 | COLLISION_COUNTEREXAMPLE_AND_PAIRWISE_RELAXATION — not full joint consistency |
+| E36-3 | RATIONAL_CERTIFICATES_168 — fixed alignment, merged phase, shared weights |
+| E36-4 | REFERENCE_NODE_TESTS — universal geometry proof pending |
+
+[Stage 36 details and reconciliation](../../history/erdos-7/stage-036.md).
