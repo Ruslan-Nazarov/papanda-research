@@ -14,3 +14,16 @@ All entries are research-progress records, not independent endorsements. Interna
 | E33-1–4 | Multistage game and nonanticipativity adaptations | PENDING_AUDIT |
 
 See [stage history](../../history/erdos-7/stages-029-033.md). No independent certificate replay or novelty determination is claimed. Branch F excluded.
+
+## Stage 34 update
+
+| ID | Status |
+|---|---|
+| S34-T1-P19 | CANDIDATE — independent-family proof pending |
+| S34-C33-AUDIT | REFUTED_AS_PROOF — fixed permutation |
+| B34-48 | OPEN — diagonal orbit remains |
+| D33-SUFF-STATE | RETRACTED — not Markov sufficient |
+| D34-ENRICHED-S3xS2 | CANDIDATE |
+| E34-1 | PARTIAL — weak duality; zero-gap condition requires correction |
+
+[Stage 34 details](../../history/erdos-7/stage-034.md).
