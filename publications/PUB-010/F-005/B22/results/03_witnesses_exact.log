@@ -1,0 +1,17 @@
+=== exact-rational witness verification (tail convention: authors) — 530 witnesses, 7s ===
+[PASS] 21-39-7DIV     n=100 fails= 0 max_B=0.9963588594 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-1.714e-13  1-max_B=3.641141e-03
+[PASS] 21-39-NO7      n= 10 fails= 0 max_B=0.3748318178 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-1.296e-13  1-max_B=6.251682e-01
+[FAIL] 21-40-7DIV     n=100 fails= 6 max_B=1.0016786876 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-1.836e-13  1-max_B=-1.678688e-03
+[PASS] 22-17-7DIV     n=100 fails= 0 max_B=0.9979258755 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-3.553e-14  1-max_B=2.074124e-03
+[PASS] 22-17-NO7      n= 10 fails= 0 max_B=0.4158470004 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-2.681e-14  1-max_B=5.841530e-01
+[PASS] 2INF-14-7DIV   n=100 fails= 0 max_B=0.9922001714 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-2.420e-14  1-max_B=7.799829e-03
+[PASS] 2INF-14-NO7    n= 10 fails= 0 max_B=0.4349336799 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-1.882e-14  1-max_B=5.650663e-01
+[FAIL] 2INF-15-7DIV   n=100 fails=22 max_B=1.0265908028 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-2.931e-14  1-max_B=-2.659080e-02
+  21-39-7DIV     max_B (rational) num/den digits = 742/742
+  21-39-NO7      max_B (rational) num/den digits = 720/721
+  21-40-7DIV     max_B (rational) num/den digits = 768/768
+  22-17-7DIV     max_B (rational) num/den digits = 212/212
+  22-17-NO7      max_B (rational) num/den digits = 216/216
+  2INF-14-7DIV   max_B (rational) num/den digits = 158/158
+  2INF-14-NO7    max_B (rational) num/den digits = 176/177
+  2INF-15-7DIV   max_B (rational) num/den digits = 180/180

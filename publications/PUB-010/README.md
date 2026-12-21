@@ -12,3 +12,12 @@ The main structural result excludes the valuation profile (2,1,1) at primes 3, 5
 The canonical deposited package is hosted on Zenodo. ZIP SHA-256: `ac902e862e2e65c78633a88ef7790e77660a537508c0f5dfa94389767a0ac027`. English PDF MD5: `6e5a078ffc1ab687c7d45365fd2539aa`.
 
 Preprint, not journal peer reviewed. Research continues separately from this fixed edition.
+
+## GitHub mirror of the deposited edition
+
+- [English PDF](F-005/paper/EN.pdf) · [Russian PDF](F-005/paper/RU.pdf)
+- [English manuscript](F-005/paper/EN.md) · [Russian manuscript](F-005/paper/RU.md)
+- [Reproducibility instructions and package contents](F-005/README.md)
+- [SHA-256 manifest](F-005/MANIFEST.sha256) · [Computational certificates](F-005/C211/) · [Quantitative results](F-005/B22/)
+
+The `F-005/` directory mirrors the public Zenodo ZIP, with unchanged source files and certificates.

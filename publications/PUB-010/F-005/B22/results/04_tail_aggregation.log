@@ -1,0 +1,8 @@
+21-39-7DIV     n=100 configs where rigorous>authors:  78  max increase=6.932e-05  max_B(rigorous tail)=0.9963588594 fails=0
+21-39-NO7      n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.3748318178 fails=0
+21-40-7DIV     n=100 configs where rigorous>authors:  78  max increase=6.982e-05  max_B(rigorous tail)=1.0016786876 fails=6
+22-17-7DIV     n=100 configs where rigorous>authors:  67  max increase=6.197e-05  max_B(rigorous tail)=0.9979258755 fails=0
+22-17-NO7      n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.4158470004 fails=0
+2INF-14-7DIV   n=100 configs where rigorous>authors: 100  max increase=1.058e-04  max_B(rigorous tail)=0.9922183582 fails=0
+2INF-14-NO7    n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.4349336799 fails=0
+2INF-15-7DIV   n=100 configs where rigorous>authors: 100  max increase=1.117e-04  max_B(rigorous tail)=1.0266100020 fails=22

@@ -1,0 +1,16 @@
+=== STAGE 22 DECIMAL(50) STRICT OUTWARD-INTERVAL RS1962 INFINITE-TAIL PROOF ===
+p_cut=997, th_early=0.32, P0=19997, PREC=50, explicit 1-ULP next_minus/next_plus on ln/exp/pow
+
+--- k = 2.0 ---
+  representative E[u^k]_UP     = 12.1600000000
+  uniform-simplex worst E[u^k] = 14.0450000000
+  SINGLE-CLASS WORST E[u^k]_UP = 39.3750000000  at (b15,x45,b21,x63,A,x9,x,m3,d5,d7)=(0, 0, 0, 0, 0, 0, 0, 3, 2, 4)
+  th_tail=0.32 | REP: tot=0.493910 (fin=0.247315, inf=0.246595) | UNIF_WC: tot=0.570474 | ABS_WC: tot=1.599317 | R_rem=3.68e-04, rem=4.20e-34
+  th_tail=0.50 | REP: tot=0.771326 (fin=0.271440, inf=0.499886) | UNIF_WC: tot=0.890895 | ABS_WC: tot=2.497613 | R_rem=5.00e-04, rem=2.32e-32
+
+--- k = 2.2 ---
+  representative E[u^k]_UP     = 16.9295722788
+  uniform-simplex worst E[u^k] = 20.0693573494
+  SINGLE-CLASS WORST E[u^k]_UP = 59.5493183124  at (b15,x45,b21,x63,A,x9,x,m3,d5,d7)=(0, 0, 0, 0, 0, 0, 0, 3, 2, 4)
+  th_tail=0.32 | REP: tot=0.360904 (fin=0.202808, inf=0.158096) | UNIF_WC: tot=0.427838 | ABS_WC: tot=1.269470 | R_rem=4.87e-04, rem=1.05e-40
+  th_tail=0.50 | REP: tot=0.546972 (fin=0.210760, inf=0.336212) | UNIF_WC: tot=0.648414 | ABS_WC: tot=1.923958 | R_rem=6.62e-04, rem=1.21e-38

@@ -1,0 +1,10 @@
+=== STAGE 23 INDEPENDENT (%.17g export) Decimal(40) VERIFICATION (530 witnesses) ===
+domain_fails=0 | omega_rule_fails=0 | soundness_fails(Dec>FE_UP)=0 | max(Dec-FE_UP)=-1.879e-14
+  [PASS] B-22-FJ-21-39-7DIV      | n=100 | dec_fails= 0 | max_Dec40=0.99635886 | max_FE_UP=0.99635886
+  [PASS] B-22-FJ-21-39-NO7       | n= 10 | dec_fails= 0 | max_Dec40=0.37483182 | max_FE_UP=0.37483182
+  [FAIL] B-22-FJ-21-40-7DIV      | n=100 | dec_fails= 6 | max_Dec40=1.00167869 | max_FE_UP=1.00167869
+  [PASS] B-22-FJ-22-17-7DIV      | n=100 | dec_fails= 0 | max_Dec40=0.99792588 | max_FE_UP=0.99792588
+  [PASS] B-22-FJ-22-17-NO7       | n= 10 | dec_fails= 0 | max_Dec40=0.41584700 | max_FE_UP=0.41584700
+  [PASS] B-22-FJ-2INF-14-7DIV    | n=100 | dec_fails= 0 | max_Dec40=0.99220017 | max_FE_UP=0.99220017
+  [PASS] B-22-FJ-2INF-14-NO7     | n= 10 | dec_fails= 0 | max_Dec40=0.43493368 | max_FE_UP=0.43493368
+  [FAIL] B-22-FJ-2INF-15-7DIV    | n=100 | dec_fails=22 | max_Dec40=1.02659080 | max_FE_UP=1.02659080

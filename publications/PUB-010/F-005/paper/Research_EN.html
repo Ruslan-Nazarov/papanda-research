@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Research_EN · F-005</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root {color:#17283a;font-family:"DejaVu Serif",serif;line-height:1.54;font-size:10pt}body{margin:auto;max-width:50rem;padding:1rem}h1,h2,h3,th{font-family:"DejaVu Sans",sans-serif;text-align:left;color:#133960;line-height:1.25;break-after:avoid}h1{border-top:5px solid #dc7332;padding-top:13pt;font-size:20pt;}h2{font-size:14pt;margin-top:16pt}h3{font-size:11pt;color:#934416;margin-top:12pt}a{color:#145087}table{border-collapse:collapse; font-size:8.8pt;line-height:1.35;width:100%}td,th{padding:5pt;text-align:left;vertical-align:top;border-bottom:1px solid #c6d1dc}tr{break-inside:avoid}thead{background:#edf3f9}code{overflow-wrap:anywhere;font-size:9pt}math{font-size:1.05em}math[display=block]{break-inside:avoid;margin:9pt 0}li{margin:5pt 0}p{orphans:3;widows:3;margin:6pt 0} @media print {body{padding:0;max-width:none;}a{text-decoration:none}h2,h3{break-after:avoid}table{font-size:8.6pt} }
+  </style>
+</head>
+<body>
+<h1 id="the-development-of-the-period-restrictions">The development of
+the period restrictions</h1>
+<p><em>Papanda Research · Article 10 · F-005 · Ruslan Nazarov</em></p>
+<h2 id="results-and-scope">1. Results and scope</h2>
+<p>C211 rules out one exact exponent profile for any finite number of
+larger primes. B22 gives prime-count bounds in broader exponent classes.
+The common apparatus is a conditional convex expectation bound. The C211
+large-prime comparison has a single law given the base cell. B22
+requires laws for 5 and 7 varying with the node modulo 9. L* specifies
+the conditions for this comparison, adapting DLLY Theorem 2.6 and
+classical comonotone comparison. We claim no independent priority for
+this adaptation.</p>
+<p>Divisibility by 315 alone permits the excluded profile as an
+arithmetic condition. Multiplying 315 by additional distinct primes
+introduces no obstruction to that profile. This observation concerns
+implications between necessary conditions; it supplies no actual
+covering. The comparisons with recent work and their limitations appear
+in section 1 of the article.</p>
+<h2 id="historical-reconstruction">2. Historical reconstruction</h2>
+<p>The private Stage 28 master retains original prompts, outputs,
+proofs, errors, historical registries and archives indexed by stage and
+branch. The following synthesis preserves historical statuses and does
+not fill gaps in the records.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Period</th>
+<th>Obstacle and transition</th>
+<th>Source locator in master</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Before branching</td>
+<td>Initial period constraints, CRT and small-prime potentials. T6, T10,
+T11 had changing statuses.</td>
+<td>129–131, early articles and prompts</td>
+</tr>
+<tr class="even">
+<td>0–4</td>
+<td>Separated structural search, quantitative estimates and
+verification.</td>
+<td>A–C, START_A/B/C</td>
+</tr>
+<tr class="odd">
+<td>5–8</td>
+<td>Special prime regimes; need to test vacuity under new external
+results.</td>
+<td>A–C, early E</td>
+</tr>
+<tr class="even">
+<td>9–12</td>
+<td>B-9-01, B-11-01, B-12-01 reused a functional. C began shape
+enumeration; enumeration alone could not validate the reduction.</td>
+<td>A–E, D-001–004</td>
+</tr>
+<tr class="odd">
+<td>13–15</td>
+<td>Shared maxima and incorrect restriction of point 35 to the
+intersection of lines. Four regions allow a free point.</td>
+<td>A13–15, C13–15, E, RC1/RC2</td>
+</tr>
+<tr class="even">
+<td>16–17</td>
+<td>C211 v2.2 and bounds 52, 86, 88 lost their proofs after independent
+audits found wrong coupling and code-range defects.</td>
+<td>GPT and Claude S17, F-002</td>
+</tr>
+<tr class="odd">
+<td>18–19</td>
+<td>Separate families and conditional estimates; a negative linear
+approximation at zero showed the need for hinges. Shared rows could be
+nonredundant.</td>
+<td>A18–19, B18–19, C18–19</td>
+</tr>
+<tr class="even">
+<td>20–21</td>
+<td>Post-Jensen hinge maxima and new weights. Zero extensions exposed
+the difference between preserving measure and controlling maxima.</td>
+<td>A–E</td>
+</tr>
+<tr class="odd">
+<td>22–23</td>
+<td>629 of 630 shapes passed; a new witness closed the last case.
+Recovery of six legacy records completed key coverage. B corrected
+export precision and tail sums.</td>
+<td>S22–24 coordination</td>
+</tr>
+<tr class="even">
+<td>24–25</td>
+<td>Local run of 38 parts covered 152 additional orbits; 7,275 passes
+and 33 barriers across all 168 orbits. 27 resolved with the first
+schedule, six with a second.</td>
+<td>Local archives, C25</td>
+</tr>
+<tr class="odd">
+<td>26</td>
+<td>Subset embedding replaced modification of moduli. Distinctness
+prohibits a repeated modulus 9. F-003 used integer chords on exported
+tables.</td>
+<td>A26, C26, F-003</td>
+</tr>
+<tr class="even">
+<td>27–28</td>
+<td>External Astra audit established the chain and new directed tables.
+B28 formulated L*, and Claude verified repaired quantitative
+reasoning.</td>
+<td>001, 003, 200, B22 final audits</td>
+</tr>
+<tr class="odd">
+<td>F-004–005</td>
+<td>Integrated both languages, proof certificates and reviewer
+corrections. Claude replayed the complete computational pipeline.</td>
+<td>F-004, final review, F-005 closure register</td>
+</tr>
+</tbody>
+</table>
+<h2 id="counterexamples-and-changes-of-mathematical-form">3.
+Counterexamples and changes of mathematical form</h2>
+<p>For two functions with values (1,0) and (0,1) on two addresses, a
+shared maximum of their sum is 1, while independent maxima sum to 2. S17
+demonstrated the analogous failure in the arithmetic model. With five
+selected nodes carrying masses (4,4,4,5,3)/20 and primes 11 and 37, a
+family of 158 classes invalidated the common-address transition. The
+independent value exceeded the old bound. This was a counterexample to
+the reduction, not a covering. The old numerical bounds 52 and 86 cannot
+be cited as theorems. An array of capacity 512 for 758 orbits also
+produced out-of-bounds access; correcting capacity did not repair the
+mathematical argument.</p>
+<p>The point associated with 35 can lie off the intersection of chosen
+row and column. Fixing lines partitions cells into four regions,
+allowing maximisation of the free point’s increment. Choosing one line
+uniformly out of repeated lines preserves expected multiplicity, and
+convexity justifies concentrating the hits. This yields the local
+functional in §3.3. Shared rows across branches may cover new cells, so
+freshness cannot simply be assumed. Subset embedding instead chooses
+five retained nodes, deletes real hits and completes local deletions to
+known counts. The artificial deletions need not be simultaneously
+realised by global classes. An intersection correction accounts for
+overlapping classes modulo 3 and 9; the possible counts of deleted nodes
+are 0,1,3,4.</p>
+<p>An unconditional tail bound cannot substitute for a bound uniform
+over earlier histories. A test with tail 2/143 against model tail 1/143
+showed the danger. Negative weights also break comonotone domination:
+for disjoint equally probable events with weights 1 and −1 the
+positive-part expectation is 1/2, while nested equal events yield zero.
+Reverse induction in L* establishes the sufficient conditions for the
+comparison. At zero, a negative affine expression underestimates a
+hinge, so a positive part must be retained.</p>
+<p>F-003 used floors of scaled weights and renormalisation, checking all
+7,308 keys by upper chords with steps 20, 5 and 1. The exported decimal
+coefficients remained an external premise of that finite assertion.
+Stage 27–28 derived rigorous upward tables and used a coefficientwise
+maximum with earlier tables. When the argument increases, interpolation
+shifts weight between bins; monotonicity of the entire functional is
+what justifies the upper bound. A separate correction to the signed
+128-bit bound included the comparison multiplier 10,000. The final
+limiting ratio is below 0.999998404701 at record 861.</p>
+<p>B22 improved the geometric excess moment and corrected the export of
+witness precision. A threshold change closed B17’s difficult
+configuration. Stronger bounds 40 and 15 did not pass the tests and
+remain historical. The final quantitative enumeration distinguishes 330
+target witnesses from 200 controls. Empty and external addresses retain
+zero indicators in the bound even when zero is used for witness lookup.
+This expands verification to 44,622 combinations, or 3,996 effective
+inputs. The final B14 maximum with 7 present is 0.992218358169539.</p>
+<h2 id="four-graphs-and-the-research-protocol">4. Four graphs and the
+research protocol</h2>
+<p>Papanda Mathematical Discovery is the author’s text-based research
+skill. It requires the identification of obstacles, applicability
+conditions, historical transitions and conditional reductions. Its
+documented development runs from versions 0.2–0.4 and D-001–D-004
+through RC1, RC2, stage deltas 18–26, the RC3 test and the Stage 28
+proposal. The latter was not activated. The archive does not record
+every session.</p>
+<p>The contradiction graph connects a problematic restriction to a
+counterexample. The qualitative graph records relations and
+applicability conditions, such as the distinction between a global
+congruence and a chosen support. The historical graph identifies actual
+stages and errors. The hook graph describes conditional transitions that
+replace a portion of the search by a justified mathematical reduction.
+Hooks can be composed only when the output conditions of one meet the
+input conditions of the next.</p>
+<p>Subset embedding (K28-01) gives a canonical support; L* (K28-02)
+permits the conditional convex comparison; independent choices and zero
+padding (K28-03) retain contributions; concentration and regional
+increments (K28-04) evaluate the functional. A schedule may depend on
+shape before selecting large residues (K28-05). Integer chords and range
+bounds (K28-06) permit exact comparisons. The B22 remainder split
+(K28-07) separates zero and positive depths before grouping proportional
+vectors. The audit gate (K28-08) guards claim statuses and publication.
+Failure of an earlier hypothesis cannot be fixed by accuracy of a later
+computation.</p>
+<p>Actual software was used for enumeration, optimisation, dynamic
+programming and checking witnesses. No verified execution trace shows a
+mathematical parser automatically selecting or composing proof
+transitions. Graph records and prompts support text-mediated use of the
+methodology. No parser change was made. The project does not establish
+experimental superiority of the methodology; controlled A0/A1/B0/B1
+comparisons with hidden test sets and comparable budgets remain separate
+work.</p>
+<h2 id="authorship-and-ai-contributions">5. Authorship and AI
+contributions</h2>
+<p>Ruslan Nazarov formulated the research methodology, parser concept
+and hook theory, set problems, assigned and coordinated branches,
+organised local computation and verification, and decided to close the
+publication phase. A management decision alone does not establish
+personal authorship of every formula.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Branch</th>
+<th>Documented participation</th>
+<th>Attribution limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Stage 0 instructions assign Gemini; Stage28 archive 001 reports
+checking the Astra audit.</td>
+<td>Exact model versions and later individual sessions unknown.</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Stage 0 assigns Gemini; archive 003 contains L* and B22, with five
+code files copied from Claude.</td>
+<td>Session model first drafting L* not independently established.</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Stage 0 assigns Gemini; C18–27 archives document geometry, witnesses
+and schedules.</td>
+<td>Exact model first producing the five-node construction unknown.</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>D18–26 and Stage28 delta document development of rules.</td>
+<td>Session system and version unknown.</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>E18–28 records comparison with literature and sources.</td>
+<td>Session system and version unknown.</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>ChatGPT editions F-002–005; author identifies Astra participation in
+master preparation.</td>
+<td>Exact modes of individual sessions not established.</td>
+</tr>
+</tbody>
+</table>
+<p>The early README and START_A/B/C document the initial Gemini
+assignments, without establishing continuity in all subsequent sessions.
+Earlier historical notes describe Gemini A and B, Claude’s LP and
+Shearer work, and independent and integrating GPT branches. These
+antecedent roles cannot be mapped mechanically to all later stages.</p>
+<p>Astra is GPT-6.3 Astra in ChatGPT, identified by the author as used
+for strategic evaluation, external mathematical audit of C211 and
+manuscript preparation. GPT and Claude conducted the independent Stage
+17 audits. Claude’s first B22 audit supplied verification code and
+identified the comparison gap. The later audit checked the repaired
+lemma. Claude Opus 5.5 conducted the final F-004 review. Stage 28
+ChatGPT coordination reconstructed the certificates and prepared
+additional implementation comparisons. F-005 applies reviewer patches
+and prepares the bilingual manuscript. No new search or strengthening
+was undertaken.</p>
+<p>The final review ran reproduce.sh in a clean directory and three
+further verification scripts. Several verifiers share hypotheses, input
+data and code provenance; two quantitative implementations are by
+Claude. Human peer review and non-project independent implementation
+remain desirable for journal submission. The author retains
+responsibility for the manuscript and release. No scientific priority is
+established through the review.</p>
+<h2 id="archive-and-continuing-research">6. Archive and continuing
+research</h2>
+<p>The closed master retains original histories and indexes. Its hash is
+recorded in the provenance register; missing conversations are not
+inferred as facts. The compact public bundle provides proof data, code
+and public documentation. The fixed Stage 28 snapshot is distinct from
+planned continuing work in <a
+href="https://github.com/Ruslan-Nazarov/papanda-research">Papanda
+Research</a>. Verified results, candidates, conjectures, audits,
+counterexamples, withdrawn proofs and methodology developments will be
+labelled separately. Later updates do not modify the archived evidence
+of this preprint.</p>
+</body>
+</html>

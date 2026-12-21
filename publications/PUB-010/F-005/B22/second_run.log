@@ -1,0 +1,16 @@
+21-39-7DIV 14644 996358859377659
+21-39-NO7 230 374831817783799
+22-17-7DIV 14644 997925875547454
+22-17-NO7 230 415847000381806
+2INF-14-7DIV 14644 992218358169539
+2INF-14-NO7 230 434933679851374
+870 coefficients and 44622 bounds equal exactly
+PASS 330 target witnesses 3996 effective inputs
+spec            #cfgs    max B (rounded UP, 15 d.p.)    margin 1-B (rounded DOWN)  worst partition / cfg
+21-39-7DIV      14644              0.996358859377659            0.003641140622341  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+21-39-NO7         230              0.374831817783799            0.625168182216201  (1,1)[3,2] (True, 0, 3, False, None, None)
+22-17-7DIV      14644              0.997925875547454            0.002074124452546  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+22-17-NO7         230              0.415847000381806            0.584152999618194  (1,1)[3,2] (True, 0, 3, False, None, None)
+2INF-14-7DIV    14644              0.992218358169539            0.007781641830461  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+2INF-14-NO7       230              0.434933679851374            0.565066320148626  (1,1)[3,2] (True, 0, 3, False, None, None)
+written results/certificates_exact.json

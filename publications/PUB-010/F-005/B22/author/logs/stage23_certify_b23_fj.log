@@ -1,0 +1,10 @@
+=== STAGE 22 BRANCH B — CERTIFIER (FULL PER-SLOT theta_s <= 0.50, EXACT geo_sq, BOTH 7|Q [m+4] & 7∤Q [m+3]) ===
+[PASS] B-22-FJ-21-39-7DIV      | m=35 (p<=167) => om>=39 | cfgs=100 | FAILS= 0 | max_FE_UP=0.99635886 | worst=(1,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[PASS] B-22-FJ-21-39-NO7       | m=36 (p<=173) => om>=39 | cfgs= 10 | FAILS= 0 | max_FE_UP=0.37483182 | worst=(0,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[FAIL] B-22-FJ-21-40-7DIV      | m=36 (p<=173) => om>=40 | cfgs=100 | FAILS= 6 | max_FE_UP=1.00167869 | worst=(1,3,0,0) | BARRIER_FAIL
+[PASS] B-22-FJ-22-17-7DIV      | m=13 (p<= 59) => om>=17 | cfgs=100 | FAILS= 0 | max_FE_UP=0.99792588 | worst=(1,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[PASS] B-22-FJ-22-17-NO7       | m=14 (p<= 61) => om>=17 | cfgs= 10 | FAILS= 0 | max_FE_UP=0.41584700 | worst=(0,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[PASS] B-22-FJ-2INF-14-7DIV    | m=10 (p<= 43) => om>=14 | cfgs=100 | FAILS= 0 | max_FE_UP=0.99220017 | worst=(1,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[PASS] B-22-FJ-2INF-14-NO7     | m=11 (p<= 47) => om>=14 | cfgs= 10 | FAILS= 0 | max_FE_UP=0.43493368 | worst=(0,3,0,0) | CANDIDATE_PENDING_A_AUDIT
+[FAIL] B-22-FJ-2INF-15-7DIV    | m=11 (p<= 47) => om>=15 | cfgs=100 | FAILS=22 | max_FE_UP=1.02659080 | worst=(1,3,0,0) | BARRIER_FAIL
+Total CPU time: 2.49 s

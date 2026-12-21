@@ -1,0 +1,32 @@
+
+=== B22-FJ-21-39-7DIV (m=35, omega_lb=39) ===
+  (0,0) [3,3,3] M=9    | cfgs=81 | max_Dec40=0.18453553 PASS | worst=(0, 0, 0, 0)
+  (0,1) [3,3,2] M=8    | cfgs=81 | max_Dec40=0.35538530 PASS | worst=(0, 0, 0, 0)
+  (0,2) [3,3,1] M=7    | cfgs=81 | max_Dec40=0.50941991 PASS | worst=(0, 0, 0, 0)
+  (0,2) [3,2,2] M=7    | cfgs=81 | max_Dec40=0.50941991 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,3,0] M=6    | cfgs=16 | max_Dec40=0.71324420 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,2,1] M=6    | cfgs=81 | max_Dec40=0.71324420 PASS | worst=(0, 0, 0, 0)
+  (0,3) [2,2,2] M=6    | cfgs=81 | max_Dec40=0.66563580 PASS | worst=(0, 0, 0, 0)
+  (1,0) [3,3]   M=6    | cfgs=16 | max_Dec40=0.71324420 PASS | worst=(0, 0, 0, 0)
+
+=== B22-FJ-22-17-7DIV (m=13, omega_lb=17) ===
+  (0,0) [3,3,3] M=9    | cfgs=81 | max_Dec40=0.19521377 PASS | worst=(0, 0, 0, 0)
+  (0,1) [3,3,2] M=8    | cfgs=81 | max_Dec40=0.37640067 PASS | worst=(0, 0, 0, 0)
+  (0,2) [3,3,1] M=7    | cfgs=81 | max_Dec40=0.53774144 PASS | worst=(0, 0, 0, 0)
+  (0,2) [3,2,2] M=7    | cfgs=81 | max_Dec40=0.53774144 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,3,0] M=6    | cfgs=16 | max_Dec40=0.75170106 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,2,1] M=6    | cfgs=81 | max_Dec40=0.75170106 PASS | worst=(0, 0, 0, 0)
+  (0,3) [2,2,2] M=6    | cfgs=81 | max_Dec40=0.69932905 PASS | worst=(0, 0, 0, 0)
+  (1,0) [3,3]   M=6    | cfgs=16 | max_Dec40=0.75170106 PASS | worst=(0, 0, 0, 0)
+
+=== B22-FJ-2INF-14-7DIV (m=10, omega_lb=14) ===
+  (0,0) [3,3,3] M=9    | cfgs=81 | max_Dec40=0.20427942 PASS | worst=(0, 0, 0, 0)
+  (0,1) [3,3,2] M=8    | cfgs=81 | max_Dec40=0.38824963 PASS | worst=(0, 0, 0, 0)
+  (0,2) [3,3,1] M=7    | cfgs=81 | max_Dec40=0.55177288 PASS | worst=(1, 3, 1, 3)
+  (0,2) [3,2,2] M=7    | cfgs=81 | max_Dec40=0.55177288 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,3,0] M=6    | cfgs=16 | max_Dec40=0.76876087 PASS | worst=(0, 0, 0, 0)
+  (0,3) [3,2,1] M=6    | cfgs=81 | max_Dec40=0.76876087 PASS | worst=(0, 0, 0, 0)
+  (0,3) [2,2,2] M=6    | cfgs=81 | max_Dec40=0.71489979 PASS | worst=(0, 0, 0, 0)
+  (1,0) [3,3]   M=6    | cfgs=16 | max_Dec40=0.76876087 PASS | worst=(0, 0, 0, 0)
+
+TOTAL_CHECKS=1554 | TOTAL_FAILS=0

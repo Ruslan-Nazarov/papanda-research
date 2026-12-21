@@ -1,0 +1,24 @@
+id	status	scope	resolution
+E-01	CLOSED	arXiv/Zenodo	Explicit hinge sum range, grammar; matched displays.
+E-02	CLOSED	arXiv/Zenodo	Applied comparison, corrected Shin to 7 plus DLLY, qualified incomplete access and indirect overlap.
+E-03	CLOSED	arXiv/Zenodo	15 references, corrected Gokalp, added AIRR1/Shin/Stroud/BBMST 2021 verified pages and DOI.
+E-04	CLOSED	arXiv recommended; journal required	Removed proof-internal labels from §3.5; provenance retained separately.
+E-05	CLOSED	arXiv/Zenodo	Explicit cutoffs 8 and 6.
+E-06	CLOSED	arXiv/Zenodo	Replaced undefined eight extensions with zero weights.
+A-1	CLOSED	arXiv/Zenodo	A–F table with documentary assignment and unknown session versions, both supplements.
+A-2	CLOSED	arXiv/Zenodo	Defined Astra GPT-6.3 Astra per author in both languages.
+A-3	CLOSED	arXiv/Zenodo	Named Papanda Mathematical Discovery; recorded generations and role.
+A-6	CLOSED	arXiv/Zenodo (EN)	AI disclosure in both main papers and English supplement.
+A-4	CLOSED	recommended	Definitions and composition example in supplements.
+A-5	CLOSED	recommended	Closed master identified by hash; historical pointers explicitly retained.
+C-1	CLOSED	recommended	README attributes full clean rerun to reviewer.
+C-2	CLOSED	optional	Historical logs explicitly labelled in README/provenance.
+C-3	DEFERRED_NONBLOCKING	optional	Deferred docstring only; code unchanged.
+E-07	DEFERRED_NONBLOCKING	journal	Journal notation refinements deferred.
+E-08	DEFERRED_NONBLOCKING	journal	Journal theorem environments and expanded exposition deferred.
+E-09	CLOSED	recommended	Abstract rewritten to indicate independent maxima.
+E-10	DEFERRED_NONBLOCKING	optional	Titles preserved; least common multiple defined as period.
+E-11	DEFERRED_NONBLOCKING	optional	Looser bound retained as in certified constants.
+E-12	CLOSED	optional	MSC added.
+E-13	DEFERRED_NONBLOCKING	journal	Journal professional copyedit deferred.
+J-1	DEFERRED_NONBLOCKING	journal	Independent human/team verification recommended before journal; no new audit for preprint.

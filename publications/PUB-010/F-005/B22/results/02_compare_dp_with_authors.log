@@ -1,0 +1,9 @@
+21-39-7DIV     |W0-(L1+lin)|=1.00e-42  max_t|D2|diff=4.00e-40  |Cq diff|=2.00e-40
+21-39-NO7      |W0-(L1+lin)|=4.70e-41  max_t|D2|diff=7.00e-40  |Cq diff|=1.00e-40
+21-40-7DIV     |W0-(L1+lin)|=4.70e-41  max_t|D2|diff=7.00e-40  |Cq diff|=1.00e-40
+22-17-7DIV     |W0-(L1+lin)|=1.20e-41  max_t|D2|diff=1.10e-40  |Cq diff|=4.00e-41
+22-17-NO7      |W0-(L1+lin)|=1.80e-41  max_t|D2|diff=1.10e-40  |Cq diff|=4.00e-41
+2INF-14-7DIV   |W0-(L1+lin)|=2.00e-41  max_t|D2|diff=3.20e-40  |Cq diff|=0.00e+00
+2INF-14-NO7    |W0-(L1+lin)|=0.00e+00  max_t|D2|diff=3.00e-40  |Cq diff|=4.00e-41
+2INF-15-7DIV   |W0-(L1+lin)|=0.00e+00  max_t|D2|diff=3.00e-40  |Cq diff|=4.00e-41
+WORST componentwise difference: 7e-40

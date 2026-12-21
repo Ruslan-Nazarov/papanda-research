@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the version-specific archive identifier when it is assigned."
+title: "Restrictions on the least common multiple of an odd distinct covering system"
+type: software
+authors:
+  - family-names: Nazarov
+    given-names: Ruslan
+version: "F-005"
+repository-code: "https://github.com/Ruslan-Nazarov/papanda-research"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Nazarov
+      given-names: Ruslan
+  title: "Restrictions on the least common multiple of an odd distinct covering system"
+  year: 2026
+  notes: "Article 10, F-005 preprint; persistent identifier pending deposit."

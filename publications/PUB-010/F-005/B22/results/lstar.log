@@ -1,0 +1,6 @@
+[PASS] T3: FOSD fails (P(N>=3)=2/143 > 1/143), L* icx holds EXACTLY at all breakpoints.
+[PASS] Non-geometric Markov L* test: 0/1000 violations (non-trivial sharp hits at tau=1: 2).
+[PASS] x9-dependent mixed 5/7 substage + non-uniform p test: 0/400 violations.
+[PASS] Sharpness control: exact equality of distributions on nested extremal measure.
+actual 1/2 model 0
+[PASS] Negative control (w_g < 0): E[(X)_+]=1/2 > 0=E[(X*)_+] (non-negativity is essential).

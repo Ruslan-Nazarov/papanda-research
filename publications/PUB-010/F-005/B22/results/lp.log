@@ -1,0 +1,9 @@
+[PASS] adversarial LP: 0 violations in 8582 (instance, tau) LPs (2000 instances, half residue classes / half arbitrary families)
+[INFO] sharpness: worst-case measure attains the model value in 1692/6582 cases; median LP_max/model = 0.8000, min = -0.0000, max = 1.0000000000
+
+--- PART 2: counterexamples to readings beyond L* (exact) ---
+[COUNTEREXAMPLE G1] Z=1[y1=1]1[y2=1]: E_mu Z = 1/2 > 1/4 = E Z* with AVERAGED tail of y2; with the sup-tail (what L* requires) E Z* = 1/2 >= 1/2.  => uniformity in the history is essential.
+[COUNTEREXAMPLE G2] = G1 with x=y1: an 'external' variable on which later bounds depend must be kept exact and precede the compared coordinates (true in B22: x9 first, r7 depends on x9 only).
+[COUNTEREXAMPLE G3] non-monotone bounds (u1=1/4 < u2=1/2), T with running-min tail P(T>=2)=1/4: E 1_C2 = 1/2 > 1/4.  => L*'s monotonicity hypothesis is needed for the T-form (Step A itself works with comonotone indicators 1[U<u_a] for any u).
+[COUNTEREXAMPLE G4] Phi(z)=-z (convex, decreasing): E Phi(X) = -1/4 > -1/2 = E Phi(X*).  Phi(z)=min(z,1) on X in {0,2} vs X* : concave fails analogously.  => 'non-decreasing AND convex' both needed.
+[NOTE G5] weights must be functions of NON-compared data only (x9 in B22); a factor 1[y_i = class] must enter as a cylinder C_{g,i} with its own bound, never as a weight -- true in the B22 write-up.

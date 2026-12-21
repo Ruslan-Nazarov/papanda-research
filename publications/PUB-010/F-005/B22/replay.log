@@ -1,0 +1,161 @@
+21-39-7DIV             m=35 p_max=167 W0=8.102586888518e-03 sumD2=2.272794888190e+00 Cq=1.222524260708e-01 states=397 (2.8s)
+21-39-NO7              m=36 p_max=173 W0=8.243353395191e-03 sumD2=2.289320845042e+00 Cq=1.231273123861e-01 states=397 (2.9s)
+21-40-7DIV             m=36 p_max=173 W0=8.243353395191e-03 sumD2=2.289320845042e+00 Cq=1.231273123861e-01 states=397 (2.8s)
+22-17-7DIV             m=13 p_max= 59 W0=3.340382929613e-03 sumD2=1.359993212768e+00 Cq=8.325821060137e-02 states=397 (0.4s)
+22-17-NO7              m=14 p_max= 61 W0=3.651923374695e-03 sumD2=1.438459458848e+00 Cq=8.655984570060e-02 states=397 (0.4s)
+2INF-14-7DIV           m=10 p_max= 43 W0=2.416437488072e-03 sumD2=1.147810111656e+00 Cq=7.253803087492e-02 states=397 (0.3s)
+2INF-14-NO7            m=11 p_max= 47 W0=2.772569212069e-03 sumD2=1.217925141948e+00 Cq=7.657593216549e-02 states=397 (0.3s)
+2INF-15-7DIV           m=11 p_max= 47 W0=2.772569212069e-03 sumD2=1.217925141948e+00 Cq=7.657593216549e-02 states=397 (0.3s)
+kink-identity max abs error 21-39-7DIV: 4.547e-13
+kink-identity max abs error 22-17-7DIV: 1.336e-12
+kink-identity max abs error 2INF-14-7DIV: 5.400e-13
+21-39-7DIV             m=35 p_max=167 W0=8.102586764504e-03 sumD2=2.272794888190e+00 Cq=1.222524260708e-01 states=397 (2.3s)
+21-39-NO7              m=36 p_max=173 W0=8.243353270205e-03 sumD2=2.289320845042e+00 Cq=1.231273123861e-01 states=397 (2.3s)
+21-40-7DIV             m=36 p_max=173 W0=8.243353270205e-03 sumD2=2.289320845042e+00 Cq=1.231273123861e-01 states=397 (2.2s)
+22-17-7DIV             m=13 p_max= 59 W0=3.340382860355e-03 sumD2=1.359993212768e+00 Cq=8.325821060137e-02 states=397 (0.3s)
+22-17-NO7              m=14 p_max= 61 W0=3.651923300869e-03 sumD2=1.438459458848e+00 Cq=8.655984570060e-02 states=397 (0.4s)
+2INF-14-7DIV           m=10 p_max= 43 W0=2.416437430456e-03 sumD2=1.147810111656e+00 Cq=7.253803087492e-02 states=397 (0.2s)
+2INF-14-NO7            m=11 p_max= 47 W0=2.772569150305e-03 sumD2=1.217925141948e+00 Cq=7.657593216549e-02 states=397 (0.2s)
+2INF-15-7DIV           m=11 p_max= 47 W0=2.772569150305e-03 sumD2=1.217925141948e+00 Cq=7.657593216549e-02 states=397 (0.3s)
+kink-identity max abs error 21-39-7DIV: 4.547e-13
+kink-identity max abs error 22-17-7DIV: 1.336e-12
+kink-identity max abs error 2INF-14-7DIV: 5.400e-13
+21-39-7DIV     |W0-(L1+lin)|=1.00e-42  max_t|D2|diff=4.00e-40  |Cq diff|=2.00e-40
+21-39-NO7      |W0-(L1+lin)|=4.70e-41  max_t|D2|diff=7.00e-40  |Cq diff|=1.00e-40
+21-40-7DIV     |W0-(L1+lin)|=4.70e-41  max_t|D2|diff=7.00e-40  |Cq diff|=1.00e-40
+22-17-7DIV     |W0-(L1+lin)|=1.20e-41  max_t|D2|diff=1.10e-40  |Cq diff|=4.00e-41
+22-17-NO7      |W0-(L1+lin)|=1.80e-41  max_t|D2|diff=1.10e-40  |Cq diff|=4.00e-41
+2INF-14-7DIV   |W0-(L1+lin)|=2.00e-41  max_t|D2|diff=3.20e-40  |Cq diff|=0.00e+00
+2INF-14-NO7    |W0-(L1+lin)|=0.00e+00  max_t|D2|diff=3.00e-40  |Cq diff|=4.00e-41
+2INF-15-7DIV   |W0-(L1+lin)|=0.00e+00  max_t|D2|diff=3.00e-40  |Cq diff|=4.00e-41
+WORST componentwise difference: 7e-40
+=== exact-rational witness verification (tail convention: authors) — 530 witnesses, 7s ===
+[PASS] 21-39-7DIV     n=100 fails= 0 max_B=0.9963588594 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-1.714e-13  1-max_B=3.641141e-03
+[PASS] 21-39-NO7      n= 10 fails= 0 max_B=0.3748318178 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-1.296e-13  1-max_B=6.251682e-01
+[FAIL] 21-40-7DIV     n=100 fails= 6 max_B=1.0016786876 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-1.836e-13  1-max_B=-1.678688e-03
+[PASS] 22-17-7DIV     n=100 fails= 0 max_B=0.9979258755 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-3.553e-14  1-max_B=2.074124e-03
+[PASS] 22-17-NO7      n= 10 fails= 0 max_B=0.4158470004 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-2.681e-14  1-max_B=5.841530e-01
+[PASS] 2INF-14-7DIV   n=100 fails= 0 max_B=0.9922001714 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-2.420e-14  1-max_B=7.799829e-03
+[PASS] 2INF-14-NO7    n= 10 fails= 0 max_B=0.4349336799 worst=(0, 3, 0, 0) max(B_exact - c_ub_authors)=-1.882e-14  1-max_B=5.650663e-01
+[FAIL] 2INF-15-7DIV   n=100 fails=22 max_B=1.0265908028 worst=(1, 3, 0, 0) max(B_exact - c_ub_authors)=-2.931e-14  1-max_B=-2.659080e-02
+  21-39-7DIV     max_B (rational) num/den digits = 742/742
+  21-39-NO7      max_B (rational) num/den digits = 720/721
+  21-40-7DIV     max_B (rational) num/den digits = 768/768
+  22-17-7DIV     max_B (rational) num/den digits = 212/212
+  22-17-NO7      max_B (rational) num/den digits = 216/216
+  2INF-14-7DIV   max_B (rational) num/den digits = 158/158
+  2INF-14-NO7    max_B (rational) num/den digits = 176/177
+  2INF-15-7DIV   max_B (rational) num/den digits = 180/180
+21-39-7DIV     n=100 configs where rigorous>authors:  78  max increase=6.932e-05  max_B(rigorous tail)=0.9963588594 fails=0
+21-39-NO7      n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.3748318178 fails=0
+21-40-7DIV     n=100 configs where rigorous>authors:  78  max increase=6.982e-05  max_B(rigorous tail)=1.0016786876 fails=6
+22-17-7DIV     n=100 configs where rigorous>authors:  67  max increase=6.197e-05  max_B(rigorous tail)=0.9979258755 fails=0
+22-17-NO7      n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.4158470004 fails=0
+2INF-14-7DIV   n=100 configs where rigorous>authors: 100  max increase=1.058e-04  max_B(rigorous tail)=0.9922183582 fails=0
+2INF-14-NO7    n= 10 configs where rigorous>authors:   0  max increase=0.000e+00  max_B(rigorous tail)=0.4349336799 fails=0
+2INF-15-7DIV   n=100 configs where rigorous>authors: 100  max increase=1.117e-04  max_B(rigorous tail)=1.0266100020 fails=22
+
+====================================================================================================
+T1  Distinct moduli  =>  c3<=1, c9<=1  =>  n3 = 3c3+c9 in {0,1,3,4};  possible uncovered mod-9 patterns
+====================================================================================================
+covered-count / branch shapes of U that can occur: [(0, (3, 3, 3)), (1, (3, 3, 2)), (3, (3, 3)), (4, (3, 2))]
+[PASS] max classes covered by moduli dividing 9 = 4 (so 'n3<=4' always holds; 'n3>=5' is EMPTY)
+[INFO] package partitions that are IMPOSSIBLE for distinct moduli: [(2, 2, 1), (2, 2, 2), (3, 1, 1), (3, 2, 1), (3, 2, 2), (3, 3, 1)]
+[INFO] possible U-shapes: [(3, 2), (3, 3), (3, 3, 2), (3, 3, 3)]  -> (0,0)[3,3,3], (0,1)[3,3,2], (1,0)/(1,1-inside)[3,3], (1,1)[3,2]
+
+====================================================================================================
+T2  B24 defect: 3-adic multiplicity m3 does NOT depend on whether moduli 3 / 9 are present
+====================================================================================================
+moduli present: 11, 33 (a≡1 mod 3), 99 (a≡4 mod 9); NO modulus 3 or 9 (c3=c9=0)
+stage-11 3-adic multiplicity per class x mod 9: {0: 1, 1: 2, 2: 1, 3: 1, 4: 3, 5: 1, 6: 1, 7: 2, 8: 1}
+[COUNTEREXAMPLE] max m3 = 3 although B24 uses m3 == 1 for (c3,c9)=(0,0) (use_A=False, c9=0 => m3 = 1).
+[COUNTEREXAMPLE] 21-39-7DIV: (1,0)[3,3] with FULL m3 and uniform p: max B = 1.074603 (B24 log reports <= 0.7688 with truncated m3)  -> uniform p does NOT certify this case
+[COUNTEREXAMPLE] 22-17-7DIV: (1,0)[3,3] with FULL m3 and uniform p: max B = 1.090698 (B24 log reports <= 0.7688 with truncated m3)  -> uniform p does NOT certify this case
+[COUNTEREXAMPLE] 2INF-14-7DIV: (1,0)[3,3] with FULL m3 and uniform p: max B = 1.095388 (B24 log reports <= 0.7688 with truncated m3)  -> uniform p does NOT certify this case
+
+====================================================================================================
+T3  'Stepwise FOSD dominance' is FALSE as stated (counterexample); convex-order dominance holds
+====================================================================================================
+true  law of N : {1: '120/143', 2: '21/143', 3: '2/143'}
+model law of N': {1: '120/143', 2: '2/13', 4: '1/143'}
+[COUNTEREXAMPLE] P(N>=3) = 2/143 > 1/143 = P(N'>=3)  => N is NOT FOSD-dominated by the product model
+[PASS] increasing-convex order: E(N-t)_+ <= E(N'-t)_+ for t = 0, 1/4, ..., 23/4 (means: 168/143 vs 168/143)
+
+====================================================================================================
+T4  Randomised check of the comparison principle (DLLY Lemma 2.5 / Thm 2.6 type) on distorted measures
+====================================================================================================
+[PASS] increasing-convex comparison: 0/300 random distorted systems violate it
+[INFO] FOSD comparison fails in 134/300 of the same systems (so FOSD is the wrong notion)
+
+====================================================================================================
+T5  'Family-Jensen' step: mixed (A_f, x9_f) per family vs single (A,x9) max per kink t
+====================================================================================================
+[PASS] E[(sum_f I_f m3^(f) - t)_+] <= E_W[max_(A,x9) E_x (W m3 - t)_+] : 0/400 violations; min slack = 0.000e+00
+
+====================================================================================================
+T6  Tail aggregation: max over (A,x9) of a sum  <  sum of per-profile maxima (implementation defect)
+====================================================================================================
+[DEFECT] 2INF-14-7DIV worst cfg (1,3,0,0): authors-tail B = 0.992200171353, rigorous-tail B = 0.992218358170, increase = 1.819e-05  (verdict unchanged)
+
+====================================================================================================
+T7  Monotonicity in the primes: non-consecutive prime sets give a smaller bound (sanity sample)
+====================================================================================================
+[PASS] 22-17-7DIV: consecutive-prime bound 0.99792588 >= max over 6 random larger/fewer prime sets 0.56999786
+[PASS] 2INF-14-7DIV: consecutive-prime bound 0.99221836 >= max over 6 random larger/fewer prime sets 0.62718463
+[PASS] 21-39-7DIV: consecutive-prime bound 0.99635886 >= max over 3 random larger/fewer prime sets 0.34490056
+
+====================================================================================================
+T8  Lemma 2.1 (DLLY) algebra holds for every delta in [0,1) -- incl. the implicit delta_5 >= 3/5 > 1/2
+====================================================================================================
+[PASS] fibre total preserved, covered mass = c(alpha-delta)_+, weights <= c  for delta in {0,1/20,...,19/20}
+
+====================================================================================================
+T9  Hierarchical 5-adic bound: P(x = t mod 25 | class) <= r5/4 after moduli 5,15,45 (renorm), 25 (renorm), 75, 225 (loss)
+====================================================================================================
+[PASS] max over placements of P(residue mod 25)/r5 = 1/4 (claimed 1/4)
+
+====================================================================================================
+T10 Tail constants
+====================================================================================================
+  q= 11 th=285: E[(1+T)1{T>=10}] = 5.985357e-10 <= u_K(K+1+1/(q-1)) = 5.985357e-10 <= authors u_K(K+2+1/(q-1)) = 6.524579e-10
+  q= 11 th=500: E[(1+T)1{T>=10}] = 8.559061e-10 <= u_K(K+1+1/(q-1)) = 8.559061e-10 <= authors u_K(K+2+1/(q-1)) = 9.330148e-10
+  q= 13 th=285: E[(1+T)1{T>=10}] = 1.124426e-10 <= u_K(K+1+1/(q-1)) = 1.124426e-10 <= authors u_K(K+2+1/(q-1)) = 1.225878e-10
+  q= 13 th=500: E[(1+T)1{T>=10}] = 1.607929e-10 <= u_K(K+1+1/(q-1)) = 1.607929e-10 <= authors u_K(K+2+1/(q-1)) = 1.753005e-10
+  q=167 th=285: E[(1+T)1{T>=10}] = 9.123463e-22 <= u_K(K+1+1/(q-1)) = 9.123463e-22 <= authors u_K(K+2+1/(q-1)) = 9.952415e-22
+  q=167 th=500: E[(1+T)1{T>=10}] = 1.304655e-21 <= u_K(K+1+1/(q-1)) = 1.304655e-21 <= authors u_K(K+2+1/(q-1)) = 1.423195e-21
+[PASS] authors' DP tail factor is conservative
+Effective support configurations 3996
+=== full configuration sweep (tail_agg=rigorous), exact rationals: 44622 configurations, 23s ===
+cfg tuple = (has5, b15, x45, has7, b21, x63); None = absent or outside U
+[PASS] 21-39-7DIV    (1,1)[3,2]    n= 1296 fails=  0 max_B=0.9963588594 worst=(True, 1, 3, True, 0, 0)
+[PASS] 21-39-7DIV    (1,0)[3,3]    n= 1764 fails=  0 max_B=0.9963588594 worst=(True, 1, 3, True, 0, 0)
+[PASS] 21-39-7DIV    (0,1)[3,3,2]  n= 5184 fails=  0 max_B=0.9963588594 worst=(True, 1, 3, True, 0, 0)
+[PASS] 21-39-7DIV    (0,0)[3,3,3]  n= 6400 fails=  0 max_B=0.9963588594 worst=(True, 1, 3, True, 0, 0)
+[PASS] 21-39-NO7     (1,1)[3,2]    n=   36 fails=  0 max_B=0.3748318178 worst=(True, 0, 3, False, None, None)
+[PASS] 21-39-NO7     (1,0)[3,3]    n=   42 fails=  0 max_B=0.3748318178 worst=(True, 0, 3, False, None, None)
+[PASS] 21-39-NO7     (0,1)[3,3,2]  n=   72 fails=  0 max_B=0.3748318178 worst=(True, 0, 3, False, None, None)
+[PASS] 21-39-NO7     (0,0)[3,3,3]  n=   80 fails=  0 max_B=0.3748318178 worst=(True, 0, 3, False, None, None)
+[PASS] 22-17-7DIV    (1,1)[3,2]    n= 1296 fails=  0 max_B=0.9979258755 worst=(True, 1, 3, True, 0, 0)
+[PASS] 22-17-7DIV    (1,0)[3,3]    n= 1764 fails=  0 max_B=0.9979258755 worst=(True, 1, 3, True, 0, 0)
+[PASS] 22-17-7DIV    (0,1)[3,3,2]  n= 5184 fails=  0 max_B=0.9979258755 worst=(True, 1, 3, True, 0, 0)
+[PASS] 22-17-7DIV    (0,0)[3,3,3]  n= 6400 fails=  0 max_B=0.9979258755 worst=(True, 1, 3, True, 0, 0)
+[PASS] 22-17-NO7     (1,1)[3,2]    n=   36 fails=  0 max_B=0.4158470004 worst=(True, 0, 3, False, None, None)
+[PASS] 22-17-NO7     (1,0)[3,3]    n=   42 fails=  0 max_B=0.4158470004 worst=(True, 0, 3, False, None, None)
+[PASS] 22-17-NO7     (0,1)[3,3,2]  n=   72 fails=  0 max_B=0.4158470004 worst=(True, 0, 3, False, None, None)
+[PASS] 22-17-NO7     (0,0)[3,3,3]  n=   80 fails=  0 max_B=0.4158470004 worst=(True, 0, 3, False, None, None)
+[PASS] 2INF-14-7DIV  (1,1)[3,2]    n= 1296 fails=  0 max_B=0.9922183582 worst=(True, 1, 3, True, 0, 0)
+[PASS] 2INF-14-7DIV  (1,0)[3,3]    n= 1764 fails=  0 max_B=0.9922183582 worst=(True, 1, 3, True, 0, 0)
+[PASS] 2INF-14-7DIV  (0,1)[3,3,2]  n= 5184 fails=  0 max_B=0.9922183582 worst=(True, 1, 3, True, 0, 0)
+[PASS] 2INF-14-7DIV  (0,0)[3,3,3]  n= 6400 fails=  0 max_B=0.9922183582 worst=(True, 1, 3, True, 0, 0)
+[PASS] 2INF-14-NO7   (1,1)[3,2]    n=   36 fails=  0 max_B=0.4349336799 worst=(True, 0, 3, False, None, None)
+[PASS] 2INF-14-NO7   (1,0)[3,3]    n=   42 fails=  0 max_B=0.4349336799 worst=(True, 0, 3, False, None, None)
+[PASS] 2INF-14-NO7   (0,1)[3,3,2]  n=   72 fails=  0 max_B=0.4349336799 worst=(True, 0, 3, False, None, None)
+[PASS] 2INF-14-NO7   (0,0)[3,3,3]  n=   80 fails=  0 max_B=0.4349336799 worst=(True, 0, 3, False, None, None)
+spec            #cfgs    max B (rounded UP, 15 d.p.)    margin 1-B (rounded DOWN)  worst partition / cfg
+21-39-7DIV      14644              0.996358859377659            0.003641140622341  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+21-39-NO7         230              0.374831817783799            0.625168182216201  (1,1)[3,2] (True, 0, 3, False, None, None)
+22-17-7DIV      14644              0.997925875547454            0.002074124452546  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+22-17-NO7         230              0.415847000381806            0.584152999618194  (1,1)[3,2] (True, 0, 3, False, None, None)
+2INF-14-7DIV    14644              0.992218358169539            0.007781641830461  (1,1)[3,2] (True, 1, 3, True, 0, 0)
+2INF-14-NO7       230              0.434933679851374            0.565066320148626  (1,1)[3,2] (True, 0, 3, False, None, None)
+written results/certificates_exact.json

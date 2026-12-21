@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>RU · F-005</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root {color:#17283a;font-family:"DejaVu Serif",serif;line-height:1.54;font-size:10pt}body{margin:auto;max-width:50rem;padding:1rem}h1,h2,h3,th{font-family:"DejaVu Sans",sans-serif;text-align:left;color:#133960;line-height:1.25;break-after:avoid}h1{border-top:5px solid #dc7332;padding-top:13pt;font-size:20pt;}h2{font-size:14pt;margin-top:16pt}h3{font-size:11pt;color:#934416;margin-top:12pt}a{color:#145087}table{border-collapse:collapse; font-size:8.8pt;line-height:1.35;width:100%}td,th{padding:5pt;text-align:left;vertical-align:top;border-bottom:1px solid #c6d1dc}tr{break-inside:avoid}thead{background:#edf3f9}code{overflow-wrap:anywhere;font-size:9pt}math{font-size:1.05em}math[display=block]{break-inside:avoid;margin:9pt 0}li{margin:5pt 0}p{orphans:3;widows:3;margin:6pt 0} @media print {body{padding:0;max-width:none;}a{text-decoration:none}h2,h3{break-after:avoid}table{font-size:8.6pt} }
+  </style>
+</head>
+<body>
+<h1
+id="ограничения-на-период-нечётной-покрывающей-системы-с-различными-модулями">Ограничения
+на период нечётной покрывающей системы с различными модулями</h1>
+<p><strong>Руслан Назаров</strong> · Papanda Research</p>
+<p><em>Посвящается моей племяннице Ясмин Назаровой.</em></p>
+<p><strong>Аннотация.</strong> Вопрос Эрдёша № 7 состоит в том, могут ли
+классы с попарно различными нечётными модулями больше единицы покрыть
+все целые числа. Доказываем, что в наименьшем общем кратном модулей
+такого покрытия показатели при 3, 5 и 7 не могут равняться
+соответственно 2, 1 и 1. При показателе 2 у тройки получаем нижние
+границы 39, 17 и 14 для числа различных простых делителей в зависимости
+от показателя пятёрки. Доказательства сочетают условное изменение меры с
+вычислительными сертификатами. Для структурной теоремы достаточно 7 308
+форм и единой оценки бесконечного хвоста. Для количественных теорем
+достаточно конечного числа простых и 44 622 конфигураций. В обоих
+доказательствах независимые выборы остатков входят в отдельные максимумы
+после изменения меры, что обеспечивает верхнее оценивание.</p>
+<p><em>Ключевые слова.</em> Покрывающие системы, китайская теорема об
+остатках, выпуклое сравнение, доказательство с помощью компьютера. MSC
+2020 — 11B25, 11A07, 60E15, 11Y16.</p>
+<h2 id="результаты-и-область-действия">1. Результаты и область
+действия</h2>
+<p>Пусть конечная система классов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><msub><mi>d</mi><mi>i</mi></msub></mrow></mrow><annotation encoding="application/x-tex">a_i\bmod d_i</annotation></semantics></math>
+покрывает все целые числа, модули
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d_i&gt;1</annotation></semantics></math>
+нечётны и попарно различны. Положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><msub><mo>lcm</mo><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Q=\operatorname{lcm}_i d_i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo>=</mo><msub><mi>v</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v_p=v_p(Q)</annotation></semantics></math>,
+а
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega=\omega(Q)</annotation></semantics></math>
+обозначает число различных простых делителей. Используются два конечных
+вычислительных сертификата. История их построения и причины замены
+предыдущих версий приведены в исследовательском приложении.</p>
+<p><strong>Структурная теорема C211.</strong> Невозможен профиль
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>5</mn></msub><mo>,</mo><msub><mi>v</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(v_3,v_5,v_7)=(2,1,1)</annotation></semantics></math>.
+На простые от 11 и их показатели дополнительных ограничений нет.</p>
+<p><strong>Следствие.</strong> При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">315\mid Q</annotation></semantics></math>
+выполняется
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">27\mid Q</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">25\mid Q</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>49</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">49\mid Q</annotation></semantics></math>.
+Действительно,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup><mo>⋅</mo><mn>5</mn><mo>⋅</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">315=3^2\cdot5\cdot7</annotation></semantics></math>
+даёт три нижние границы. Одновременное отрицание альтернатив превращает
+все три в равенства, что противоречит C211. В самой C211 предположение о
+делимости периода любой системы на 315 не используется.</p>
+<p><strong>Количественные теоремы B22.</strong> При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_3=2</annotation></semantics></math>
+справедливы следующие утверждения.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Теорема</th>
+<th>Дополнительное условие</th>
+<th>Вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B39</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>5</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_5=1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>≥</mo><mn>39</mn></mrow><annotation encoding="application/x-tex">\omega\ge39</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>B17</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>5</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_5=2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>≥</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">\omega\ge17</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>B14</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">5\mid Q</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>≥</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">\omega\ge14</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>В силу
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">45\mid Q</annotation></semantics></math>
+по теореме 1.1 препринта Dai, Li, Li и Yi [DLLY] в последнем утверждении
+достаточно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_3=2</annotation></semantics></math>.
+Эта ссылка нужна именно для снятия дополнительного условия. Утверждения
+не решают вопрос существования покрытия. Например, C211 исключает все
+периоды
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">315m</annotation></semantics></math>
+с нечётным
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+взаимно простым с 315, включая периоды со сколь угодно большим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>.
+B39 охватывает также другие значения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>7</mn></msub><annotation encoding="application/x-tex">v_7</annotation></semantics></math>.</p>
+<p><strong>Сопоставление с литературой.</strong> Исследования Хафа и
+Нильсена [7] и Балистера с соавторами [8] дают контекст для
+последовательного контроля непокрытой массы. Балистер с соавторами
+показали также, что нечётной бесквадратной системы с различными модулями
+не существует [15] и что
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">9\mid Q</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">15\mid Q</annotation></semantics></math>
+[8]; DLLY усилили это до
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>45</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">45\mid Q</annotation></semantics></math>.
+Шрёдер [9] рассматривает произвольные показатели и получает не менее
+девяти простых. Условие на число простых не различает периоды с
+одинаковым числом различных простых делителей и разными показателями. В
+частности, для любого числа различных простых от девяти можно составить
+число указанного выше вида
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">315m</annotation></semantics></math>.
+Делимость на 45 также не запрещает такой профиль. Здесь мы предъявляем
+профильное исключение и отдельные условные оценки; они доказаны без
+опоры на перечисленные ниже препринты, которые мы не проверяли. Eriksson
+[12, теорема 1.4; 11, теорема A] утверждает, что
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">315\mid Q</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>3</mn></msup><mo>⋅</mo><msup><mn>5</mn><mn>2</mn></msup><mo>⋅</mo><mn>11</mn><mo>⋅</mo><mn>13</mn><mo>⋅</mo><mn>17</mn><mo>⋅</mo><mn>19</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">3^3\cdot5^2\cdot11\cdot13\cdot17\cdot19\mid Q</annotation></semantics></math>,
+Gokalp [10] — что
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+делится на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>315</mn><annotation encoding="application/x-tex">315</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2025</mn><annotation encoding="application/x-tex">2025</annotation></semantics></math>
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16875</mn><annotation encoding="application/x-tex">16875</annotation></semantics></math>,
+Shin [13] — что
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">7\mid Q</annotation></semantics></math>,
+а Stroud [14] — что
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">315\mid Q</annotation></semantics></math>.
+Утверждение Shin вместе с теоремой DLLY о делимости на 45 даёт
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">315\mid Q</annotation></semantics></math>.
+Если верна любая из полученных альтернатив делимости, то при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_3=2</annotation></semantics></math>
+обязательно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>315</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">315\mid Q</annotation></semantics></math>,
+строки таблицы §4.4 с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">7\nmid Q</annotation></semantics></math>
+пусты, а из C211 следует
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">27\mid Q</annotation></semantics></math>,
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">25\mid Q</annotation></semantics></math>,
+или
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>49</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">49\mid Q</annotation></semantics></math>
+для любой нечётной покрывающей системы с различными модулями. По
+Eriksson [11, теорема B] при наименьшем модуле не меньше 7 выполнено
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">v_3\ge3</annotation></semantics></math>;
+вместе с оценкой 9 для наименьшего модуля [DLLY] наши результаты тогда
+относятся только к системам с наименьшим модулем 3 или 5. В доступных
+нам формулировках не обнаружено прямого совпадения с C211 или указанными
+границами B22. Полные тексты и сертификаты ряда недавних препринтов
+недоступны, и косвенное пересечение не исключено. Сравнение касается
+необходимых условий, существование соответствующих покрытий не
+предполагается. Научный приоритет не заявляется.</p>
+<h2 id="общая-вероятностная-редукция">2. Общая вероятностная
+редукция</h2>
+<p>По китайской теореме об остатках равносильно покрытие произведения
+простых степеней в периоде. Начальную меру можно сосредоточить на любом
+непустом подмножестве, избежавшем первых классов. Если на дальнейших
+шагах сумма верхних оценок покрытой массы меньше единицы, такое покрытие
+невозможно. Скобки
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>P</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[P]</annotation></semantics></math>
+означают индикатор условия
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>,
+а
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_+=\max(u,0)</annotation></semantics></math>.</p>
+<p><strong>Одна координата.</strong> Над прежним состоянием
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+возьмём равномерную новую координату. Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha=\alpha(x)\in[0,1]</annotation></semantics></math>
+есть доля объединения классов текущей стадии. Выберем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\delta=\delta(x)\in[0,1)</annotation></semantics></math>
+и обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">c=(1-\delta)^{-1}</annotation></semantics></math>.
+Плотность относительно равномерного закона положим равной
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mi>/</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">c(\alpha-\delta)_+/\alpha</annotation></semantics></math>
+на покрытой части и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(c,1/(1-\alpha))</annotation></semantics></math>
+на остальной. Пустую часть опускаем, включая случай
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math>.
+Когда
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≤</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\alpha\le\delta</annotation></semantics></math>,
+вся масса вне объединения. Иначе её сумма равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>−</mo><mi>δ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c(\alpha-\delta)+c(1-\alpha)=1</annotation></semantics></math>.
+Оба множителя не превосходят
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+Сохраняется прежняя маргиналь, а класс по модулю
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mi>a</mi></msup><annotation encoding="application/x-tex">p^a</annotation></semantics></math>
+в новой полной координате имеет условную вероятность не более
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msup><mi>p</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c p^{-a}</annotation></semantics></math>
+при допустимой глубине
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+<p>Потеря на стадии равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E[c(x)(\alpha(x)-\delta(x))_+]</annotation></semantics></math>.
+Последующие стадии сохраняют эту массу. Сумма потерь мажорирует
+вероятность объединения. Это послойный вывод по схеме [DLLY, формула (2)
+и лемма 2.1]. Лемма 2.4 там касается опорного закона на новой
+координате. Возможность выбора начальной меры следует непосредственно из
+универсальности покрытия.</p>
+<p><strong>Техническая лемма L*.</strong> Зафиксируем внешнее значение
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+и конечное произведение координат
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_i</annotation></semantics></math>
+с произвольным совместным законом. Для каждого
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+и глубины
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a=0,\ldots,E_i</annotation></semantics></math>
+задано семейство событий в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">Y_i</annotation></semantics></math>,
+при нуле — всё пространство. Для каждой истории
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">Y_{&lt;i}</annotation></semantics></math>
+положительной вероятности условная вероятность любого такого события
+ограничена одним и тем же по истории числом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_{i,a}(x)</annotation></semantics></math>,
+где
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>≥</mo><mi>⋯</mi><mo>≥</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>E</mi><mi>i</mi></msub></mrow></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1=u_{i,0}\ge\cdots\ge u_{i,E_i}\ge0</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>
+условно на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+независимы и имеют хвосты
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>≥</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>,</mo><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Pr(T_i\ge a)=u_{i,a}</annotation></semantics></math>.
+Для конечного набора событий
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>g</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">C_{g,i}</annotation></semantics></math>
+соответствующих глубин
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>g</mi><mo>,</mo><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">a_{g,i}</annotation></semantics></math>,
+фиксированных при данном
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+весов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>g</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_g\ge0</annotation></semantics></math>
+и неубывающей выпуклой
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
+имеем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>w</mi><mi>g</mi></msub><munder><mo>∏</mo><mi>i</mi></munder><msub><mn>𝟏</mn><msub><mi>C</mi><mrow><mi>g</mi><mo>,</mo><mi>i</mi></mrow></msub></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>𝔼</mi><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>g</mi></munder><msub><mi>w</mi><mi>g</mi></msub><munder><mo>∏</mo><mi>i</mi></munder><msub><mn>𝟏</mn><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>≥</mo><msub><mi>a</mi><mrow><mi>g</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E\Phi\left(\sum_g w_g\prod_i\mathbf{1}_{C_{g,i}}(Y_i)\right)
+\le
+\mathbb E\Phi\left(\sum_g w_g\prod_i\mathbf{1}_{T_i\ge a_{g,i}}\right).
+</annotation></semantics></math></p>
+<p><strong>Доказательство.</strong> Для одной координаты упорядочим
+индикаторы
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>j</mi></msub><annotation encoding="application/x-tex">I_j</annotation></semantics></math>
+по убыванию верхних вероятностей
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>j</mi></msub><annotation encoding="application/x-tex">u_j</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>k</mi><mo>≤</mo><mi>j</mi></mrow></msub><msub><mi>b</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">s_j=\sum_{k\le j}b_k</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_k\ge0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s_0=0</annotation></semantics></math>.
+Прирост при включении слагаемого
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>j</mi></msub><msub><mi>I</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">b_jI_j</annotation></semantics></math>
+не превосходит
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">I_j[\Phi(s_j)-\Phi(s_{j-1})]</annotation></semantics></math>
+по выпуклости. Телескопирование и монотонность дают верхнюю оценку
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>u</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi(0)+\sum_j u_j[\Phi(s_j)-\Phi(s_{j-1})]</annotation></semantics></math>.
+Это точное ожидание для вложенных индикаторов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>𝟏</mn><mrow><mi>U</mi><mo>&lt;</mo><msub><mi>u</mi><mi>j</mi></msub></mrow></msub><annotation encoding="application/x-tex">\mathbf{1}_{U&lt;u_j}</annotation></semantics></math>
+с общим равномерным
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Невозрастание хвостов позволяет записать их через один
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math>.</p>
+<p>Теперь идём от последней координаты к первой. Условимся на ранних
+реальных значениях и уже введённых независимых поздних модельных
+значениях. Остальные сомножители образуют фиксированные неотрицательные
+веса. Одномерный шаг применим, поскольку границы едины по всем прежним
+историям. Конечное суммирование даёт индукцию. После этого усредняем по
+исходному закону
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Продолжать хвосты вверх мажорантой допустимо при возрастании выражения
+по глубинам, что следует из связи через общие равномерные
+переменные.</p>
+<p>Первый шаг использует [DLLY, лемма 2.5] и классическое сравнение
+комонотонных сумм [Lorentz, Tchen, Meilijson–Nádas, Dhaene et al.].
+Второй следует доказательству [DLLY, теорема 2.6]. Здесь допускаются
+произвольные невозрастающие хвосты и семейства событий при единой
+условной границе. Многомерная лемма 3.1 DLLY имеет другую область
+применения. Самостоятельный приоритет для L* не заявляется.</p>
+<h2 id="доказательство-c211">3. Доказательство C211</h2>
+<h3 id="пять-узлов-и-локальные-прямоугольники">3.1. Пять узлов и
+локальные прямоугольники</h3>
+<p>Предположим запрещённый профиль. Тогда
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>315</mn><mi>Q</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">Q=315Q&#39;</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>315</mn><mo>,</mo><mi>Q</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(315,Q&#39;)=1</annotation></semantics></math>.
+Классы с модулем, делящим 315, разберём на первых координатах
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">9,5,7</annotation></semantics></math>.
+Если
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>3</mn></msub><mo>,</mo><msub><mi>c</mi><mn>9</mn></msub></mrow><annotation encoding="application/x-tex">c_3,c_9</annotation></semantics></math>
+— индикаторы наличия модулей, число удалённых узлов по модулю 9
+равно</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>3</mn></msub><mo>=</mo><mn>3</mn><msub><mi>c</mi><mn>3</mn></msub><mo>+</mo><msub><mi>c</mi><mn>9</mn></msub><mo>−</mo><msub><mi>c</mi><mn>3</mn></msub><msub><mi>c</mi><mn>9</mn></msub><mrow><mo stretchy="true" form="prefix">[</mo><mspace width="0.222em"></mspace><msub><mi>a</mi><mn>9</mn></msub><mo>≡</mo><msub><mi>a</mi><mn>3</mn></msub><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>3</mn></mrow><mspace width="0.222em"></mspace><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">n_3=3c_3+c_9-c_3c_9[\ a_9\equiv a_3\bmod3\ ].</annotation></semantics></math></p>
+<p>При отсутствии класса последнее слагаемое нулевое. Возможны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">0,1,3,4</annotation></semantics></math>.
+Среди оставшихся ветвей по модулю 3 всегда есть тройка и по меньшей мере
+две точки другой ветви. Оставим эти пять узлов с метками
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">B_x=(0,0,0,1,1)_x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0\le x&lt;5</annotation></semantics></math>.
+Доказано включение носителя сразу для всех младших слоёв.</p>
+<p>Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>5</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\ell=5,7</annotation></semantics></math>
+удалим в каждом узле одну общую линию класса
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+или произвольную при отсутствии. Затем для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">3\ell</annotation></semantics></math>
+удалим его линию в его ветви. При отсутствии живого попадания выберем
+любую оставшуюся общую линию в одной ветви. Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">9\ell</annotation></semantics></math>
+поступим аналогично в одном узле. Наборы доступных линий внутри
+выбранной ветви одинаковы до операции с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">9\ell</annotation></semantics></math>.
+Размеры равны</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mi>b</mi><mn>15</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>45</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>C</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mi>b</mi><mn>21</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>63</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R_x=4-[B_x=b_{15}]-[x=x_{45}],\qquad C_x=6-[B_x=b_{21}]-[x=x_{63}].</annotation></semantics></math></p>
+<p>Удалим все живые попадания 35, 105, 315. Для неактивных адресов
+дополним выбор ветви и узла произвольно. Число различных попаданий не
+больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>x</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mi>b</mi><mn>105</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><msub><mi>x</mi><mn>315</mn></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">K_x=1+[B_x=b_{105}]+[x=x_{315}]</annotation></semantics></math>.
+Дополняем локально до
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>x</mi></msub><annotation encoding="application/x-tex">K_x</annotation></semantics></math>,
+поскольку
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>x</mi></msub><msub><mi>C</mi><mi>x</mi></msub><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">R_xC_x\ge8</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>x</mi></msub><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K_x\le3</annotation></semantics></math>.
+Остаётся непустое подмножество
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+реального остатка. Искусственные удаления могут не иметь общей
+глобальной реализации. Для доказательства достаточно вложения.</p>
+<h3 id="полнота">3.2. Полнота</h3>
+<p>Три пары (ветвь, узел) дают
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>3</mn></msup><annotation encoding="application/x-tex">10^3</annotation></semantics></math>
+адресов. При действии
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>3</mn></msub><mo>×</mo><msub><mi>S</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">S_3\times S_2</annotation></semantics></math>
+числа неподвижных узлов
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">5,3,3,1,2,0</annotation></semantics></math>
+имеют кратности
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,1,3,3,2,2</annotation></semantics></math>.
+По Бёрнсайду число орбит равно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>125</mn><mo>+</mo><mn>27</mn><mo>+</mo><mn>81</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>16</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>12</mn><mo>=</mo><mn>168</mn></mrow><annotation encoding="application/x-tex">8(125+27+81+3+16)/12=168</annotation></semantics></math>.
+Канонический представитель задаётся порядком первого появления внутри
+каждой ветви. Для локального прямоугольника перебираем сочетания дырок в
+построчном порядке. Минимум отсортированного списка битовых масок
+столбцов по всем перестановкам строк даёт полную сигнатуру. Равные
+списки задают биекцию столбцов, включая пустые. По всем 27 тройкам
+размеров и числа дырок перемножение локальных количеств по пяти узлам и
+суммирование по орбитам даёт 7 308 ключей. Достаточность локальных
+перестановок следует из следующего шага.</p>
+<h3 id="переход-к-конечному-функционалу">3.3. Переход к конечному
+функционалу</h3>
+<p>Фиксируем форму и вероятность
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+до выбора остатков больших модулей. Для каждого простого
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">p\ge11</annotation></semantics></math>
+используем §2 с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>p</mi></msub><mo>=</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\theta_p=\delta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">c_p=(1-\theta_p)^{-1}</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>e</mi><mi>t</mi><msup><mi>p</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">d=etp^a</annotation></semantics></math>
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>∣</mo><mn>315</mn></mrow><annotation encoding="application/x-tex">e\mid315</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\ge1</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+из предыдущих больших простых вклад в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+не превосходит
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><annotation encoding="application/x-tex">p^{-a}</annotation></semantics></math>,
+умноженного на индикаторы попаданий по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">e,t</annotation></semantics></math>.
+Применяем L* условно на клетке
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+к координатам
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">q&lt;p</annotation></semantics></math>
+с хвостами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>q</mi></msub><msup><mi>q</mi><mrow><mi>−</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c_q q^{-h}</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h\ge1</annotation></semantics></math>.
+Их модельный закон един для всех
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.
+Недостающие простые и показатели можно дополнить, поставив нули в
+отсутствующих слагаемых.</p>
+<p>При фиксированных модельных значениях имеется
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msub><mo>∏</mo><mrow><mn>11</mn><mo>≤</mo><mi>q</mi><mo>&lt;</mo><mi>p</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>T</mi><mi>q</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M=\prod_{11\le q&lt;p}(1+T_q)</annotation></semantics></math>
+доступных
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_{t,a}(z)</annotation></semantics></math>
+считает попадания по всем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>∣</mo><mn>315</mn></mrow><annotation encoding="application/x-tex">e\mid315</annotation></semantics></math>,
+включая единицу. Различность модулей даёт
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">X\le12</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>θ</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r=M/((p-1)\theta_p)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">h_r(m)=(rm-1)_+</annotation></semantics></math>
+применим Йенсена с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>p</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><mi>/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\lambda_{t,a}=(p-1)p^{-a}/M</annotation></semantics></math>.
+Сумма весов равна единице при дополнении нулями. Получаем</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><msub><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></munder><msup><mi>p</mi><mrow><mi>−</mi><mi>a</mi></mrow></msup><msub><mi>X</mi><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></msub><mo>−</mo><msub><mi>θ</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>≤</mo><msub><mi>c</mi><mi>p</mi></msub><msub><mi>θ</mi><mi>p</mi></msub><munder><mo>∑</mo><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></munder><msub><mi>λ</mi><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></msub><msub><mi>h</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>,</mo><mi>a</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">c_p\left(\sum_{t,a} p^{-a}X_{t,a}-\theta_p\right)_+
+\le c_p\theta_p\sum_{t,a}\lambda_{t,a}h_r(X_{t,a}).</annotation></semantics></math></p>
+<p>Каждая пара допускает собственное размещение. Внутри пары группируем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>
+в тройки
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mn>3</mn><mi>i</mi><mo>,</mo><mn>9</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">i,3i,9i</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>35</mn></mrow><annotation encoding="application/x-tex">i=1,5,7,35</annotation></semantics></math>.
+Для каждой кратность ограничена сверху величиной
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">1+[B_x=b_i]+[x=x_i]</annotation></semantics></math>
+после дополнения отсутствующих адресов. Ветвь и узел независимы. Для
+фиксированного узла обозначим кратности через
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math>.
+Разрешим локальное размещение строк, столбцов и точек независимо по
+узлам. Это расширяет множество допустимых выборов. Каждый из трёх типов
+попаданий можно сосредоточить в одном месте. Действительно, выберем одну
+строку из списка с повторениями равномерно и присвоим ей кратность
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Аналогично выберем столбец и точку. Ожидание числа попаданий в каждой
+клетке сохраняется. По выпуклости сумма значений
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+с весами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+ограничена максимумом по таким сосредоточенным выборам.</p>
+<p>Для фиксированных линий четыре области имеют значения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">u_i=a,a+b,a+c,a+b+c</annotation></semantics></math>.
+Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>i</mi></msub><annotation encoding="application/x-tex">S_i</annotation></semantics></math>
+— масса,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>i</mi></msub><annotation encoding="application/x-tex">W_i</annotation></semantics></math>
+— максимальный вес клетки области, равный нулю для пустой. Выбор
+свободной точки даёт</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>S</mi><mi>i</mi></msub><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>max</mo><mi>i</mi></munder><msub><mi>W</mi><mi>i</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">[</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_i S_i h(u_i)+\max_i W_i\big[h(u_i+d)-h(u_i)\big].</annotation></semantics></math></p>
+<p>Максимизируем по локальным линиям, суммируем по узлам и максимизируем
+по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>4</mn></msup><annotation encoding="application/x-tex">10^4</annotation></semantics></math>
+наборам адресов. Результат обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_w(h)</annotation></semantics></math>.
+Перестановки строк и столбцов сохраняют множество выборов. Добавление
+нулевых клеток или линий также не меняет максимум, поскольку неактивный
+выбор можно перенести на старый адрес без уменьшения. В частности,
+свидетель может иметь нулевые веса на части клеток формы. Итак, потеря
+стадии не больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mi>p</mi></msub><msub><mi>θ</mi><mi>p</mi></msub><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E[c_p\theta_p T_w(h_r)]</annotation></semantics></math>.
+Суммируются отдельные максимумы по стадиям и модельным состояниям.</p>
+<h3 id="динамическое-программирование-и-бесконечный-хвост">3.4.
+Динамическое программирование и бесконечный хвост</h3>
+<p>Функция
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_w(h_r)</annotation></semantics></math>
+выпукла и не убывает по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+До
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>500</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">P_0=2\,500\,000</annotation></semantics></math>
+храним закон
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mn>28000</mn></mrow><annotation encoding="application/x-tex">M\le28000</annotation></semantics></math>,
+начав с единицы. Перед переходом интерполируем сверху на сетке
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>/</mi><mn>600</mn></mrow><annotation encoding="application/x-tex">j/600</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&lt;1</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mi>r</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">48r\le1</annotation></semantics></math>
+вклад нулевой. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\ge1</annotation></semantics></math>
+используем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>h</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">h_r(m)\le h_1(m)+(r-1)m</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=p-1</annotation></semantics></math>
+вероятности глубин равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>p</mi></msub><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1-c_p/p</annotation></semantics></math>
+при нуле и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><mi>s</mi><mi>/</mi><msup><mi>p</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">c_ps/p^{a+1}</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\ge1</annotation></semantics></math>.
+Из сумм хвостов следуют</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>c</mi><mi>p</mi></msub><mi>/</mi><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>c</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mi>s</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E(1+T)=1+c_p/s,\qquad\mathbb E(1+T)^2=1+c_p(3p-1)/s^2.</annotation></semantics></math></p>
+<p>Здесь используем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>T</mi><mo>=</mo><msub><mo>∑</mo><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow></msub><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>≥</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E T=\sum_{a\ge1}\Pr(T\ge a)</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>T</mi><mn>2</mn></msup><mo>=</mo><msub><mo>∑</mo><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>≥</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E T^2=\sum_{a\ge1}(2a-1)\Pr(T\ge a)</annotation></semantics></math>.</p>
+<p>Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">0\le a\le11</annotation></semantics></math>
+переводим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M(1+a)</annotation></semantics></math>.
+При выходе за границу переносим первый момент в резерв
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>O</mi><annotation encoding="application/x-tex">O</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">T\ge12</annotation></semantics></math>
+прибавляем массу состояния, умноженную на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><msub><mi>c</mi><mi>p</mi></msub><msup><mi>p</mi><mrow><mi>−</mi><mn>12</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>13</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M c_p p^{-12}(13+1/s)</annotation></semantics></math>
+по геометрическому закону превышения. Старый резерв перед этим умножаем
+на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msub><mi>c</mi><mi>p</mi></msub><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1+c_p/s</annotation></semantics></math>.
+Для текущего вклада старый резерв даёт коэффициент
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>p</mi></msub><mi>O</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">c_p O/s</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_w(m)</annotation></semantics></math>.
+Второй момент ведётся полностью.</p>
+<p>После
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>0</mn></msub><annotation encoding="application/x-tex">P_0</annotation></semantics></math>
+берём
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>7</mn><mi>/</mi><mn>25</mn></mrow><annotation encoding="application/x-tex">\theta=7/25</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>25</mn><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">c=25/18</annotation></semantics></math>.
+Из
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>≤</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(u-\theta)_+\le u^2/(4\theta)</annotation></semantics></math>
+получаем коэффициент при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_w(m^2)</annotation></semantics></math>,
+равный сверху сумме
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>𝔼</mi><msubsup><mi>M</mi><mi>p</mi><mn>2</mn></msubsup><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">C\mathbb E M_p^2/(p-1)^2</annotation></semantics></math>
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>625</mn><mi>/</mi><mn>504</mn></mrow><annotation encoding="application/x-tex">C=625/504</annotation></semantics></math>.
+До
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>5</mn><mspace width="0.167em"></mspace><mn>999</mn><mspace width="0.167em"></mspace><mn>993</mn></mrow><annotation encoding="application/x-tex">P=5\,999\,993</annotation></semantics></math>
+считаем сумму непосредственно, обновляя момент после слагаемого. Положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo>log</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">L=\log P</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn><mi>c</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K=3c/(1-3/P)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>K</mi><mi>/</mi><mi>L</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta=K/L&lt;1</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>&gt;</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">q&gt;P</annotation></semantics></math>
+приращение логарифма момента не больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">K/q</annotation></semantics></math>.
+По [Rosser–Schoenfeld, теорема 5, (3.17)–(3.18)]</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>P</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>p</mi></mrow></munder><msup><mi>q</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>≤</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>p</mi><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup><mo>≤</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>L</mi><mo>+</mo><mn>1.5</mn><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{P&lt;q&lt;p}q^{-1}\le\log(\log p/L)+1/L^2\le\log(p/P)/L+1.5/L^2.</annotation></semantics></math></p>
+<p>Отношение момента до
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+к моменту после
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+не превосходит
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mi>K</mi><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>β</mi></msup></mrow><annotation encoding="application/x-tex">\exp(1.5K/L^2)(p/P)^\beta</annotation></semantics></math>.
+Заменяем простые всеми целыми, ограничиваем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p/(p-1)</annotation></semantics></math>
+через
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P/(P-2)</annotation></semantics></math>
+и интегрируем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mi>β</mi><mo>−</mo><mn>2</mn></mrow></msup><annotation encoding="application/x-tex">x^{\beta-2}</annotation></semantics></math>
+от
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+до бесконечности. Оставшийся множитель к моменту после
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+не больше</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mi>K</mi><mi>/</mi><msup><mi>L</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>P</mi><mrow><mi>P</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">H=\frac{C\exp(1.5K/L^2)}{P(1-\beta)}\left(\frac{P}{P-2}\right)^2.</annotation></semantics></math></p>
+<p>Обозначим через
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>p</mi></msub><annotation encoding="application/x-tex">B_p</annotation></semantics></math>
+объединение классов данной стадии, а через
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>,</mo><mi>q</mi><mo>,</mo><msub><mi>g</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">l,q,g_j</annotation></semantics></math>
+собранные линейный, квадратичный и пороговые коэффициенты. Тогда
+покрытие требует
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><munder><mo>∑</mo><mi>p</mi></munder><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>B</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msup><mi>V</mi><mo>+</mo></msup><mo>=</mo><mi>l</mi><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>q</mi><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>12</mn></mrow><mn>600</mn></munderover><msub><mi>g</mi><mi>j</mi></msub><msub><mi>T</mi><mi>w</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mrow><mi>j</mi><mi>/</mi><mn>600</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">1\le\sum_p\mu(B_p)\le V^+=lT_w(m)+qT_w(m^2)+\sum_{j=12}^{600}g_jT_w(h_{j/600}).</annotation></semantics></math></p>
+<h3 id="строгость-чисел">3.5. Строгость чисел</h3>
+<p>Расписание 24 использует 0,24 при 11, 0,25 при 13, затем 0,27 до 29,
+0,30 до 97, 0,32 до 9973, далее 0,28. Расписание 25 использует 0,30 при
+11, затем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.26</mn><mo>+</mo><mn>0.06</mn><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>/</mi><mn>11</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>97</mn><mi>/</mi><mn>11</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0.26+0.06\log(p/11)/\log(97/11)</annotation></semantics></math>
+до 97, 0,345 до 45 000, далее 0,28. Первое применяется к 7 302 ключам,
+второе к последним шести. Выбор меры и расписания допустим отдельно для
+каждой формы до назначения больших остатков.</p>
+<p>Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y\in[1,2]</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=(y-1)/(y+1)</annotation></semantics></math>
+после выделения степеней двойки используем ряд логарифма
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>61</mn></mrow></msub><msup><mi>z</mi><mi>i</mi></msup><mi>/</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">2\sum_{i=1,3,\ldots,61} z^i/i</annotation></semantics></math>
+с остатком от нуля до
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>z</mi><mn>63</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>63</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2z^{63}/(63(1-z^2))</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>u</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;u&lt;1</annotation></semantics></math>
+остаток экспоненты после степени 14 не больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>15</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mi>!</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u^{15}/(15!(1-u))</annotation></semantics></math>.
+Получено
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≤</mo><mn>289281295216031</mn><mi>/</mi><msup><mn>10</mn><mn>21</mn></msup></mrow><annotation encoding="application/x-tex">H\le289281295216031/10^{21}</annotation></semantics></math>.
+Реализация <code>constants.py</code> даёт рациональные границы. В
+<code>dp.cpp</code> используется арифметика IEEE 754 с округлением
+вверх. Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">D=10^9</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>D</mi><mi>θ</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le D\theta\le b</annotation></semantics></math>
+сверху берутся
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D/(D-b)</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b/(D-b)</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">c\theta</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-D/((D-a)p)</annotation></semantics></math>
+для нулевой вероятности и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">DM/(a(p-1))</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+Отрицательное слагаемое округляется вверх. Индекс интерполяции и остаток
+целые. Оба веса секущей вычисляются отдельно. Код проверяет, что каждое
+преобразуемое целое представимо точно (§5).</p>
+<p>Вычисленная выше таблица с округлением вверх уже является строгой
+мажорантой. Для совместимости с двумя таблицами, полученными ранее в
+проекте, берётся покоэффициентный максимум всех трёх с округлением вверх
+в масштабе
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>15</mn></msup><annotation encoding="application/x-tex">10^{15}</annotation></semantics></math>;
+это лишь увеличивает каждый коэффициент. Веса заменяем целыми
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><msup><mn>10</mn><mn>12</mn></msup><msub><mi>w</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor10^{12}w_z\rfloor</annotation></semantics></math>
+и заново нормируем на их сумму
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.
+Это выбор новой допустимой вероятности. Для шага
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>20</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=20,5,1</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>i</mi><mo>+</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j=i+k</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∣</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">s\mid i</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">0\le k&lt;s</annotation></semantics></math>
+используем секущую между
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">i+s</annotation></semantics></math>
+с весами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>s</mi><mo>,</mo><mi>k</mi><mi>/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">(s-k)/s,k/s</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=0</annotation></semantics></math>
+второго значения не нужно. На первых двух шагах принимаем отношение ниже
+0,9999, иначе уточняем. Конечное сравнение имеет знаменатель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>600</mn><mi>N</mi><mi>s</mi><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">600Ns10^{15}</annotation></semantics></math>.</p>
+<p><strong>Целочисленный диапазон.</strong> В масштабе 600 для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mn>2</mn></msup><mo>,</mo><mi>m</mi><mo>,</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">m^2,m,h</annotation></semantics></math>
+пределы равны 86 400, 7 200, 6 600. Для их целых коэффициентов по обеим
+таблицам выполнено
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mi>′</mi><mo>&lt;</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">q&#39;&lt;10^{12}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>′</mi><mo>&lt;</mo><mn>15</mn><mo>⋅</mo><msup><mn>10</mn><mn>12</mn></msup></mrow><annotation encoding="application/x-tex">l&#39;&lt;15\cdot10^{12}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>g</mi><msub><mi>′</mi><mi>j</mi></msub><mo>&lt;</mo><mn>58</mn><mo>⋅</mo><msup><mn>10</mn><mn>15</mn></msup></mrow><annotation encoding="application/x-tex">\sum g&#39;_j&lt;58\cdot10^{15}</annotation></semantics></math>.
+При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><msup><mn>10</mn><mn>12</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N\le10^{12}+1</annotation></semantics></math>
+числитель с контрольным множителем ограничен</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>4</mn></msup><mo>⋅</mo><mn>20</mn><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>86400</mn><mo>⋅</mo><msup><mn>10</mn><mn>12</mn></msup><mo>+</mo><mn>7200</mn><mo>⋅</mo><mn>15</mn><mo>⋅</mo><msup><mn>10</mn><mn>12</mn></msup><mo>+</mo><mn>6600</mn><mo>⋅</mo><mn>58</mn><mo>⋅</mo><msup><mn>10</mn><mn>15</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>7.66</mn><mo>⋅</mo><msup><mn>10</mn><mn>37</mn></msup><mo>&lt;</mo><msup><mn>2</mn><mn>127</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">10^4\cdot20N(86400\cdot10^{12}+7200\cdot15\cdot10^{12}+6600\cdot58\cdot10^{15})&lt;7.66\cdot10^{37}&lt;2^{127}.</annotation></semantics></math></p>
+<p>Локальные суммы не превосходят
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>86400</mn><mi>N</mi><mo>&lt;</mo><msup><mn>2</mn><mn>63</mn></msup></mrow><annotation encoding="application/x-tex">86400N&lt;2^{63}</annotation></semantics></math>.
+Проверка дана в <code>C211/bounds.py</code>. Все 7 308 целых сравнений
+строги. Наибольшее отношение, запись 861, равно</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>599999042794173341278162813591</mn><mn>599999999973600000000000000000</mn></mfrac><mo>&lt;</mo><mn>0.999998404701</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{599999042794173341278162813591}{599999999973600000000000000000}&lt;0.999998404701.</annotation></semantics></math></p>
+<p>Значит, требуемое для покрытия неравенство невозможно. Это доказывает
+C211.</p>
+<h2 id="доказательство-количественных-теорем">4. Доказательство
+количественных теорем</h2>
+<h3 id="младшие-простые">4.1. Младшие простые</h3>
+<p>Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>3</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_3=2</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>5</mn></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_5\ge1</annotation></semantics></math>.
+Из §3.1 берём только носитель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+типа
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[3,2]</annotation></semantics></math>
+по модулю 9 с законом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>x</mi></msub><annotation encoding="application/x-tex">p_x</annotation></semantics></math>.
+Формы всего остатка равны
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">[3,2],[3,3],[3,3,2],[3,3,3]</annotation></semantics></math>.
+Для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\ell=5</annotation></semantics></math>
+и, при наличии,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\ell=7</annotation></semantics></math>
+положим</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>ℓ</mo><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo>ℓ</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">есть</mtext><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><msub><mi>b</mi><mrow><mn>3</mn><mo>ℓ</mo></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><msub><mi>y</mi><mrow><mn>9</mn><mo>ℓ</mo></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>r</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>d</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">d_\ell(x)=\ell-[\ell\ \text{есть}]-[B_x=b_{3\ell}]-[x=y_{9\ell}],\qquad r_\ell(x)=1/d_\ell(x).</annotation></semantics></math></p>
+<p>Здесь «есть» означает наличие данного модуля, а у отсутствующих или
+внешних адресов индикаторы равны нулю. Удаляем объединение попаданий
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>,</mo><mn>3</mn><mo>ℓ</mo><mo>,</mo><mn>9</mn><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">\ell,3\ell,9\ell</annotation></semantics></math>
+и распределяем массу равномерно на оставшихся цифрах. Их число
+<strong>не меньше</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_\ell(x)</annotation></semantics></math>
+из-за возможных совпадений. Вероятность каждой выжившей цифры не
+превосходит
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_\ell(x)</annotation></semantics></math>.
+Это шаг с зависящим от слоя порогом, равным фактической доле удалённых
+цифр.</p>
+<p>На глубине
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a\ge2</annotation></semantics></math>
+модуль
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mo>ℓ</mo><mi>a</mi></msup><annotation encoding="application/x-tex">\ell^a</annotation></semantics></math>
+удаляет не более одной цифры в каждом префиксе. Сначала перенормируем
+оставшиеся цифры. Затем учитываем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mo>ℓ</mo><mi>a</mi></msup><mo>,</mo><mn>9</mn><msup><mo>ℓ</mo><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">3\ell^a,9\ell^a</annotation></semantics></math>,
+а на стадии 7 также
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mi>e</mi></msup><msup><mn>5</mn><mi>b</mi></msup><msup><mn>7</mn><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">3^e5^b7^a</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e=0,1,2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b\ge1</annotation></semantics></math>,
+включая смешанные модули при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=1</annotation></semantics></math>.
+Этот повторный учёт при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta=0</annotation></semantics></math>
+на введённой цифре сохраняет меру и оценивает вероятность объединения по
+текущему закону суммой вероятностей. Вероятность остатка глубины
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+не больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">r_\ell(x)(\ell-1)^{1-a}</annotation></semantics></math>,
+равномерно по предыстории, в частности при фиксированной 5-координате
+для 7. При отсутствии 7 полагаем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T_7=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mn>7</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_7=0</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>T</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(1+T_7)^2=1</annotation></semantics></math>.</p>
+<p>Для вектора
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>max</mo><mi>A</mi></msub><msub><mo>∑</mo><mrow><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><mi>A</mi></mrow></msub><msub><mi>z</mi><mi>x</mi></msub><mo>+</mo><msub><mo>max</mo><mi>x</mi></msub><msub><mi>z</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">J(z)=\max_A\sum_{B_x=A}z_x+\max_x z_x</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mo>+</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mo>∑</mo><mi>x</mi></msub><msub><mi>z</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">J^+(z)=J(z)+\sum_x z_x</annotation></semantics></math>.
+Определим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mo>ℓ</mo></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>v</mi><mo>ℓ</mo></msub></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H_\ell=\sum_{a=1}^{v_\ell}(\ell-1)^{1-a}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><msub><mi>′</mi><mo>ℓ</mo></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mn>2</mn></mrow><msub><mi>v</mi><mo>ℓ</mo></msub></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">H&#39;_\ell=\sum_{a=2}^{v_\ell}(\ell-1)^{1-a}</annotation></semantics></math>.
+Тогда потери не больше</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>5</mn></msub><mo>+</mo><msub><mi>L</mi><mn>7</mn></msub><mo>+</mo><msub><mi>L</mi><mn>57</mn></msub><mo>=</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><msub><mi>r</mi><mn>5</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><msub><mi>′</mi><mn>5</mn></msub><mo>+</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><msub><mi>r</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><msub><mi>′</mi><mn>7</mn></msub><mo>+</mo><msup><mi>J</mi><mo>+</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><msub><mi>r</mi><mn>5</mn></msub><msub><mi>r</mi><mn>7</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>H</mi><mn>5</mn></msub><msub><mi>H</mi><mn>7</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L_5+L_7+L_{57}=J(pr_5)H&#39;_5+J(pr_7)H&#39;_7+J^+(pr_5r_7)H_5H_7.</annotation></semantics></math></p>
+<p>Действительно, множители 3 и 9 выбирают одну ветвь и один узел, а
+отсутствие обоих в смешанном модуле даёт сумму по всем узлам.
+Произведение двух границ для смешанных классов следует последовательным
+условным усреднением. В B39, B17 берём фактические
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>5</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_5=1,2</annotation></semantics></math>,
+в B14 продолжаем суммы и глубины 5 до бесконечности. При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">7\mid Q</annotation></semantics></math>
+так же продолжаем глубины 7 во всех трёх случаях. Переход к бесконечным
+суммам допустим по монотонной сходимости для неотрицательных
+слагаемых.</p>
+<h3 id="старшие-простые-и-независимые-максимумы">4.2. Старшие простые и
+независимые максимумы</h3>
+<p>Предположим, что одна из границ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+нарушена. Тогда простых от 11 не больше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>k</mi><mo>−</mo><mn>3</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>7</mn><mo>∣</mo><mi>Q</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">m=k-3-[7\mid Q]</annotation></semantics></math>.
+Каждой позиции
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+назначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\theta_s</annotation></semantics></math>
+из соответствующего свидетельства. Функция потерь равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>−</mo><msub><mi>θ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi_s(z)=(z-\theta_s)_+/(1-\theta_s)</annotation></semantics></math>.
+Воспользуемся L* при фиксированном
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+с хвостами из §4.1 для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">5,7</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>q</mi><mi>j</mi><mi>a</mi></msubsup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/((1-\theta_j)q_j^a)</annotation></semantics></math>
+для прежних больших простых
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">q_j</annotation></semantics></math>.
+Обозначим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>s</mi></msub><mo>=</mo><msub><mo>∏</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>s</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>T</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_s=\prod_{j&lt;s}(1+T_j)</annotation></semantics></math>
+для этих больших простых. Любую фактическую последовательность можно
+мажорировать первыми
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+простыми от 11. На каждой позиции фактическое простое не меньше, поэтому
+при общих равномерных переменных все модельные
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>j</mi></msub><annotation encoding="application/x-tex">T_j</annotation></semantics></math>
+и множитель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(q_s-1)</annotation></semantics></math>
+лишь увеличиваются при замене. Недостающие стадии добавляют
+неотрицательные потери. Сравнение делается до любых усечений.</p>
+<p>Пусть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>5</mn></msub><mo>=</mo><mi>b</mi><mo>,</mo><msub><mi>T</mi><mn>7</mn></msub><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">T_5=b,T_7=c</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N=(1+b)(1+c)</annotation></semantics></math>.
+Для каждого вектора доступных показателей прежних простых и степени
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\ge1</annotation></semantics></math>
+текущего простого имеется не более трёх модулей по степеням 3. Их
+кратность ограничена</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>B</mi><mi>x</mi></msub><mo>=</mo><mi>A</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>=</mo><mi>y</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m_{A,y}(x)=1+[B_x=A]+[x=y].</annotation></semantics></math></p>
+<p>Она сохраняется полностью даже при отсутствии модулей 3 и 9,
+поскольку, например, 33 и 99 могут присутствовать. Векторов показателей
+с дополнением нулями имеется
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msub><mi>M</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">NM_s</annotation></semantics></math>.
+Берём веса Йенсена
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>q</mi><mi>s</mi><mrow><mi>−</mi><mi>a</mi></mrow></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(q_s-1)q_s^{-a}/(NM_s)</annotation></semantics></math>
+для каждого вектора. При конечном обрыве степеней сумма может быть
+меньше единицы. Недостающий вес ставим при нуле, используя
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Phi_s(0)=0</annotation></semantics></math>.
+Для каждой пары из вектора и степени разрешено своё
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A,y)</annotation></semantics></math>.
+После усреднения по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+с весами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>x</mi></msub><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>5</mn></msub><mo>=</mo><mi>b</mi><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mn>7</mn></msub><mo>=</mo><mi>c</mi><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z_x=p_x\Pr(T_5=b\mid x)\Pr(T_7=c\mid x)</annotation></semantics></math>
+получаем границу</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>max</mo><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></munder><munder><mo>∑</mo><mi>x</mi></munder><msub><mi>z</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>N</mi><msub><mi>M</mi><mi>s</mi></msub></mrow><mrow><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn></mrow></mfrac><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{A,y}\sum_x z_x\,\Phi_s\left(\frac{NM_s}{q_s-1}m_{A,y}(x)\right).</annotation></semantics></math></p>
+<p>Она берётся отдельно при каждом
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><msub><mi>M</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s,b,c,M_s)</annotation></semantics></math>.
+В частности, совпадение произведения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+не даёт основания связывать разные пары глубин. Сумма максимумов
+остаётся сверху при разделении слагаемых на отдельные неотрицательные
+части.</p>
+<h3 id="явная-формула-сертификата">4.3. Явная формула сертификата</h3>
+<p>Для целых
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>144</mn></mrow><annotation encoding="application/x-tex">1\le X\le144</annotation></semantics></math>
+и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><msub><mi>M</mi><mi>s</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(X)=\Phi_s(XM_s/(q_s-1))</annotation></semantics></math>
+имеем разложение</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>X</mi><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mn>143</mn></munderover><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">g(X)=Xg(1)+\sum_{t=1}^{143}(X-t)_+\big(g(t+1)-2g(t)+g(t-1)\big).</annotation></semantics></math></p>
+<p>Обе стороны равны при 0 и 1 и имеют одинаковые вторые разности. Все
+коэффициенты неотрицательны. Усредним их по сохранённым состояниям
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>s</mi></msub><annotation encoding="application/x-tex">M_s</annotation></semantics></math>
+и сложим по стадиям, получая
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mn>0</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>G</mi><mn>143</mn></msub></mrow><annotation encoding="application/x-tex">G_0,\ldots,G_{143}</annotation></semantics></math>.
+Как в §3.4, стартуем из 1. Переносим в резерв первого момента значения
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>16000</mn></mrow><annotation encoding="application/x-tex">M&gt;16000</annotation></semantics></math>
+и переходы с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>≥</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">T_j\ge10</annotation></semantics></math>.
+В последнем случае условное ожидание
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">1+T_j</annotation></semantics></math>
+равно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>+</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">11+1/(q_j-1)</annotation></semantics></math>,
+для воспроизведения используется безопасная граница
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">12+1/(q_j-1)</annotation></semantics></math>.
+К
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mn>0</mn></msub><annotation encoding="application/x-tex">G_0</annotation></semantics></math>
+добавляем по стадиям резерв, делённый на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1-\theta_s)(q_s-1)</annotation></semantics></math>.
+Закон перехода и первый и второй моменты берутся по §3.4 с порогом
+текущей позиции. Резерв даёт именно линейную мажоранту, поскольку
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Φ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>z</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi_s(z)\le z/(1-\theta_s)</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z\ge0</annotation></semantics></math>.</p>
+<p>При
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">b\le7</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">c\le5</annotation></semantics></math>
+имеем
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>N</mi><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>144</mn></mrow><annotation encoding="application/x-tex">X=Nm_{A,y}(x)\le144</annotation></semantics></math>,
+и вклад этих глубин не превосходит</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>b</mi><mo>≤</mo><mn>7</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>c</mi><mo>≤</mo><mn>5</mn></mrow></munder><mspace width="0.222em"></mspace><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mn>143</mn></munderover><msub><mi>G</mi><mi>t</mi></msub><munder><mo>max</mo><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></munder><munder><mo>∑</mo><mi>x</mi></munder><msub><mi>z</mi><mi>x</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>N</mi><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>t</mi><msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{b\le7,\;c\le5}\ \sum_{t=0}^{143}G_t\max_{A,y}\sum_x z_x\big(Nm_{A,y}(x)-t\big)_+.</annotation></semantics></math></p>
+<p>Действительно, каждый максимум суммы по изломам ограничен суммой
+максимумов. Для каждого излома аргумент максимизации уже не зависит от
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><msub><mi>M</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">s,M_s</annotation></semantics></math>.
+Поэтому коэффициенты можно суммировать.</p>
+<p>Для остатка положим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msub><mo>∑</mo><mi>s</mi></msub><mi>𝔼</mi><msubsup><mi>M</mi><mi>s</mi><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><msub><mi>θ</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>θ</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mi>s</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">Z=\sum_s\mathbb E M_s^2/[4\theta_s(1-\theta_s)(q_s-1)^2]</annotation></semantics></math>.
+По квадратичной оценке §3.4 надо прибавить</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><munder><mo>∑</mo><mi>D</mi></munder><munder><mo>max</mo><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></munder><munder><mo>∑</mo><mi>x</mi></munder><msub><mi>p</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>N</mi><mn>2</mn></msup><msub><mn>𝟏</mn><mi>D</mi></msub><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="0.167em"></mspace><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">Z\sum_D\max_{A,y}\sum_x p_x\,\mathbb E[N^2\mathbf{1}_D\mid x]\,m_{A,y}(x)^2.</annotation></semantics></math></p>
+<p>Здесь четыре группы задаются условиями
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">b\ge8</annotation></semantics></math>
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math>
+либо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c\ge1</annotation></semantics></math>,
+а также
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">c\ge6</annotation></semantics></math>
+с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>
+либо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b\ge1</annotation></semantics></math>.
+Двойной учёт пересечения безопасен. Внутри каждой группы все векторы
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+пропорциональны фиксированному вектору по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+поскольку положительные глубины имеют общий множитель
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_\ell(x)</annotation></semantics></math>,
+а при нулевой глубине вероятность равна
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mo>ℓ</mo></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-r_\ell(x)</annotation></semantics></math>.
+Поэтому общий максимум внутри такой группы обоснован. Для глубины выше
+порога
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+где
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">k=8</annotation></semantics></math>
+для 5 и
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">k=6</annotation></semantics></math>
+для 7, условно
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>T</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">1+T=k+1+G</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">T\ge k</annotation></semantics></math>,
+где
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>≥</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>u</mi><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">\Pr(G\ge j)=u^j</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>ℓ</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">u=1/(\ell-1)</annotation></semantics></math>.
+Тогда
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>A</mi><mi>u</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathbb E(A+G)^2=A^2+2Au/(1-u)+u(1+u)/(1-u)^2</annotation></semantics></math>.
+Конечные показатели, не достигающие хвоста, дают ноль. В сумме с §4.1
+получена мажоранта
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</p>
+<h3 id="проверка-всех-конфигураций">4.4. Проверка всех конфигураций</h3>
+<p>Для каждой формы с
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+узлами в
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+ветвях имеется
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(r+1)(n+1)</annotation></semantics></math>
+вариантов присутствия чистого модуля, ветви и узла, включая пустые
+адреса. При наличии 7 число возводится в квадрат. Суммы по четырём
+формам равны 230 и 14 644. Для выбора начального закона заменяем пустой
+или внешний адрес на 0 при поиске записи свидетеля. В вычислении
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mo>ℓ</mo></msub><annotation encoding="application/x-tex">d_\ell</annotation></semantics></math>
+такой адрес сохраняет нулевой индикатор. Нулевые веса вне
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+позволяют переиспользовать оценку с теми же индикаторами на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+В максимуме по
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mrow><mi>A</mi><mo>,</mo><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">m_{A,y}</annotation></semantics></math>
+внешний адрес доминируется любым адресом внутри
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+Поэтому 44 622 комбинации шести спецификаций сводятся к 3 996 различным
+входам.</p>
+<p>В JSON ключ задаётся серией и адресами b15, x45, b21, x63. Закон
+равен <code>p_num</code>, делённому на 10 000, а пороги равны
+<code>th_vec</code>, делённому на 1000. Код 99 обозначает продолжение
+глубин до бесконечности. Для каждой серии пороги одинаковы по ключам.
+Коэффициенты и все сравнения в <code>independent.py</code> вычислены
+рационально.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Граница</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">7\mid Q</annotation></semantics></math>,
+число позиций</th>
+<th style="text-align: right;">Верхняя оценка</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∤</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">7\nmid Q</annotation></semantics></math>,
+число позиций</th>
+<th style="text-align: right;">Верхняя оценка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>39</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0,996358859377659</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0,374831817783799</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0,997925875547454</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0,415847000381806</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,992218358169539</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0,434933679851374</td>
+</tr>
+</tbody>
+</table>
+<p>Оценки округлены вверх. Каждая строго меньше 1, что противоречит
+покрытию. Это завершает доказательства трёх утверждений.</p>
+<h2 id="воспроизводимость-и-происхождение">5. Воспроизводимость и
+происхождение</h2>
+<p>Вычислительные части доказательств составляют единое целое с кодом и
+свидетельствами. Для C211 используются входы из
+<code>originals/200_core.zip</code>, файлы <code>C211/fresh/</code>,
+проверки <code>bounds.py</code> и <code>flat.cpp</code>. Из 576 054
+весов построены нормированные целые меры. При тех же целых входах прямой
+перебор адресов подтвердил все числители и знаменатели алгоритма
+подмножеств. Подготовка геометрии и DP общая. Формализация в
+доказательном ассистенте не выполнялась.</p>
+<p>Для B22 набор <code>B22/author/logs/stage23_witnesses_17g.json</code>
+содержит 530 записей, из которых 330 относятся к сформулированным
+границам. Остальные 200 — исторические проверки других порогов. В архиве
+B28 пять файлов кода и четыре вычислительных результата заимствованы
+побайтно из первого аудита Claude. При координации Stage 28 проведён
+новый запуск с переиспользованием тождественных входов на носителе. В
+исходном проверяющем коде есть предварительный отбор максимумов с
+плавающей точкой. Дополнительная реализация
+<code>B22/independent.py</code> вычисляет все требуемые максимумы
+целочисленно, строит DP через общий знаменатель и аффинные приращения на
+сетке. Совпали 870 рациональных коэффициентов и 44 622 дробных значения.
+Эти две реализации используют общие математические предпосылки и
+исходные данные.</p>
+<p>Для повторения см. README и <code>reproduce.sh</code> в корне пакета.
+В F-005 сертификаты Stage 28 сохранены без изменений. Заключительная
+рецензия Claude подтверждает полный повтор конвейера в чистом каталоге с
+побайтовым совпадением таблиц C211 и сертификатов B22. Автор организовал
+исследование и проверку. Вклад моделей ИИ в выводы, критику,
+программирование и подготовку текста раскрыт в приложении.
+Ответственность за текст и решение о публикации остаются за автором.</p>
+<p><strong>Участие ИИ и ответственность.</strong> Руслан Назаров
+разработал исследовательскую программу и протокол Papanda Mathematical
+Discovery, распределял задания, организовал локальные вычисления и
+независимые проверки, определил момент завершения настоящего этапа.
+Системы ИИ участвовали в математических выводах, поиске контрпримеров,
+программировании, проверках, обзоре литературы и подготовке текста.
+Стартовые инструкции Stage 0 предусматривают Gemini в ветвях A–C;
+надёжные сведения о версиях моделей большинства последующих сеансов
+отсутствуют. Astra — GPT-6.3 Astra в ChatGPT, использованная для
+стратегии, внешнего аудита C211 и подготовки рукописи (идентификация
+автора). Заключительная рецензия выполнена Claude Opus 5.5; более ранние
+аудиты GPT и Claude выявили дефекты прежних доказательств. Атрибуция по
+ветвям A–F приведена в исследовательском приложении. Общие данные и
+повторное использование кода ограничивают независимость проверок.
+Протокол автоматического выбора математических переходов парсером не
+обнаружен; скилл и графы применялись в текстовой форме. Сравнительный
+эксперимент эффективности методологии не проводился. Ответственность за
+рукопись несёт автор.</p>
+<p><strong>Доступность данных и кода. Продолжение исследования.</strong>
+Статья фиксирует завершённые математические результаты Stage 28.
+Комплект F-005 содержит соответствующую версию доказательств, кода,
+свидетелей и манифест. Дальнейшее исследование будет вестись в
+существующем <a
+href="https://github.com/Ruslan-Nazarov/papanda-research">репозитории
+Papanda Research</a>, с разделением проверенных результатов, кандидатов,
+гипотез, аудитов, контрпримеров, отозванных доказательств и развития
+методологии. Последующие обновления не изменяют архивный комплект
+настоящей статьи. При депонировании неизменяемой версии следует указать
+конкретный релиз, коммит или DOI; на момент подготовки такой
+идентификатор не присвоен.</p>
+<h2 id="литература">Литература</h2>
+<ol type="1">
+<li><p>Dai X., Li H., Li J., Yi S. <em>On the moduli of distinct
+covering systems</em>. Препринт, <a
+href="https://arxiv.org/abs/2611.15110">arXiv 2611.15110</a>,
+2026.</p></li>
+<li><p>Rosser J. B., Schoenfeld L. <em>Approximate formulas for some
+functions of prime numbers</em>. Illinois J. Math. 6 (1962), 64–94. <a
+href="https://doi.org/10.1215/ijm/1255631807">DOI</a>.</p></li>
+<li><p>Lorentz G. G. <em>An inequality for rearrangements</em>. Amer.
+Math. Monthly 60 (1953), 176–179. <a
+href="https://doi.org/10.2307/2307574">DOI</a>.</p></li>
+<li><p>Tchen A. H. <em>Inequalities for distributions with given
+marginals</em>. Ann. Probab. 8 (1980), 814–827. <a
+href="https://doi.org/10.1214/aop/1176994668">DOI</a>.</p></li>
+<li><p>Meilijson I., Nádas A. <em>Convex majorization with an
+application to the length of critical paths</em>. J. Appl. Probab. 16
+(1979), 671–677. <a
+href="https://doi.org/10.1017/S002190020010782X">DOI</a>.</p></li>
+<li><p>Dhaene J., Denuit M., Goovaerts M. J., Kaas R., Vyncke D. <em>The
+concept of comonotonicity in actuarial science and finance —
+theory</em>. Insurance Math. Econom. 31 (2002), 3–33. <a
+href="https://doi.org/10.1016/S0167-6687(02)00134-8">DOI</a>.</p></li>
+<li><p>Hough B., Nielsen P. P. <em>Covering systems with restricted
+divisibility</em>. Duke Math. J. 168 (2019), 3261–3295. <a
+href="https://doi.org/10.1215/00127094-2019-0058">DOI</a>.</p></li>
+<li><p>Balister P., Bollobás B., Morris R., Sahasrabudhe J., Tiba M.
+<em>On the Erdős covering problem: the density of the uncovered
+set</em>. Invent. Math. 228 (2022), 377–414. <a
+href="https://doi.org/10.1007/s00222-021-01087-5">DOI</a>.</p></li>
+<li><p>Schroeder M. <em>Nine Prime Divisors in Odd Distinct Covering
+Systems</em>. <a
+href="https://doi.org/10.5281/zenodo.22759614">Zenodo</a>,
+2026.</p></li>
+<li><p>Gokalp A. <em>Odd covering systems: a kernel-checked lower bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>8</mn></msup><annotation encoding="application/x-tex">10^8</annotation></semantics></math>
+for the lcm of the moduli, and constraints in the distortion
+framework</em>. Version 3, <a
+href="https://doi.org/10.5281/zenodo.24899843">Zenodo</a>,
+2026.</p></li>
+<li><p>Eriksson L. <em>Prime and Prime-Power Divisibility Dichotomies
+and Minimum-Modulus Stratification for Erdős Problem #7 via p-Adic
+Branch Averaging and Exact-Z Certificates</em>. <a
+href="https://airr.science/papers/ARR-2026-10G9T07DNK8VT94F/versions/v1/">AIRR</a>,
+2026.</p></li>
+<li><p>Eriksson L. <em>Universal q-Adic Tower Elimination and Sharp
+Divisibility Obstructions for Odd Distinct Covering Systems</em>. <a
+href="https://airr.science/papers/ARR-2026-392V98PPV884X8SR/versions/v1/">AIRR</a>,
+2026.</p></li>
+<li><p>Shin L. <em>Every distinct odd covering system has a modulus
+divisible by 7</em>. Working preprint, <a
+href="https://github.com/La5u/odd-covering-systems">GitHub</a>,
+2026.</p></li>
+<li><p>Stroud M. <em>Divisibility by 315 in distinct odd covering
+systems</em>. Unrefereed preprint, <a
+href="https://github.com/Stroudmj00/odd-coverings-315">GitHub</a>,
+2026.</p></li>
+<li><p>Balister P., Bollobás B., Morris R., Sahasrabudhe J., Tiba M.
+<em>The Erdős–Selfridge problem with square-free moduli</em>. Algebra
+Number Theory 15 (3), 609–626 (2021). <a
+href="https://doi.org/10.2140/ant.2021.15.609">DOI</a>.</p></li>
+</ol>
+</body>
+</html>

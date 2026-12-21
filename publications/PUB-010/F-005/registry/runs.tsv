@@ -1,0 +1,14 @@
+run	actor	action	scope	evidence	limitation
+E7-S17	GPT и Claude	два внешних аудита	отзыв общего максимума	originals/AUDIT_E7_S17_*	прежние доказательства
+E7-F003	ChatGPT F	целые секущие	табличная часть	006	старые таблицы
+E7-C211-ASTRA-EXT-01	Astra	математика и точные сравнения	C211	200	общие исходные веса
+S28-A	A	приёмка исправлений	C211	001	проверка архива Astra
+S28-B	B	формулировка, L*, доказательство	B22	003	часть кода и журналов скопирована
+S28-E	E	приоритет	v3	000	до финала Claude
+B22-FINAL	Claude	проверка L*, LP	B22	history/FINAL_AUDIT_CONCLUSION.md	повторная оценка собственного кода
+E7-S28-PUB-01	автор	постановка, контроль данных, ограничение этапа	A/B/D/F	history/REQUEST_28.md	без публикации
+E7-S28-PUB-01-C	ChatGPT	replay и отдельное перечисление	7308/7308	C211/fresh, C211/flat.log	общее сырьё и DP Astra
+E7-S28-PUB-01-B	ChatGPT	реализация из JSON, сравнение	870, 44622	B22/results/independent.log	общие формулы и JSON
+E7-S28-PUB-01-D	ChatGPT	проект дельты	8 записей и 32 связи	D_delta	только локальные тесты
+E7-S28-PUB-01-F	ChatGPT	контрольная редакция	доказательства и история	article	формальная F-004 ожидается
+E7-NEXT-F-004	ChatGPT F	Сборка после E7-S28-PUB-01	RU, EN, Research, автономный код	logs/layout.log	Без нового математического прогона, HOLD

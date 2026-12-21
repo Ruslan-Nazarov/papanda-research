@@ -1,0 +1,16 @@
+id	statement	proof	source	depends	math	novelty	hooks	evidence
+R0	Вложение в [3,2] после удаления 3 и 9, далее непустые проколотые сетки в C211	§3.1	001,200	CRT,различность	GO	техническое	K28-01	C211/fresh/geometry.log
+LSTAR	Скалярное условное сравнение для неотрицательных весов и неубывающей выпуклой функции	§2	003,Claude Final	DLLY-2.5,2.6	GO	техническая адаптация	K28-02	B22/results/lstar.log
+C-FUNCTIONAL	После разделения семейств и свободного выбора точки потеря не превосходит V+	§3.2–3.4	007,200,001	R0,LSTAR,RS1962	GO	приоритет открыт	K28-03,K28-04	C211/fresh/independent.log
+C211	Исключён (v3,v5,v7)=(2,1,1), без ограничений на старшие простые	§3	200,001,006	C-FUNCTIONAL	GO_COMPUTER_ASSISTED	кандидат в основной вклад	K28-05,K28-06	C211/fresh/exact.tsv
+COR-27-25-49	Если 315 делит Q, то 27, 25 или 49 делит Q	§1	200,001	C211,315|Q как условие	GO_IF_315	следствие	K28-08	paper/RU.md
+B39	v3=2, v5=1 ⇒ ω≥39	§4	003,013,Claude Final	LSTAR,R0-support	GO_COMPUTER_ASSISTED	профильная граница, приоритет открыт	K28-02,K28-07	B22/results/certificates_exact.json
+B17	v3=2, v5=2 ⇒ ω≥17	§4	003,013,Claude Final	LSTAR,R0-support	GO_COMPUTER_ASSISTED	профильная граница, приоритет открыт	K28-02,K28-07	B22/results/certificates_exact.json
+B14	v3=2, 5|Q ⇒ ω≥14	§4	003,013,Claude Final	LSTAR,R0-support	GO_COMPUTER_ASSISTED	профильная граница, приоритет открыт	K28-02,K28-07	B22/results/independent_exact.json
+B14-DLLY	v3=2 ⇒ ω≥14 при использовании DLLY Thm 1.1	§1	003	B14,DLLY-45	GO_WITH_CITATION	следствие	K28-08	paper/RU.md
+DLLY-45	45|Q	§1	DLLY Thm 1.1	внешний препринт	EXTERNAL	внешний	K28-08	registry/literature.md
+T11	315|Q для всех систем	§1	E28	внешние работы	NOT_ASSUMED_GLOBALLY	не заявлять	K28-08	registry/literature.md
+B-9-01,B-11-01,B-12-01	прежние оценки 31,32,39	прил. §2	первый аудит новизны	C-JENSEN-CORNER	WITHDRAWN_PROOF	исключены	K28-03	paper/Research.md
+C211-v2.2,C52,C86,C88,B16,B17-old	прежние версии до перезапуска	прил. §3	GPT/Claude S17	C-PRE-JENSEN-PHI	WITHDRAWN_PROOF	исключены	K28-03	paper/Research.md
+B40,B15-control	прежние попытки 40 и 15	прил. §2	013	нестрогие оценки	FAILED_CERTIFICATE	исключены	K28-07	B22/results/04_tail_aggregation.log
+ARTICLE10	F-005 готова к авторскому депонированию	§5	решение автора	A,B,F	GO_FOR_AUTHOR_DEPOSIT	приоритет не установлен	K28-08	REVIEW_CLOSURE.tsv
