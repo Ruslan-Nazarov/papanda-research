@@ -14,3 +14,5 @@ Future updates should append dated stage records, retain original claims and lin
 - [Stage 34 progress](stage-034.md)
 
 - [Stage 35 progress](stage-035.md)
+
+- [Stage 36 progress and reconciliation](stage-036.md)
