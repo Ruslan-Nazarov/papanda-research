@@ -53,3 +53,8 @@ This initial public snapshot was authorized by the author for release on 2026-12
 ## Mathematical discussion notes
 
 - [SCI-001 v0.2: Rational Riccati reductions and a prescribed logarithmic differential](publications/SCI-001/README.md) — derivative of PUB-006; public discussion draft deposited.
+
+## Erdős Problem #7
+
+- [Open research log — stages 29–33](history/erdos-7/README.md)
+- [Claim register](registry/erdos-7/README.md) — internally certified results, candidates, refutations and barriers; independent audit pending.
