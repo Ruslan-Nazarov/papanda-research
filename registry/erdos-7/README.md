@@ -27,3 +27,18 @@ See [stage history](../../history/erdos-7/stages-029-033.md). No independent cer
 | E34-1 | PARTIAL — weak duality; zero-gap condition requires correction |
 
 [Stage 34 details](../../history/erdos-7/stage-034.md).
+
+## Stage 35 update
+
+| ID | Status |
+|---|---|
+| S34-T1-P19 | INTERNAL_CERTIFIED — independent audit pending |
+| S35-P17-CRT-SLICE | CANDIDATE |
+| S35-T1-P19-UNIV | REFERENCE_CONFIGURATIONS_ONLY |
+| B35-48 | PARTIAL — diagonal open |
+| D35-CE4 | REPORTED_REFUTATION |
+| D35-EQUIV | CONDITIONAL — transition equivariance required |
+| E35-1 | CORRECTED — audit pending |
+| E35-3 | INTERNAL_CERTIFIED_ON_TWO_CONFIGURATIONS |
+
+[Stage 35 details](../../history/erdos-7/stage-035.md).
