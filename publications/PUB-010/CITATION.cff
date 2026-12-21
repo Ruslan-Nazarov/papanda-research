@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the published preprint."
+title: "Restrictions on the least common multiple of an odd distinct covering system"
+authors:
+  - family-names: Nazarov
+    given-names: Ruslan
+version: F-005
+date-released: 2026-12-21
+doi: 10.5281/zenodo.25472587
+url: https://zenodo.org/records/25472587
+license: CC-BY-4.0

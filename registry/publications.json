@@ -145,5 +145,20 @@
     "zenodo_url": "https://zenodo.org/records/25349508",
     "license": "CC-BY-4.0",
     "zenodo_pdf_md5": "8fb1f6c095c727b8d93a03c86a1ac4bf"
+  },
+  {
+    "id": "PUB-010",
+    "title": "Restrictions on the least common multiple of an odd distinct covering system",
+    "version": "F-005",
+    "doi": "10.5281/zenodo.25472587",
+    "publication_status": "Zenodo preprint published 2026-12-21; GitHub catalogue entry with canonical deposit links; not journal peer reviewed",
+    "review": "Computer-assisted structural and quantitative results; see published proof and certificates. Erdős problem 7 remains open.",
+    "medium_status": "not submitted",
+    "arxiv_id": null,
+    "novelty": "priority not independently established",
+    "path": "publications/PUB-010/README.md",
+    "zenodo_url": "https://zenodo.org/records/25472587",
+    "license": "CC-BY-4.0",
+    "zenodo_pdf_md5": "6e5a078ffc1ab687c7d45365fd2539aa"
   }
 ]
