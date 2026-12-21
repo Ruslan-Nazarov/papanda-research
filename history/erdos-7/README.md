@@ -12,3 +12,5 @@ Statuses distinguish internally certified claims from independently verified res
 Future updates should append dated stage records, retain original claims and link corrections rather than silently replacing them.
 
 - [Stage 34 progress](stage-034.md)
+
+- [Stage 35 progress](stage-035.md)
