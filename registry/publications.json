@@ -159,6 +159,7 @@
     "path": "publications/PUB-010/README.md",
     "zenodo_url": "https://zenodo.org/records/25472587",
     "license": "CC-BY-4.0",
-    "zenodo_pdf_md5": "6e5a078ffc1ab687c7d45365fd2539aa"
+    "zenodo_pdf_md5": "6e5a078ffc1ab687c7d45365fd2539aa",
+    "local_pdf_sha256": "1a26aafece0d4a142806714575d0ab9c6af031f68dd1088e92133bdfa9471714"
   }
 ]
