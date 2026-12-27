@@ -1,0 +1,25 @@
+{
+ "stage": "NUM-ADDR-005",
+ "source": "stdout of compute run run_fgv0qm53qkdm6pyz3wdgcv35f1 (code: code/numaddr005_group_adversaries.py, part 1 of that cell). The run was cancelled during (d=3, B=6) after these rows had been printed; rows transcribed without recomputation (cell run_cfr4nfvfdha9xdr2efz31zx6wa, 0.0 s).",
+ "method": "exact exhaustive enumeration of all surjections Z^d -> G, |G| = B abelian; false sets = classes of G not hit by U_{B-1}; exact minimum hitting set over (Z/B)^d by iterative deepening; no LP/MILP",
+ "meaning": "h(C_B(N^d)) >= |U_{B-1}| + beta_group. If beta_group = boundary = |U_B| - |U_{B-1}|, then h = |U_B| exactly (upper bound N4-THM-03).",
+ "rows": {
+  "d=2,B=2":  {"group_adversaries": 3,  "beta_group_exact": 2, "boundary": 2, "U_B": 3,  "U_Bminus1": 1,  "h_lower": 3,  "closes_h_eq_U_B": true},
+  "d=2,B=3":  {"group_adversaries": 3,  "beta_group_exact": 2, "boundary": 2, "U_B": 5,  "U_Bminus1": 3,  "h_lower": 5,  "closes_h_eq_U_B": true},
+  "d=2,B=4":  {"group_adversaries": 6,  "beta_group_exact": 3, "boundary": 3, "U_B": 8,  "U_Bminus1": 5,  "h_lower": 8,  "closes_h_eq_U_B": true},
+  "d=2,B=5":  {"group_adversaries": 3,  "beta_group_exact": 2, "boundary": 2, "U_B": 10, "U_Bminus1": 8,  "h_lower": 10, "closes_h_eq_U_B": true},
+  "d=2,B=6":  {"group_adversaries": 9,  "beta_group_exact": 3, "boundary": 4, "U_B": 14, "U_Bminus1": 10, "h_lower": 13, "closes_h_eq_U_B": false},
+  "d=2,B=7":  {"group_adversaries": 3,  "beta_group_exact": 2, "boundary": 2, "U_B": 16, "U_Bminus1": 14, "h_lower": 16, "closes_h_eq_U_B": true},
+  "d=2,B=8":  {"group_adversaries": 10, "beta_group_exact": 4, "boundary": 4, "U_B": 20, "U_Bminus1": 16, "h_lower": 20, "closes_h_eq_U_B": true},
+  "d=2,B=9":  {"group_adversaries": 6,  "beta_group_exact": 3, "boundary": 3, "U_B": 23, "U_Bminus1": 20, "h_lower": 23, "closes_h_eq_U_B": true},
+  "d=2,B=10": {"group_adversaries": 9,  "beta_group_exact": 3, "boundary": 4, "U_B": 27, "U_Bminus1": 23, "h_lower": 26, "closes_h_eq_U_B": false},
+  "d=2,B=11": {"group_adversaries": 3,  "beta_group_exact": 2, "boundary": 2, "U_B": 29, "U_Bminus1": 27, "h_lower": 29, "closes_h_eq_U_B": true},
+  "d=2,B=12": {"group_adversaries": 18, "beta_group_exact": 5, "boundary": 6, "U_B": 35, "U_Bminus1": 29, "h_lower": 34, "closes_h_eq_U_B": false},
+  "d=3,B=2":  {"group_adversaries": 7,  "beta_group_exact": 3, "boundary": 3, "U_B": 4,  "U_Bminus1": 1,  "h_lower": 4,  "closes_h_eq_U_B": true},
+  "d=3,B=3":  {"group_adversaries": 7,  "beta_group_exact": 3, "boundary": 3, "U_B": 7,  "U_Bminus1": 4,  "h_lower": 7,  "closes_h_eq_U_B": true},
+  "d=3,B=4":  {"group_adversaries": 25, "beta_group_exact": 4, "boundary": 6, "U_B": 13, "U_Bminus1": 7,  "h_lower": 11, "closes_h_eq_U_B": false},
+  "d=3,B=5":  {"group_adversaries": 7,  "beta_group_exact": 3, "boundary": 3, "U_B": 16, "U_Bminus1": 13, "h_lower": 16, "closes_h_eq_U_B": true}
+ },
+ "not_computed": ["d=3,B>=6 (run cancelled for budget)", "full (non-group) adversaries for any composite B (package code/numaddr005_PACKAGE_exact_h_B6.py, not run)"],
+ "budget": {"run_fgv0qm53": "67.3 s wall (cancelled, over the 60 s limit)", "run_cfr4nfvf": "0.0 s"}
+}

@@ -58,3 +58,7 @@ This initial public snapshot was authorized by the author for release on 2026-12
 
 - [Open research log — stages 29–33](history/erdos-7/README.md)
 - [Claim register](registry/erdos-7/README.md) — internally certified results, candidates, refutations and barriers; independent audit pending.
+
+## Commutative automata and membership-query complexity
+
+- [PUB-011: Teaching the full language: exact membership-query complexity of universality for commutative automata](publications/PUB-011/README.md) — preprint v1.0; exact prime-bound theorem and reproducibility files.

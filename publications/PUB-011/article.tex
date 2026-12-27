@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\TD}{\operatorname{TD}}
+\newcommand{\ind}{\operatorname{ind}}
+\title{Teaching the full language: exact membership-query complexity of universality for commutative automata}
+\author{Ruslan Nazarov\\Papanda Research}
+\date{28 December 2026 --- Preprint v1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the number of membership queries required to certify universality of an unknown commutative regular language over a fixed alphabet of size $d$, when the number of states of its minimal complete deterministic finite automaton is at most $B$. Equivalently, we seek the teaching dimension of the full free commutative monoid relative to predicates of bounded syntactic index. Writing
+$H_d(B)=\{x\in\N^d:\prod_{i=1}^d(x_i+1)\le B\}$, we prove
+$|H_d(B-1)|+d\le \TD_{d,B}\le |H_d(B)|$ for $B\ge2$.
+The bounds coincide for every prime $B$. The upper bound uses minimal representatives of finite-index congruences; the boundary contribution to the lower bound follows from the Alon--F\"uredi cube-covering theorem over a finite field. Exact finite computations using abelian group quotients also settle the two-dimensional cases $B=4,8,9$ and give bounds for several further composite values. The general composite case is left open.
+\end{abstract}
+\noindent\textbf{Keywords:} commutative regular languages; teaching dimension; membership queries; hyperbolic cross; finite monoids; polynomial method.
+
+\section{Introduction}
+Consider an unknown language $L$ over a $d$-letter alphabet $\Sigma$. A membership oracle answers whether a chosen word belongs to $L$. Suppose that the minimal complete deterministic finite automaton (DFA) accepting $L$ has at most $B$ states. The task is to decide with certainty whether $L=\Sigma^*$, using only membership queries and the stated bound. Unlike the usual universality problem with a given DFA, the transition graph is not available. We count queries, not word lengths, computational time or equivalence queries.
+
+For general regular languages, querying all words of length at most $B-1$ is both sufficient and optimal in cardinality (Section~\ref{sec:contrast}). We ask how commutativity changes this cost. Membership in a commutative language depends only on the vector of letter counts. This replaces the free monoid by $\N^d$ with coordinatewise addition and leads to an arithmetically structured test set.
+
+Learning commutative DFAs has been studied in online and PAC models by Abe~\cite{abe}, and Ishigami and Tani~\cite{it} determined the asymptotic VC dimension of the same bounded-state language class. In particular, their Lemma~2 uses downward-closed sets of lexicographically least state representatives, the structural observation underlying our upper bound. Our parameter is different: it is the teaching dimension of a single distinguished concept, the full language, rather than the VC dimension or the maximum teaching dimension over all concepts. We use the classical notion of a teaching set~\cite{gk,abst}. Gao, Simon and Zilles~\cite{gsz,gsz2018} study teaching dimensions of families of linear sets with constraints on generating periods; these families and recursive teaching protocols differ from the bounded-index class used here.
+
+Our main result is an exact expression for the number of queries when $B$ is prime. The lower bound combines compulsory individual queries with a direct application of the finite-field form of the Alon--F\"uredi theorem~\cite{af,alon}. The resulting formula is the contribution in this specific query model; neither the polynomial covering theorem nor the least-representative argument is claimed as a new method.
+
+\section{Model and teaching sets}
+Let $X=\N^d$, where $d\ge 1$ and $\N=\{0,1,\ldots\}$. For $P\subseteq X$ define
+\[
+ x^{-1}P=\{u\in X:x+u\in P\},\qquad
+ x\equiv_P y\iff x^{-1}P=y^{-1}P.
+\]
+Let $\ind(P)$ be the number of equivalence classes, and set
+\[
+ \C_{d,B}=\{P\subseteq X:\ind(P)\le B\},\quad B\ge1.
+\]
+The relation $\equiv_P$ is a monoid congruence: equal residuals remain equal after a common translation. Moreover $P$ is a union of its classes, since $x\in P$ iff $0\in x^{-1}P$. Any congruence saturating $P$ refines $\equiv_P$.
+
+Let $\psi:\Sigma^*\to X$ be the Parikh map. Every commutative language is uniquely of the form $\psi^{-1}(P)$, and the residuals in the word model correspond bijectively to the residuals above: the residual after a word $w$ is $\psi^{-1}(\psi(w)^{-1}P)$, and $\psi$ is surjective. The Myhill--Nerode characterization thus gives exactly $\ind(P)$ states for its minimal complete DFA. A query about a count vector is equivalent to a query about any word realizing that vector.
+
+A teaching set for $X$ relative to $\C_{d,B}$ is a finite set $T\subseteq X$ such that
+\[
+ T\cap(X\setminus P)\ne\varnothing\quad
+ (P\in\C_{d,B},\ P\ne X).
+\]
+Its minimum cardinality is denoted $\TD_{d,B}$. All labels on a teaching set for $X$ are positive. This is a target-specific teaching dimension, not the teaching dimension of the entire class.
+
+\begin{lemma}\label{lem:query}
+For any concept class containing its full domain, the minimum worst-case number of deterministic adaptive membership queries deciding universality equals the minimum size of a teaching set for the full domain, whenever such a finite set exists.
+\end{lemma}
+\begin{proof}
+On the full-domain input every answer is affirmative. The points queried along this branch must meet the complement of every other concept, for otherwise that concept would follow exactly the same branch and receive the wrong answer. Conversely, querying a teaching set and returning nonuniversality at the first negative answer decides the problem with at most its cardinality of queries.
+\end{proof}
+The same lower bound holds for the expected query cost on the universal input for zero-error randomized algorithms. Indeed, for fixed $d,B$ the class is finite (there are finitely many bounded-state DFAs); intersecting the probability-one correctness and termination events for all inputs yields a probability-one set of random seeds on which the deterministic argument applies. A fixed teaching set meets the bound. We make no claim about bounded-error randomization.
+
+Put $H_d(0)=\varnothing$ and, for $B\ge 1$, define the hyperbolic cross
+\[
+ H_d(B)=\{x\in X:\prod_i(x_i+1)\le B\}.
+\]
+Write $\tau_d(B)=|H_d(B)\setminus H_d(B-1)|$; this is the number of ordered factorizations of $B$ into $d$ positive integers. For a vector $z$, let $D(z)=\{x:0\le x_i\le z_i\ \forall i\}$. Then $|D(z)|=\prod_i(z_i+1)$.
+
+\section{The upper bound}
+\begin{lemma}\label{lem:upper}
+Every nonuniversal $P\in\C_{d,B}$ excludes a point of $H_d(B)$. If it contains $H_d(B-1)$ but is not universal, then $\ind(P)=B$.
+\end{lemma}
+\begin{proof}
+Choose the least point $z\notin P$ in graded lexicographic order (total degree first, then lexicographic order). This is a well-order compatible with addition. Distinct $x,y\in D(z)$ cannot be equivalent modulo $\equiv_P$. Otherwise, after ordering them as $x\prec y$, the point $z-y+x$ would be nonnegative, strictly earlier than $z$, and equivalent to $z$ by addition of $z-y$. It too would be excluded by $P$, a contradiction. Thus
+\[
+ \prod_i(z_i+1)=|D(z)|\le\ind(P)\le B.
+\]
+In particular $z\in H_d(B)$. If all points of $H_d(B-1)$ belong to $P$, this inequality forces $\ind(P)=B$.
+\end{proof}
+
+It follows that $H_d(B)$ is a teaching set. This reasoning is an instance of the least-representative/down-set argument in Ishigami--Tani~\cite[Lemma 2]{it}. The geometric identity that $H_d(B)$ is the union of all coordinatewise downward-closed subsets of cardinality at most $B$ also occurs in polynomial approximation~\cite[Lemma 3]{cmn}: if a down-set contains $z$, it contains $D(z)$, and conversely each $D(z)$ is a down-set. We use this structure without claiming it as novel.
+
+\section{Compulsory queries and the boundary lower bound}
+\begin{lemma}\label{lem:singleton}
+Every teaching set for $X$ relative to $\C_{d,B}$ contains $H_d(B-1)$.
+\end{lemma}
+\begin{proof}
+For $z\in X$, consider $P_z=X\setminus\{z\}$. The residual after $y\in D(z)$ is $X\setminus\{z-y\}$, and outside $D(z)$ it is $X$. These are precisely $|D(z)|+1$ distinct residuals. When $z\in H_d(B-1)$, this number is at most $B$. To distinguish $P_z$ from $X$, a query at $z$ is indispensable.
+\end{proof}
+
+For a nonempty $S\subseteq\{1,\ldots,d\}$ and integer $q\ge2$, define
+\[
+ A_S^{(q)}=\Big\{x\in X:\sum_{i\in S}x_i\equiv -1\pmod q\Big\}.
+\]
+\begin{lemma}\label{lem:sum}
+The complement of $A_S^{(q)}$ belongs to $\C_{d,q}$, and $A_S^{(q)}$ is nonempty and disjoint from $H_d(q-1)$.
+\end{lemma}
+\begin{proof}
+The sum over $S$ modulo $q$ is a surjective monoid homomorphism onto $\Z/q\Z$; its kernel congruence saturates the complement, establishing the index bound. If $i\in S$, then $(q-1)e_i\in A_S^{(q)}$. For $x\in H_d(q-1)$, nonnegativity gives
+\[
+ 0\le\sum_{i\in S}x_i\le\sum_i x_i\le \prod_i(1+x_i)-1\le q-2,
+\]
+so the specified congruence is impossible.
+\end{proof}
+
+\begin{lemma}[Alon--F\"uredi application]\label{lem:af}
+Let $p$ be prime. A finite set $V\subseteq X$ intersecting $A_S^{(p)}$ for every nonempty $S\subseteq\{1,\ldots,d\}$ has cardinality at least $d$.
+\end{lemma}
+\begin{proof}
+Each $v\in V$ gives an affine equation $\langle v,s\rangle=-1$ over $\F_p$. Its solution set avoids $0$; it is either a hyperplane or empty. By hypothesis these sets cover every nonzero vertex of $\{0,1\}^d$. This is precisely the cube-covering problem of Alon and F\"uredi~\cite{af}, in its finite-field form (see also~\cite{alon}).
+
+For completeness, if $|V|<d$, the polynomial
+\[
+ f(s)=\prod_{v\in V}(1+\langle v,s\rangle)
+\]
+has degree less than $d$, value $1$ at $0$, and value $0$ at all other Boolean vertices. Every monomial of degree less than $d$ omits at least one variable, so its alternating sum over the Boolean cube vanishes by pairing vertices in that variable. Consequently
+\[
+ 0=\sum_{s\in\{0,1\}^d}(-1)^{s_1+\cdots+s_d}f(s)=1
+ \quad\text{in }\F_p,
+\]
+a contradiction. This proof also applies in characteristic two.
+\end{proof}
+
+\begin{theorem}[General bounds]\label{thm:bounds}
+For $d\ge1$ and $B\ge2$,
+\[
+ |H_d(B-1)|+d\ \le\ \TD_{d,B}\ \le\ |H_d(B)|.
+\]
+\end{theorem}
+\begin{proof}
+The upper bound is Lemma~\ref{lem:upper}. If $T$ is a teaching set, Lemma~\ref{lem:singleton} forces $H_d(B-1)\subseteq T$. By Lemma~\ref{lem:sum}, $V=T\setminus H_d(B-1)$ intersects every $A_S^{(B)}$. Choose a prime divisor $p$ of $B$. Since $A_S^{(B)}\subseteq A_S^{(p)}$, Lemma~\ref{lem:af} implies $|V|\ge d$.
+\end{proof}
+
+\begin{theorem}[Prime state bound]\label{thm:prime}
+For every prime $p$ and $d\ge1$,
+\[
+ \boxed{\TD_{d,p}=|H_d(p)|=|H_d(p-1)|+d.}
+\]
+Thus querying every point of $H_d(p)$ is optimal even among deterministic adaptive algorithms.
+\end{theorem}
+\begin{proof}
+If $\prod_i(x_i+1)=p$, exactly one factor equals $p$ and all others equal $1$. Hence the boundary points are precisely $(p-1)e_i$ for $1\le i\le d$. There are $d$ such points, so the bounds of Theorem~\ref{thm:bounds} coincide. Lemma~\ref{lem:query} proves the algorithmic assertion.
+\end{proof}
+
+For $B=1$, one query suffices, since the class consists of $X$ and $\varnothing$. For $d=1$, $\TD_{1,B}=B$ for every $B\ge1$. For $B=2$ we recover $\TD_{d,2}=d+1$. In two dimensions the prime-bound formula is $\TD_{2,p}=\sum_{k=1}^p\lfloor p/k\rfloor$. When $B$ is composite and $d\ge2$, the gap in Theorem~\ref{thm:bounds} is $\tau_d(B)-d>0$, because some factorization has two factors greater than one.
+
+\section{Composite bounds from finite abelian quotients}
+Let $K\le\Z^d$ be a sublattice of index $B$ and let $\pi_K:\Z^d\to G_K=\Z^d/K$ be the quotient map. For each $c\in G_K\setminus\pi_K(H_d(B-1))$, let
+\[
+ A(K,c)=\{x\in X:\pi_K(x)=c\}.
+\]
+The image of $X$ is all of $G_K$: it is a submonoid of a finite group, hence a subgroup, and the images of the coordinate generators generate $G_K$. Thus $A(K,c)$ is nonempty. Its complement is in $\C_{d,B}$ by the quotient congruence. By construction it misses the compulsory interior. Quotients of order smaller than $B$ cannot give further constraints of this type by Lemma~\ref{lem:upper}.
+
+Since $B\Z^d\subseteq K$, the sets $A(K,c)$ are periodic modulo $B$ in every coordinate. Each residue vector is realized by a nonnegative vector. Let $\beta_{d,B}$ be the minimum size of a set of residues in $(\Z/B\Z)^d$ intersecting every one of the induced nonempty sets $A(K,c)\bmod B$, including all index-$B$ sublattices. It follows that
+\begin{equation}\label{eq:beta}
+ |H_d(B-1)|+\beta_{d,B}\le\TD_{d,B}\le |H_d(B)|.
+\end{equation}
+The left inequality follows by reducing all extra points of an arbitrary teaching set modulo $B$; collisions can only reduce their number. Equality follows if $\beta_{d,B}=\tau_d(B)$. If the group bound is smaller than $\tau_d(B)$, this does not prove that the optimum for the full class is smaller than $|H_d(B)|$.
+
+\begin{proposition}[Computer-assisted]\label{prop:computed}
+For $(d,B)=(2,4),(2,8),(2,9)$, the teaching dimensions are respectively $8,20,23$. The additional composite bounds are given in Table~\ref{tab:results}.
+\end{proposition}
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact group-quotient hitting numbers and their implications for the full bounded-state class. $N_K$ counts index-$B$ sublattices; $N_A$ counts distinct admissible cosets on the residue domain.}\label{tab:results}
+\begin{tabular}{rrrrrrrrl}
+\toprule
+$d$&$B$&$N_K$&$N_A$&$\beta$&$\tau_d(B)$&$|H_d(B-1)|$&$|H_d(B)|$&$\TD_{d,B}$\\
+\midrule
+2&4&7&6&3&3&5&8&8\\
+2&6&12&9&3&4&10&14&13--14\\
+2&8&15&10&4&4&16&20&20\\
+2&9&13&6&3&3&20&23&23\\
+2&10&18&9&3&4&23&27&26--27\\
+2&12&28&18&5&6&29&35&34--35\\
+3&4&35&25&4&6&7&13&11--13\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}[Computational proof]
+Two exact enumeration implementations yield the same hitting numbers. The first enumerates finite abelian groups of order $B$ in invariant-factor form and all generating $d$-tuples. The second enumerates index-$B$ sublattices in row Hermite normal form and partitions the finite residue domain into cosets. In both cases, cosets meeting $H_d(B-1)$ are discarded and identical sets are merged. An exhaustive cardinality-bounded hitting-set search returns the minimum (Appendix~\ref{app:compute}). Applying~\eqref{eq:beta} proves the stated results.
+\end{proof}
+
+\section{Contrasts and limitations}\label{sec:contrast}
+\paragraph{Free monoid.}
+For an alphabet of size $m\ge2$, the corresponding teaching number for the full language among all languages accepted by at most $B$ states is
+\[
+ 1+m+\cdots+m^{B-1}=\frac{m^B-1}{m-1}.
+\]
+Indeed, in a shortest excluded word of length $\ell$, all $\ell+1$ prefix states must be distinct; otherwise a repeated state shortens the excluded word. Thus all words of length at most $B-1$ suffice. For each word of length at most $B-2$, the language excluding just that word has at most $B$ states (one for each prefix and a sink); each such word is compulsory. For every word $z$ of length $B-1$, the language excluding words ending in $z$ is recognized using $B$ states tracking the longest suffix that is a prefix of $z$. Its excluded set is disjoint from the compulsory shorter words and from the excluded sets for other words of length $B-1$. These require at least $m^{B-1}$ further queries. Unlike the disjoint suffix families, the cyclic adversaries in the commutative model overlap, motivating the polynomial covering argument. The optimal set of queries is not necessarily unique.
+
+\paragraph{Known quotient.}
+If an $n$-class partition of a domain is given in advance and the admissible predicates are exactly all unions of its classes, the teaching number of the full domain is $n$: one point from each class is sufficient, and each class may be excluded separately. For example, with the known quotient $(a,b)\mapsto a+b\bmod p$, only $p$ queries are needed. Knowing merely the upper bound $p$ on the syntactic index, without the quotient, requires the larger hyperbolic-cross test number of Theorem~\ref{thm:prime} in dimension two.
+
+\paragraph{Open cases.}
+The question left by these results is whether $\TD_{d,B}=|H_d(B)|$ for arbitrary composite $B$. In dimension two the first unresolved case in our results is $B=6$ with $13\le\TD_{2,6}\le14$; in dimension three even $B=4$ remains unresolved by our bounds. The computational evidence is not a proof of a general equality. Bounded-error randomization and identification of an unknown nonuniversal language are different questions and are outside the scope of this note.
+
+\section*{Reproducibility and disclosure}
+The accompanying reproducibility package at \href{https://github.com/Ruslan-Nazarov/papanda-research/tree/main/publications/PUB-011}{public repository (PUB-011)} contains both enumeration implementations and their recorded outputs, including hitting-set witnesses and a second check over the full class for a few small parameters. No result for the full class at $(d,B)=(2,6)$ is claimed. AI tools assisted the development of the mathematical arguments, enumeration implementations, cross-check and manuscript preparation; the named human author is responsible for the final text and claims. This preprint has not undergone external human peer review.
+
+\appendix
+\section{Finite computation specification}\label{app:compute}
+The residue domain has $B^d$ elements. Every index-$B$ sublattice has a unique upper triangular row Hermite normal form $M$ with positive diagonal entries $a_i$, product $B$, and $0\le M_{ij}<a_j$ for $i<j$. Enumerating these diagonals and off-diagonal entries is exhaustive. A coset key is found by subtracting integer multiples of rows from top to bottom to reduce coordinate $i$ into $[0,a_i-1]$. The number of lattices is $\sum_{\prod a_i=B}\prod_j a_j^{j-1}$, by independent choices of the entries in each column.
+
+Represent each admissible coset as a bitset of residues. To decide if a hitting set of size at most $k$ exists, choose any not-yet-hit coset $A$. Every feasible extension must pick a residue in $A$; branch on every element of $A$, decrementing $k$. The search succeeds when all cosets are hit, and fails when the budget is exhausted while some coset remains unhit. Induction on $k$ proves this is exhaustive. Iteration from $k=0$ through the first successful budget proves both a lower bound and an attained minimum. The supplementary JSON supplies an explicit witness for every row. The two implementations differ in enumeration (group presentations versus lattice normal forms) and agree on the 15 recorded parameter pairs. Both use the same elementary exhaustive hitting-set principle.
+
+\begin{thebibliography}{10}
+\bibitem{abe} N. Abe, Learning commutative deterministic finite state automata in polynomial time, \emph{New Generation Computing} 8 (1991), 319--335. \href{https://doi.org/10.1007/BF03037090}{doi:10.1007/BF03037090}.
+\bibitem{af} N. Alon and Z. F\"uredi, Covering the cube by affine hyperplanes, \emph{European Journal of Combinatorics} 14 (1993), 79--83. \href{https://doi.org/10.1006/eujc.1993.1011}{doi:10.1006/eujc.1993.1011}.
+\bibitem{alon} N. Alon, Combinatorial Nullstellensatz, \emph{Combinatorics, Probability and Computing} 8 (1999), 7--29. \href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+\bibitem{abst} M. Anthony, G. Brightwell and J. Shawe-Taylor, On specifying Boolean functions by labelled examples, \emph{Discrete Applied Mathematics} 61 (1995), 1--25.
+\bibitem{cmn} A. Cohen, G. Migliorati and F. Nobile, Discrete least-squares approximations over optimized downward closed polynomial spaces in arbitrary dimension, \emph{Constructive Approximation} 45 (2017), 497--519. \href{https://arxiv.org/abs/1610.07315}{arXiv:1610.07315}.
+\bibitem{gk} S. A. Goldman and M. J. Kearns, On the complexity of teaching, \emph{Journal of Computer and System Sciences} 50 (1995), 20--31. \href{https://doi.org/10.1006/jcss.1995.1003}{doi:10.1006/jcss.1995.1003}.
+\bibitem{gsz} Z. Gao, H. U. Simon and S. Zilles, On the teaching complexity of linear sets, in \emph{Algorithmic Learning Theory}, LNCS 9355, Springer, 2015, 102--116. \href{https://doi.org/10.1007/978-3-319-24486-0_7}{doi:10.1007/978-3-319-24486-0\_7}.
+\bibitem{gsz2018} Z. Gao, H. U. Simon and S. Zilles, On the teaching complexity of linear sets, \emph{Theoretical Computer Science} 716 (2018), 107--123. \href{https://doi.org/10.1016/j.tcs.2017.11.024}{doi:10.1016/j.tcs.2017.11.024}.
+\bibitem{it} Y. Ishigami and S. Tani, VC-dimensions of finite automata and commutative finite automata with $k$ letters and $n$ states, \emph{Discrete Applied Mathematics} 74 (1997), 123--134. \href{https://doi.org/10.1016/S0166-218X(96)00025-X}{doi:10.1016/S0166-218X(96)00025-X}.
+\end{thebibliography}
+\end{document}
