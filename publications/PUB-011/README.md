@@ -2,7 +2,7 @@
 
 **Ruslan Nazarov (Papanda Research), preprint v1.0, 28 December 2026.**
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX source](article.tex) · [Reproducibility files](reproduction/README.md)
+[Zenodo DOI: 10.5281/zenodo.25699623](https://doi.org/10.5281/zenodo.25699623) · [Read the paper (PDF)](paper.pdf) · [LaTeX source](article.tex) · [Reproducibility files](reproduction/README.md)
 
 We determine the exact membership-query complexity of universality for commutative regular languages with a prime upper bound on minimal DFA state complexity. For a prime p and alphabet size d, the optimal query count is the cardinality of the hyperbolic cross consisting of nonnegative count vectors x with product of (x_i+1) at most p. General bounds and several composite-state cases are established.
 

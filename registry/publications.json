@@ -166,13 +166,16 @@
     "id": "PUB-011",
     "title": "Teaching the full language: exact membership-query complexity of universality for commutative automata",
     "version": "1.0",
-    "doi": null,
-    "publication_status": "GitHub preprint published 2026-12-28; Zenodo deposit pending; not journal peer reviewed",
+    "doi": "10.5281/zenodo.25699623",
+    "publication_status": "Zenodo and GitHub preprint published 2026-12-28; PDF checksum verified; not journal peer reviewed",
     "review": "AI-assisted mathematical cross-check; no external human peer review",
     "medium_status": "not submitted",
     "arxiv_id": null,
     "novelty": "specific query-model contribution; priority not independently established",
     "path": "publications/PUB-011/README.md",
-    "zenodo_url": null
+    "zenodo_url": "https://zenodo.org/records/25699623",
+    "license": "CC-BY-4.0",
+    "zenodo_pdf_md5": "40c41c0a388387bd58ac3e96a252cdf5",
+    "local_pdf_sha256": "60905db114c4e673d0b0c22da16778723410713ac9aef3da0920e9aabcf9ce63"
   }
 ]

@@ -61,4 +61,4 @@ This initial public snapshot was authorized by the author for release on 2026-12
 
 ## Commutative automata and membership-query complexity
 
-- [PUB-011: Teaching the full language: exact membership-query complexity of universality for commutative automata](publications/PUB-011/README.md) — preprint v1.0; exact prime-bound theorem and reproducibility files.
+- [PUB-011: Teaching the full language: exact membership-query complexity of universality for commutative automata](publications/PUB-011/README.md) — preprint v1.0; exact prime-bound theorem and reproducibility files. · [DOI: 10.5281/zenodo.25699623](https://doi.org/10.5281/zenodo.25699623)
