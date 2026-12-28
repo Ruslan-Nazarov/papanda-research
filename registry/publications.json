@@ -177,5 +177,19 @@
     "license": "CC-BY-4.0",
     "zenodo_pdf_md5": "40c41c0a388387bd58ac3e96a252cdf5",
     "local_pdf_sha256": "60905db114c4e673d0b0c22da16778723410713ac9aef3da0920e9aabcf9ce63"
+  },
+  {
+    "id": "PUB-012",
+    "title": "Disentangling Direction, Magnitude, and Memory in Gradient-Based Optimization: A Retrospective Study on Modular Addition Transformers",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25717412",
+    "publication_status": "Zenodo preprint published 2026-12-28; GitHub catalogue entry; not journal peer reviewed",
+    "review": "Retrospective analysis; endpoint superiority not statistically established",
+    "medium_status": "unconfirmed",
+    "arxiv_id": null,
+    "novelty": "priority not independently established",
+    "path": "publications/PUB-012/README.md",
+    "zenodo_url": "https://zenodo.org/records/25717412",
+    "local_pdf_sha256": "54e0244b55321bf83f2d2f1560750061dc993147608fa0df31d5a84acbe7d653"
   }
 ]
