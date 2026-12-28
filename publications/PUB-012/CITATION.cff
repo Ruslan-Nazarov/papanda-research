@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo preprint."
+title: "Disentangling Direction, Magnitude, and Memory in Gradient-Based Optimization: A Retrospective Study on Modular Addition Transformers"
+authors:
+  - family-names: Nazarov
+    given-names: Ruslan
+    affiliation: Papanda Research
+version: "1.0"
+date-released: 2026-12-28
+doi: 10.5281/zenodo.25717412
+url: https://zenodo.org/records/25717412
