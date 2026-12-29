@@ -197,13 +197,16 @@
     "research_id": "ED08",
     "title": "Joint prime-power towers and separated convex bounds in odd covering systems: An alternative computer-assisted argument",
     "version": "1.0",
-    "doi": null,
-    "publication_status": "Public GitHub technical note; Zenodo deposit pending; not human peer reviewed.",
+    "doi": "10.5281/zenodo.25740727",
+    "publication_status": "Public GitHub and Zenodo preprint published 2026-12-29; not human peer reviewed.",
     "review": "Gemini mathematical gates 1–6 reported PASS; curated local replay: 1312 exact strict inequalities, 918 stored comparisons, 603 directed-rounding checks; full second core implementation not reproduced.",
     "novelty": "Stronger public claim by Cassidy implies the theorem; method novelty not established.",
     "medium_status": "not submitted",
     "arxiv_id": null,
     "path": "publications/PUB-013/README.md",
-    "reproduction_zip_sha256": "c16ac8a713fa11b0785fb614263c59492a26c69748b8bff9a7ec5b6d64217006"
+    "reproduction_zip_sha256": "c16ac8a713fa11b0785fb614263c59492a26c69748b8bff9a7ec5b6d64217006",
+    "zenodo_url": "https://zenodo.org/records/25740727",
+    "license": "CC-BY-4.0",
+    "zenodo_zip_md5": "52e3c59f9fc12ba24b6af5d5bf2e4597"
   }
 ]
