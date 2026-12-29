@@ -12,4 +12,4 @@ Local replay: all 1,312 rational inequalities are strict, maximum 0.999993792232
 
 Related work: [Cassidy's stronger public result](https://github.com/eliottcassidy2000/math/blob/f2245ac814905f3305a332b341d46fa96684b2ac/05-knowledge/results/erdos7_force_7_11_13_shallow_towers_erdos_20261210.md), and [F-005](https://doi.org/10.5281/zenodo.25472587). The substantive alternative construction integrates 7 and 11 into the initial geometry, and separates convex maxima before assembly. Methodological advantage is not established.
 
-The original private computation return and research conversation are not distributed. This curated supplement has a separate manifest. Zenodo deposit pending. No repository-wide license is changed.
+The original private computation return and research conversation are not distributed. This curated supplement has a separate manifest. Zenodo preprint published: [DOI 10.5281/zenodo.25740727](https://doi.org/10.5281/zenodo.25740727). No repository-wide license is changed.
