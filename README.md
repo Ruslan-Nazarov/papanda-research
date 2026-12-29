@@ -58,6 +58,7 @@ This initial public snapshot was authorized by the author for release on 2026-12
 
 - [Open research log — stages 29–33](history/erdos-7/README.md)
 - [Claim register](registry/erdos-7/README.md) — internally certified results, candidates, refutations and barriers; independent audit pending.
+- [PUB-013 / ED08: Joint prime-power towers and separated convex bounds](publications/PUB-013/README.md) — alternative computer-assisted argument; stronger public result acknowledged, no claim of new theorem or solution of Erdős #7.
 
 ## Commutative automata and membership-query complexity
 

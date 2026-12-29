@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the technical note and the exact repository revision."
+title: "Joint prime-power towers and separated convex bounds in odd covering systems: An alternative computer-assisted argument"
+type: article
+authors:
+  - family-names: Nazarov
+    given-names: Ruslan
+    affiliation: Papanda Research
+version: "1.0"
+date-released: 2026-12-29
+repository-code: "https://github.com/Ruslan-Nazarov/papanda-research/tree/main/publications/PUB-013"
+keywords:
+  - covering systems
+  - computer-assisted argument
+  - convex bounds

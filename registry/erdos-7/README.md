@@ -62,3 +62,11 @@ See [stage history](../../history/erdos-7/stages-029-033.md). No independent cer
 | E36-4 | REFERENCE_NODE_TESTS — universal geometry proof pending |
 
 [Stage 36 details and reconciliation](../../history/erdos-7/stage-036.md).
+
+## ED08 technical note (29 December 2026)
+
+| ID | Status |
+|---|---|
+| ED08 / PUB-013 | Alternative computer-assisted argument for divisibility by 27, 25, or 13; cross-model mathematical audit reported PASS, public exact replay; stronger Cassidy claim implies this result. Method novelty not established. Original Erdős problem remains open. |
+
+[Technical note and reproducibility supplement](../../publications/PUB-013/README.md). Older claims and their statuses are not silently changed.
